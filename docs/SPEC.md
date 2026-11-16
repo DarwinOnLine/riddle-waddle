@@ -92,7 +92,13 @@ des sprites, cadre sur les cases pleines. Global : `src/assets/logo.svg`, `publi
 
 Profils multiples par appareil (prénom, avatar, couleur), déblocage linéaire (option « tout débloquer »
 pour les enseignants), étoiles, export/import JSON. Stockage : `localStorage` (clé `riddle-waddle:v1`),
-mods dans IndexedDB. Pas d'analytics (public mineur).
+mods dans IndexedDB.
+
+Mesure d'audience anonyme (PostHog, `src/analytics.ts`), bornée parce que le public est mineur : événements
+explicites seulement (pages vues, niveau commencé / réussi / quitté, échecs, designer, export, téléchargement,
+langue, thème), sans autocapture, replay ni identifiant stocké (persistance mémoire, aucun profil). Jamais de
+prénom ni de contenu créé (niveaux perso → `custom`, mods → `mod`). Absente de la version hors ligne et sans
+les variables `VITE_POSTHOG_*`.
 
 ## Concepteur de niveaux
 

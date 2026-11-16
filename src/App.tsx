@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from './analytics'
 import { setMuted } from './audio/sfx'
 import { Credits } from './components/Credits'
 import { DesignerEditor, DesignerList } from './components/DesignerScreen'
@@ -77,7 +78,10 @@ function Routes() {
     <>
       <MapScreen
         onPlay={(id) => go(`play/${id}`)}
-        onDesigner={() => go('designer')}
+        onDesigner={() => {
+          track('designer_opened')
+          go('designer')
+        }}
         onSettings={() => setSettingsOpen(true)}
         onProfiles={() => {
           dispatch({ type: 'selectProfile', id: null })

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { track } from '../analytics'
 import { addBlock, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { DEFAULT_LEGEND, START_CHARS, parseVariant } from '../engine/grid'
 import {
@@ -34,6 +35,11 @@ export function downloadText(filename: string, content: string) {
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function exportToFile(level: Level) {
+  track('level_exported')
+  downloadText(`${level.id}.json`, exportLevel(level))
 }
 
 type BaseTool = 'floor' | 'block' | 'hazard' | 'collect' | 'goal' | 'slide' | 'teleport' | 'start'
@@ -147,7 +153,7 @@ export function DesignerList({ onBack, onEdit, onPlay }: { onBack: () => void; o
                 <button type="button" onClick={() => onEdit(l.id)}>
                   ✏️ {t('designer.edit')}
                 </button>
-                <button type="button" onClick={() => downloadText(`${l.id}.json`, exportLevel(l))}>
+                <button type="button" onClick={() => exportToFile(l)}>
                   ⬇ {t('designer.export')}
                 </button>
                 <button
@@ -564,7 +570,7 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
           </div>
 
           <div className="btn-row">
-            <button type="button" onClick={() => downloadText(`${level.id}.json`, exportLevel(level))}>
+            <button type="button" onClick={() => exportToFile(level)}>
               ⬇ {t('designer.export')}
             </button>
           </div>

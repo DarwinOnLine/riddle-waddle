@@ -1,8 +1,10 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
+import { track } from '../analytics'
 import { parseMod } from '../mods/mods'
 import { LANGS, useI18n } from '../i18n/I18n'
 import { normalizeSave, type Appearance, type Speed } from '../state/storage'
 import { useStore } from '../state/store'
+import { BUILTIN_THEMES } from '../themes'
 import { useTheme } from '../themes/ThemeContext'
 
 const TABS = ['general', 'themes', 'save'] as const
@@ -77,7 +79,10 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
               type="button"
               className={settings.lang === l.code ? 'on' : ''}
               aria-pressed={settings.lang === l.code}
-              onClick={() => dispatch({ type: 'settings', patch: { lang: l.code } })}
+              onClick={() => {
+                dispatch({ type: 'settings', patch: { lang: l.code } })
+                track('language_changed', { language: l.code })
+              }}
             >
               {l.label}
             </button>
@@ -162,7 +167,11 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
                 className={`theme-card ${profile.themeId === th.id ? 'on' : ''}`}
                 aria-pressed={profile.themeId === th.id}
                 style={{ background: th.colors.floorA, borderColor: th.colors.accent }}
-                onClick={() => dispatch({ type: 'updateProfile', patch: { themeId: th.id } })}
+                onClick={() => {
+                  dispatch({ type: 'updateProfile', patch: { themeId: th.id } })
+                  // Mods are user content: only built-in theme ids are sent.
+                  track('theme_changed', { theme: BUILTIN_THEMES.some((b) => b.id === th.id) ? th.id : 'mod' })
+                }}
               >
                 <span className="theme-sprites">
                   <img src={th.sprites.hero} alt="" />
@@ -270,7 +279,12 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
 
       {!__PORTABLE__ && (
         <div className="setting column">
-          <a className="btn primary" href="./download/riddle-waddle.html" download>
+          <a
+            className="btn primary"
+            href="./download/riddle-waddle.html"
+            download
+            onClick={() => track('portable_downloaded')}
+          >
             ⬇ {t('settings.download')}
           </a>
           <small className="muted">{t('settings.downloadInfo')}</small>

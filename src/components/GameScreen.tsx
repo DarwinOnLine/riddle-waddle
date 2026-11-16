@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { track } from '../analytics'
 import { play, type Sfx } from '../audio/sfx'
 import { addBlock, backspace, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
@@ -7,6 +8,7 @@ import { countProgram } from '../engine/notation'
 import type { Block, Level, Program } from '../engine/types'
 import { starsFor, starThresholds } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
+import { findLevel } from '../levels'
 import { useStore } from '../state/store'
 import { useTheme } from '../themes/ThemeContext'
 import { Board } from './Board'
@@ -76,6 +78,17 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
   const [win, setWin] = useState<{ stars: number; blocks: number } | null>(null)
   const [celebrate, setCelebrate] = useState(false)
   const [clearArmed, setClearArmed] = useState(false)
+
+  // Analytics: custom levels are user content, only campaign ids are sent.
+  const levelKey = findLevel(level.id) ? level.id : 'custom'
+  const attemptsRef = useRef(0)
+  const wonRef = useRef(false)
+  useEffect(() => {
+    track('level_started', { level: levelKey })
+    return () => {
+      if (!wonRef.current) track('level_exited', { level: levelKey, attempts: attemptsRef.current })
+    }
+  }, [levelKey])
 
   const count = countProgram(program)
   const full = count >= level.maxBlocks
@@ -203,6 +216,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     if (!program.main.length) return say(t('game.empty'), 'ko')
     const results = boards.map((b) => runProgram(b, program, eatRule))
     const firstFail = results.findIndex((r) => r.outcome !== 'win')
+    attemptsRef.current += 1
     const upto = firstFail === -1 ? results.length : firstFail + 1
     const seq = results.slice(0, upto).map((result, variant) => ({ variant, result }))
     setMissed([])
@@ -221,10 +235,13 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
       setCelebrate(true)
       say(t('outcome.win'), 'ok')
       onWin?.(stars, count)
+      wonRef.current = true
+      track('level_completed', { level: levelKey, stars, blocks: count, attempts: attemptsRef.current })
       setTimeout(() => setWin({ stars, blocks: count }), 900)
     } else {
       sfx('fail')
       if (result.outcome === 'incomplete') setMissed(result.remaining)
+      track('run_failed', { level: levelKey, outcome: result.outcome, attempt: attemptsRef.current })
       const prefix = boards.length > 1 ? `${t('outcome.variantFail', { n: v + 1 })} ` : ''
       say(prefix + outcomeText(result.outcome), 'ko')
     }
