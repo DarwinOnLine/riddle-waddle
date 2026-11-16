@@ -16,14 +16,22 @@ describe('program editing', () => {
     expect(stringifyBlocks(p.main)).toBe('> F 3(F)')
   })
 
-  it('backspace deletes before the cursor, then exits containers', () => {
+  it('backspace deletes before the cursor, then removes the emptied container', () => {
     const p = parseProgram('F 3(F)')
     const rep = p.main[1]
     const inside = { lane: 'main' as const, parentId: rep.id, slot: 'body' as const, index: 1 }
     const r1 = backspace(p, inside)
     expect(stringifyBlocks(r1.program.main)).toBe('F 3()')
     const r2 = backspace(r1.program, r1.cursor)
+    expect(stringifyBlocks(r2.program.main)).toBe('F')
     expect(r2.cursor).toEqual({ ...laneRef('main'), index: 1 })
+  })
+
+  it('backspace at the start of a non-empty container exits it', () => {
+    const p = parseProgram('F 3(F)')
+    const r = backspace(p, { lane: 'main', parentId: p.main[1].id, slot: 'body', index: 0 })
+    expect(stringifyBlocks(r.program.main)).toBe('F 3(F)')
+    expect(r.cursor).toEqual({ ...laneRef('main'), index: 1 })
   })
 
   it('updates nested blocks and locates them', () => {

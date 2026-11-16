@@ -837,6 +837,7 @@ legend {
 
 .container-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   border-radius: 10px;
@@ -915,6 +916,54 @@ legend {
   color: #fff;
   font-weight: 700;
   margin: 2px 0 0 10px;
+}
+
+/* The list that receives the next block. */
+.blist.here {
+  box-shadow: inset 0 0 0 3px var(--t-accent);
+}
+
+/* End-of-list target: tap it to put the next block here (after a loop, inside a loop...). */
+.slot {
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+  flex: none;
+  border: 3px dashed currentColor;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--panel-ink);
+  opacity: 0.4;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.slot.on {
+  opacity: 1;
+  border-style: solid;
+  color: var(--t-accent);
+  background: var(--surface);
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+.remove-btn {
+  margin-left: auto;
+  height: 36px;
+  min-height: 0;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.15);
+  box-shadow: none;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.remove-btn.armed {
+  background: var(--ko);
 }
 
 .caret {
@@ -1313,6 +1362,11 @@ legend {
   .chip .icon {
     width: 26px;
     height: 26px;
+  }
+
+  .slot {
+    width: 42px;
+    height: 42px;
   }
 }
 

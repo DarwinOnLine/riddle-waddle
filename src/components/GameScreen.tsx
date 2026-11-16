@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { play, type Sfx } from '../audio/sfx'
-import { backspace, findBlock, insertBlock, laneRef, updateBlock, type Cursor } from '../engine/edit'
+import { backspace, findBlock, insertBlock, laneRef, removeBlock, updateBlock, type Cursor } from '../engine/edit'
 import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
 import { initialState, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
 import { countProgram, newId } from '../engine/notation'
@@ -434,6 +434,10 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
                   setCursor(c)
                 }}
                 onUpdate={(id, patch) => edit(updateBlock(program, id, patch), cursor)}
+                onRemove={(id) => {
+                  const r = removeBlock(program, cursor, id)
+                  edit(r.program, r.cursor)
+                }}
               />
               <div className="edit-bar">
                 <button type="button" onClick={onBackspace} disabled={busy} aria-label={t('game.backspace')}>

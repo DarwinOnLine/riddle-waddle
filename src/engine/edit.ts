@@ -98,15 +98,30 @@ export function locate(p: Program, id: string): Cursor | null {
   return search(p.main, laneRef('main')) ?? search(p.fn, laneRef('fn'))
 }
 
+/** Removes a block (and its content), keeping the cursor close to where it was. */
+export function removeBlock(p: Program, cur: Cursor, id: string): { program: Program; cursor: Cursor } {
+  const where = locate(p, id)
+  if (!where) return { program: p, cursor: cur }
+  const program = removeAt(p, where, where.index)
+  if (cur.parentId && !findBlock(program[cur.lane], cur.parentId)) return { program, cursor: where }
+  if (sameList(cur, where) && cur.index > where.index) return { program, cursor: { ...cur, index: cur.index - 1 } }
+  return { program, cursor: cur }
+}
+
+export const isEmptyContainer = (b: Block) =>
+  b.type === 'if' ? !b.then.length && !b.else.length : (b.type === 'repeat' || b.type === 'until') && !b.body.length
+
 /**
  * Backspace semantics: deletes the block before the cursor.
- * At the start of a container slot, moves the cursor out, before the container.
+ * At the start of a container slot, deletes the container if it is empty, else moves the cursor out, before it.
  */
 export function backspace(p: Program, cur: Cursor): { program: Program; cursor: Cursor } {
   if (cur.index > 0) {
     return { program: removeAt(p, cur, cur.index - 1), cursor: { ...cur, index: cur.index - 1 } }
   }
   if (cur.parentId) {
+    const parent = findBlock(p[cur.lane], cur.parentId)
+    if (parent && isEmptyContainer(parent)) return removeBlock(p, cur, parent.id)
     const where = locate(p, cur.parentId)
     if (where) return { program: p, cursor: where }
   }

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { sameList, type Cursor, type ListRef } from '../engine/edit'
+import { useEffect, useState } from 'react'
+import { isEmptyContainer, sameList, type Cursor, type ListRef } from '../engine/edit'
 import { SENSORS, type Block, type Program, type Sensor } from '../engine/types'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
@@ -13,6 +13,7 @@ interface Props {
   disabled: boolean
   onCursor: (c: Cursor) => void
   onUpdate: (id: string, patch: Partial<Block>) => void
+  onRemove: (id: string) => void
 }
 
 export function blockLabel(
@@ -52,22 +53,45 @@ export function SensorIcon({ sensor }: { sensor: Sensor }) {
 
 const Caret = () => <span className="caret" aria-hidden="true" />
 
-export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate }: Props) {
+export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate, onRemove }: Props) {
   const { t } = useI18n()
   const { nouns } = useTheme()
   const [sensorFor, setSensorFor] = useState<string | null>(null)
+  /** Non-empty container waiting for a second tap on its remove button. */
+  const [armed, setArmed] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!armed) return
+    const id = setTimeout(() => setArmed(null), 3000)
+    return () => clearTimeout(id)
+  }, [armed])
 
   const renderList = (blocks: Block[], ref: ListRef, depth: number) => {
     const here = sameList(cursor, ref)
+    const atEnd = here && cursor.index === blocks.length
     const items: React.ReactNode[] = []
     blocks.forEach((b, i) => {
       if (here && cursor.index === i) items.push(<Caret key={`caret-${i}`} />)
       items.push(renderBlock(b, ref, i, depth))
     })
-    if (here && cursor.index === blocks.length) items.push(<Caret key="caret-end" />)
+    // A big, visible target at the end of every list: the only reliable way to place blocks after a container.
+    if (!disabled) {
+      items.push(
+        <button
+          key="slot"
+          type="button"
+          className={`slot ${atEnd ? 'on' : ''}`}
+          aria-label={t('block.addHere')}
+          aria-current={atEnd || undefined}
+          onClick={() => onCursor({ ...ref, index: blocks.length })}
+        >
+          +
+        </button>,
+      )
+    } else if (atEnd) items.push(<Caret key="caret-end" />)
     return (
       <div
-        className={`blist ${depth ? 'nested' : ''}`}
+        className={`blist ${depth ? 'nested' : ''} ${here && !disabled ? 'here' : ''}`}
         onClick={(e) => {
           if (disabled || e.target !== e.currentTarget) return
           onCursor({ ...ref, index: blocks.length })
@@ -149,6 +173,21 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
                   </span>
                 )}
               </span>
+            )}
+            {!disabled && (
+              <button
+                type="button"
+                className={`remove-btn ${armed === b.id ? 'armed' : ''}`}
+                aria-label={t('block.remove', { label })}
+                onClick={() => {
+                  if (armed === b.id || isEmptyContainer(b)) {
+                    setArmed(null)
+                    onRemove(b.id)
+                  } else setArmed(b.id)
+                }}
+              >
+                ✕{armed === b.id && <span>{t('game.clearConfirm')}</span>}
+              </button>
             )}
           </div>
           {b.type === 'if' ? (

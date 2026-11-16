@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { insertBlock, backspace, findBlock, laneRef, updateBlock, type Cursor } from '../engine/edit'
+import { insertBlock, backspace, findBlock, laneRef, removeBlock, updateBlock, type Cursor } from '../engine/edit'
 import { DEFAULT_LEGEND, START_CHARS, parseVariant } from '../engine/grid'
 import {
   blankLevel,
@@ -564,6 +564,10 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
               disabled={false}
               onCursor={setCursor}
               onUpdate={(id, patch) => setSolution(updateBlock(program, id, patch), cursor)}
+              onRemove={(id) => {
+                const r = removeBlock(program, cursor, id)
+                setSolution(r.program, r.cursor)
+              }}
             />
             <div className="edit-bar">
               <button

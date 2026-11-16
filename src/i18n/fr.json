@@ -72,6 +72,7 @@
   "block.until": "Répéter jusqu'à",
   "block.times": "{n} fois",
   "block.remove": "{label}, retirer",
+  "block.addHere": "Ajouter ici",
   "block.less": "Moins",
   "block.more": "Plus",
   "sensor.free": "chemin libre",

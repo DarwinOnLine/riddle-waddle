@@ -72,6 +72,7 @@
   "block.until": "Repeat until",
   "block.times": "{n} times",
   "block.remove": "{label}, remove",
+  "block.addHere": "Add here",
   "block.less": "Less",
   "block.more": "More",
   "sensor.free": "path is clear",
