@@ -288,19 +288,31 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
       )
     }
 
+    // The block ⌫ would delete (just before the cursor) shows its own ✕: a newly added block always has one.
+    const removable = !disabled && !drag && sameList(cursor, ref) && cursor.index === index + 1
     return (
-      <button
-        key={b.id}
-        type="button"
-        className={cls}
-        data-index={index}
-        onClick={placeAfter}
-        disabled={disabled}
-        aria-label={label}
-        {...dragHandlers(b, ref, index)}
-      >
-        {blockIconFor(b)}
-      </button>
+      <span key={b.id} className="chip-wrap" data-index={index}>
+        <button
+          type="button"
+          className={cls}
+          onClick={placeAfter}
+          disabled={disabled}
+          aria-label={label}
+          {...dragHandlers(b, ref, index)}
+        >
+          {blockIconFor(b)}
+        </button>
+        {removable && (
+          <button
+            type="button"
+            className="chip-remove"
+            aria-label={t('block.remove', { label })}
+            onClick={() => onRemove(b.id)}
+          >
+            ✕
+          </button>
+        )}
+      </span>
     )
   }
 

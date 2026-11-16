@@ -111,6 +111,8 @@ Curseur d'insertion type traitement de texte, « ⌫ » efface le bloc avant le 
 il retire la boucle). Chaque liste (programme, corps de boucle, branches du « si ») se termine par une case « + »
 qui place le curseur à sa fin : c'est elle qui permet de poser un bloc après une boucle plutôt que dedans. La liste
 qui recevra le prochain bloc est entourée. Bouton ✕ sur chaque boucle / « si » (deux appuis si elle n'est pas vide).
+Le bloc juste avant le curseur (celui que « ⌫ » effacerait, donc le dernier posé) porte un badge ✕ qui le
+supprime d'un appui, sans confirmation.
 Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Sons Web Audio + bouton muet.
 FR / EN. Le libellé et l'icône du bloc d'action viennent du thème (« Manger », « Attraper »… + sprite `collect`).
 Les phrases qui dépendent du thème utilisent `nouns` (genre de l'objet pour les accords, phrase de chute).

@@ -960,6 +960,38 @@ legend {
   box-shadow: var(--shadow);
 }
 
+/* Simple block + its ✕ badge (a button can't hold another button). */
+.chip-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.chip-remove {
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  right: -9px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--ko);
+  color: #fff;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  animation: pop 0.2s ease-out;
+}
+
+/* Bigger hit area than the visible badge, for small fingers. */
+.chip-remove::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
 /* The list that receives the next block. */
 .blist.here {
   box-shadow: inset 0 0 0 3px var(--t-accent);
