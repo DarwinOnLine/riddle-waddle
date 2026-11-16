@@ -108,7 +108,22 @@ export function removeBlock(p: Program, cur: Cursor, id: string): { program: Pro
   return { program, cursor: cur }
 }
 
-export const isEmptyContainer = (b: Block) =>
+/**
+ * Moves a block within its list. `to` is an insertion index in the list before the move (0..length).
+ * The cursor lands right after the moved block, so the child sees where it went.
+ */
+export function moveBlock(p: Program, ref: ListRef, from: number, to: number): { program: Program; cursor: Cursor } {
+  const at = to > from ? to - 1 : to
+  const program = withLane(p, ref, (list) => {
+    const next = [...list]
+    const [b] = next.splice(from, 1)
+    next.splice(at, 0, b)
+    return next
+  })
+  return { program, cursor: { ...ref, index: at + 1 } }
+}
+
+export const isEmptyContainer =(b: Block) =>
   b.type === 'if' ? !b.then.length && !b.else.length : (b.type === 'repeat' || b.type === 'until') && !b.body.length
 
 /**

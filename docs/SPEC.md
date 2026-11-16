@@ -105,8 +105,9 @@ solution » (solveur BFS, une seule variante, sans boucle). Copie d'un niveau de
 
 ## Interface
 
-Responsive jusqu'au téléphone. Ajout de bloc par **tap** (pas de drag & drop, peu fiable sur iPad),
-curseur d'insertion type traitement de texte, « ⌫ » efface le bloc avant le curseur (au début d'une boucle vide,
+Responsive jusqu'au téléphone. Ajout de bloc par **tap**. Un bloc déjà posé se **fait glisser** au doigt ou à la souris pour le déplacer
+dans sa liste (Pointer Events, pas le drag & drop HTML5, peu fiable sur iPad) ; on ne sort pas d'une boucle en glissant.
+Curseur d'insertion type traitement de texte, « ⌫ » efface le bloc avant le curseur (au début d'une boucle vide,
 il retire la boucle). Chaque liste (programme, corps de boucle, branches du « si ») se termine par une case « + »
 qui place le curseur à sa fin : c'est elle qui permet de poser un bloc après une boucle plutôt que dedans. La liste
 qui recevra le prochain bloc est entourée. Bouton ✕ sur chaque boucle / « si » (deux appuis si elle n'est pas vide).

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { isEmptyContainer, sameList, type Cursor, type ListRef } from '../engine/edit'
+import { useEffect, useRef, useState } from 'react'
+import { findBlock, isEmptyContainer, sameList, type Cursor, type ListRef } from '../engine/edit'
 import { SENSORS, type Block, type Program, type Sensor } from '../engine/types'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
@@ -14,6 +14,36 @@ interface Props {
   onCursor: (c: Cursor) => void
   onUpdate: (id: string, patch: Partial<Block>) => void
   onRemove: (id: string) => void
+  /** Moves a block within its list (`to` is an insertion index before the move). */
+  onMove: (ref: ListRef, from: number, to: number) => void
+}
+
+interface Drag {
+  id: string
+  ref: ListRef
+  from: number
+  /** Insertion index in the list, before the move. */
+  to: number
+  x: number
+  y: number
+}
+
+/** Pointer travel before a press becomes a drag, so a plain tap still places the cursor. */
+const DRAG_THRESHOLD = 8
+
+/** Insertion index in `list` for a pointer position: next to the nearest block, before or after its middle. */
+function dropIndex(list: HTMLElement, x: number, y: number): number {
+  let best = { d: Infinity, to: 0 }
+  for (const el of Array.from(list.children) as HTMLElement[]) {
+    if (el.dataset.index === undefined) continue
+    const r = el.getBoundingClientRect()
+    const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom))
+    if (d >= best.d) continue
+    // Containers fill a whole row: compare vertically.
+    const before = el.classList.contains('container') ? y < r.top + r.height / 2 : x < r.left + r.width / 2
+    best = { d, to: Number(el.dataset.index) + (before ? 0 : 1) }
+  }
+  return best.to
 }
 
 export function blockLabel(
@@ -53,7 +83,7 @@ export function SensorIcon({ sensor }: { sensor: Sensor }) {
 
 const Caret = () => <span className="caret" aria-hidden="true" />
 
-export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate, onRemove }: Props) {
+export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate, onRemove, onMove }: Props) {
   const { t } = useI18n()
   const { nouns } = useTheme()
   const [sensorFor, setSensorFor] = useState<string | null>(null)
@@ -66,14 +96,62 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
     return () => clearTimeout(id)
   }, [armed])
 
+  // ---- drag to reorder (Pointer Events: mouse and touch alike, unlike HTML5 drag & drop) ----
+  const [drag, setDrag] = useState<Drag | null>(null)
+  const press = useRef<{ id: string; ref: ListRef; from: number; x0: number; y0: number; list: HTMLElement } | null>(null)
+  /** The click that follows a drop must not also place the cursor. */
+  const dropped = useRef(false)
+  const consumeDrop = () => {
+    const was = dropped.current
+    dropped.current = false
+    return was
+  }
+
+  const dragHandlers = (b: Block, ref: ListRef, index: number) =>
+    disabled
+      ? {}
+      : {
+          onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+            if (e.button !== 0) return
+            const list = e.currentTarget.closest('.blist') as HTMLElement | null
+            if (!list) return
+            dropped.current = false
+            press.current = { id: b.id, ref, from: index, x0: e.clientX, y0: e.clientY, list }
+            e.currentTarget.setPointerCapture(e.pointerId)
+          },
+          onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+            const p = press.current
+            if (!p) return
+            if (!drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < DRAG_THRESHOLD) return
+            setDrag({ id: p.id, ref: p.ref, from: p.from, to: dropIndex(p.list, e.clientX, e.clientY), x: e.clientX, y: e.clientY })
+          },
+          onPointerUp: () => {
+            press.current = null
+            if (!drag) return
+            dropped.current = true
+            setDrag(null)
+            if (drag.to !== drag.from && drag.to !== drag.from + 1) onMove(drag.ref, drag.from, drag.to)
+          },
+          onPointerCancel: () => {
+            press.current = null
+            setDrag(null)
+          },
+        }
+
+  const dragged = drag && findBlock(program[drag.ref.lane], drag.id)
+
   const renderList = (blocks: Block[], ref: ListRef, depth: number) => {
     const here = sameList(cursor, ref)
     const atEnd = here && cursor.index === blocks.length
     const items: React.ReactNode[] = []
+    const dropHere = drag && sameList(drag.ref, ref) ? drag.to : -1
+    const caretAt = here && !drag ? cursor.index : -1
     blocks.forEach((b, i) => {
-      if (here && cursor.index === i) items.push(<Caret key={`caret-${i}`} />)
+      if (dropHere === i) items.push(<span key="drop" className="drop-mark" aria-hidden="true" />)
+      else if (caretAt === i) items.push(<Caret key={`caret-${i}`} />)
       items.push(renderBlock(b, ref, i, depth))
     })
+    if (dropHere === blocks.length) items.push(<span key="drop" className="drop-mark" aria-hidden="true" />)
     // A big, visible target at the end of every list: the only reliable way to place blocks after a container.
     if (!disabled) {
       items.push(
@@ -104,16 +182,23 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
 
   const renderBlock = (b: Block, ref: ListRef, index: number, depth: number) => {
     const active = b.id === activeId
-    const cls = `chip cat-${blockCategory(b.type)} ${active ? 'active' : ''}`
-    const placeAfter = () => !disabled && onCursor({ ...ref, index: index + 1 })
+    const cls = `chip cat-${blockCategory(b.type)} ${active ? 'active' : ''} ${drag?.id === b.id ? 'dragging' : ''}`
+    const placeAfter = () => !consumeDrop() && !disabled && onCursor({ ...ref, index: index + 1 })
     const label = blockLabel(b, t, nouns.action)
 
     if (b.type === 'repeat' || b.type === 'until' || b.type === 'if') {
       const slotRef = (slot: ListRef['slot']): ListRef => ({ lane: ref.lane, parentId: b.id, slot })
       return (
-        <div key={b.id} className={`container ${cls}`}>
+        <div key={b.id} className={`container ${cls}`} data-index={index}>
           <div className="container-head">
-            <button type="button" className="head-btn" onClick={placeAfter} disabled={disabled} aria-label={label}>
+            <button
+              type="button"
+              className="head-btn"
+              onClick={placeAfter}
+              disabled={disabled}
+              aria-label={label}
+              {...dragHandlers(b, ref, index)}
+            >
               {blockIconFor(b)}
             </button>
             {b.type === 'repeat' ? (
@@ -204,7 +289,16 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
     }
 
     return (
-      <button key={b.id} type="button" className={cls} onClick={placeAfter} disabled={disabled} aria-label={label}>
+      <button
+        key={b.id}
+        type="button"
+        className={cls}
+        data-index={index}
+        onClick={placeAfter}
+        disabled={disabled}
+        aria-label={label}
+        {...dragHandlers(b, ref, index)}
+      >
         {blockIconFor(b)}
       </button>
     )
@@ -224,6 +318,15 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
     <div className="program">
       {lane('main')}
       {showFn && lane('fn')}
+      {drag && dragged && (
+        <div
+          className={`drag-ghost chip cat-${blockCategory(dragged.type)}`}
+          style={{ left: drag.x, top: drag.y }}
+          aria-hidden="true"
+        >
+          {blockIconFor(dragged)}
+        </div>
+      )}
     </div>
   )
 }
