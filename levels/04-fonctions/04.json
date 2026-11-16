@@ -1,0 +1,30 @@
+{
+  "id": "fonctions-04",
+  "title": {
+    "fr": "Les deux étangs",
+    "en": "The two ponds"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 9,
+  "variants": [
+    {
+      "grid": [
+        ">*****",
+        "*~**~*",
+        "******"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P 3(F) P",
+    "fn": "4(2(F) >)"
+  }
+}

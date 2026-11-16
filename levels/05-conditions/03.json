@@ -1,0 +1,42 @@
+{
+  "id": "conditions-03",
+  "title": {
+    "fr": "Le coin",
+    "en": "The corner"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 6,
+  "variants": [
+    {
+      "grid": [
+        ">..",
+        "~~.",
+        "~~*"
+      ]
+    },
+    {
+      "grid": [
+        ">....",
+        "~~~~.",
+        "~~~~.",
+        "~~~~*"
+      ]
+    },
+    {
+      "grid": [
+        ">.#",
+        "~.~",
+        "~*~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@obstacle(F) > @obstacle(F)"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fonctions-01",
+  "title": {
+    "fr": "Ma première fonction",
+    "en": "My first function"
+  },
+  "hint": {
+    "fr": "Mets des blocs dans la Fonction (★), puis utilise le bloc Fonction dans ton programme.",
+    "en": "Put blocks in the Function (★), then use the Function block in your program."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "call"
+  ],
+  "maxBlocks": 8,
+  "variants": [
+    {
+      "grid": [
+        ">**",
+        "*~*",
+        "***"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P P P P",
+    "fn": "F F >"
+  }
+}

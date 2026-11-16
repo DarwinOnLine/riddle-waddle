@@ -1,0 +1,28 @@
+{
+  "id": "decouverte-01",
+  "title": {
+    "fr": "Premiers pas",
+    "en": "First steps"
+  },
+  "hint": {
+    "fr": "Appuie deux fois sur la flèche droite, puis sur Lancer.",
+    "en": "Tap the right arrow twice, then Run."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        "....",
+        ">.*.",
+        "...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R"
+  }
+}

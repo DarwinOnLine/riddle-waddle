@@ -1,0 +1,29 @@
+{
+  "id": "boucles-07",
+  "title": {
+    "fr": "Téléporteurs",
+    "en": "Teleporters"
+  },
+  "hint": {
+    "fr": "Les téléporteurs du même numéro sont reliés.",
+    "en": "Teleporters with the same number are linked."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 8,
+  "variants": [
+    {
+      "grid": [
+        ">..1.*",
+        "~~~~~~",
+        "*.1..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(R) 2(L) 4(R)"
+  }
+}

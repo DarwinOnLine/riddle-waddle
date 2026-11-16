@@ -1,0 +1,30 @@
+{
+  "id": "orientation-06",
+  "title": {
+    "fr": "Le chemin d'eau",
+    "en": "The water trail"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 20,
+  "variants": [
+    {
+      "grid": [
+        "^~~~~",
+        "..*~.",
+        "~.~~.",
+        "~...*",
+        "~~~~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "> > F < F F B > F F < F F F > F"
+  }
+}

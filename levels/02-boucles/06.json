@@ -1,0 +1,31 @@
+{
+  "id": "boucles-06",
+  "title": {
+    "fr": "La patinoire",
+    "en": "The ice rink"
+  },
+  "hint": {
+    "fr": "Sur la glace, on glisse jusqu'à un obstacle !",
+    "en": "On ice, you slide until something stops you!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 10,
+  "variants": [
+    {
+      "grid": [
+        ">===#",
+        "=#==*",
+        "====.",
+        "*=#==",
+        "#===G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D R U R U D D"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "decouverte-05",
+  "title": {
+    "fr": "Le gros caillou",
+    "en": "The big boulder"
+  },
+  "hint": {
+    "fr": "On ne peut pas traverser les obstacles.",
+    "en": "You can't walk through obstacles."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        "..#..",
+        ">.#.*",
+        "....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D R R R U R"
+  }
+}

@@ -1,0 +1,48 @@
+import type { Board } from './grid'
+import { initialState, objectiveMet, Runner, type HeroState } from './interpreter'
+import { newId } from './notation'
+import type { Block, Dir, MoveMode } from './types'
+
+const MAX_STATES = 200_000
+
+function actionsFor(mode: MoveMode, eat: boolean): Block[] {
+  const base: Block[] =
+    mode === 'absolute'
+      ? (['up', 'down', 'left', 'right'] as Dir[]).map((dir) => ({ id: newId(), type: 'move', dir }))
+      : (['forward', 'backward', 'turnLeft', 'turnRight'] as const).map((type) => ({ id: newId(), type }))
+  return eat ? [...base, { id: newId(), type: 'eat' }] : base
+}
+
+const stateKey = (s: HeroState, mode: MoveMode) =>
+  `${s.r},${s.c},${mode === 'relative' ? s.dir : ''},${[...s.collected].sort().join(';')}`
+
+/**
+ * Breadth-first search for the shortest sequence of plain actions (no loops) that solves a board.
+ * Returns null when unsolvable (or too big to explore).
+ */
+export function solve(board: Board, mode: MoveMode, eat = false): Block[] | null {
+  const actions = actionsFor(mode, eat)
+  const start = initialState(board)
+  if (objectiveMet(board, start)) return []
+  const seen = new Set([stateKey(start, mode)])
+  let frontier: { state: HeroState; path: Block[] }[] = [{ state: start, path: [] }]
+
+  while (frontier.length && seen.size < MAX_STATES) {
+    const next: typeof frontier = []
+    for (const { state, path } of frontier) {
+      for (const a of actions) {
+        const runner = new Runner(board, { main: [], fn: [] }, eat, state)
+        const outcome = runner.tryAction(a)
+        if (outcome && outcome !== 'win') continue
+        const p = [...path, a]
+        if (outcome === 'win') return p
+        const k = stateKey(runner.state, mode)
+        if (seen.has(k)) continue
+        seen.add(k)
+        next.push({ state: runner.state, path: p })
+      }
+    }
+    frontier = next
+  }
+  return null
+}

@@ -1,0 +1,34 @@
+{
+  "id": "fonctions-06",
+  "title": {
+    "fr": "Le motif",
+    "en": "The pattern"
+  },
+  "hint": {
+    "fr": "Même motif, mais pas au même rythme…",
+    "en": "Same pattern, but not at the same pace…"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 18,
+  "variants": [
+    {
+      "grid": [
+        "~*~**~~*",
+        "~*~**~~*",
+        ">......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F P 2(F) P F P 3(F) P",
+    "fn": "< 2(F) 2(B) >"
+  }
+}

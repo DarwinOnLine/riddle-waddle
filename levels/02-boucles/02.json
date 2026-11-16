@@ -1,0 +1,32 @@
+{
+  "id": "boucles-02",
+  "title": {
+    "fr": "L'escalier",
+    "en": "The staircase"
+  },
+  "hint": {
+    "fr": "Une marche, c'est droite puis bas…",
+    "en": "One step is right then down…"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 4,
+  "variants": [
+    {
+      "grid": [
+        ">.~~~~",
+        "~*.~~~",
+        "~~*.~~",
+        "~~~*.~",
+        "~~~~*.",
+        "~~~~~*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "5(R D)"
+  }
+}

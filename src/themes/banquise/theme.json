@@ -1,0 +1,17 @@
+{
+  "id": "banquise",
+  "name": { "fr": "Banquise", "en": "Ice floe" },
+  "colors": {
+    "bg": "#dff3ff",
+    "bg2": "#b7e0f7",
+    "floorA": "#f4fbff",
+    "floorB": "#e3f2fb",
+    "grid": "#b9d9ec",
+    "accent": "#2f80ed",
+    "ink": "#17324d"
+  },
+  "nouns": {
+    "fr": { "hero": "le manchot", "item": "poisson", "items": "poissons", "hazard": "l'eau", "obstacle": "un rocher", "goal": "l'igloo" },
+    "en": { "hero": "the penguin", "item": "fish", "items": "fish", "hazard": "the water", "obstacle": "a rock", "goal": "the igloo" }
+  }
+}

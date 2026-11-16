@@ -1,0 +1,27 @@
+{
+  "id": "decouverte-09",
+  "title": {
+    "fr": "Le labyrinthe",
+    "en": "The maze"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 24,
+  "variants": [
+    {
+      "grid": [
+        ">.#...",
+        "~.#.#*",
+        "..#.#.",
+        ".~..#.",
+        "...#..",
+        "*....~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R D D L D D D R R R R U R U U U"
+  }
+}

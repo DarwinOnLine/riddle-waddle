@@ -1,0 +1,34 @@
+{
+  "id": "orientation-04",
+  "title": {
+    "fr": "Le tour du lac",
+    "en": "Around the lake"
+  },
+  "hint": {
+    "fr": "Un côté, puis tourner… quatre fois !",
+    "en": "One side, then turn… four times!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 6,
+  "variants": [
+    {
+      "grid": [
+        ">****",
+        "*~~~*",
+        "*~~~*",
+        "*~~~*",
+        "*****"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(4(F) >)"
+  }
+}

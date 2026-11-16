@@ -1,0 +1,31 @@
+{
+  "id": "orientation-02",
+  "title": {
+    "fr": "Le virage",
+    "en": "The bend"
+  },
+  "hint": {
+    "fr": "Tourner ne fait pas bouger : ça change la direction.",
+    "en": "Turning doesn't move you: it changes your direction."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight"
+  ],
+  "maxBlocks": 8,
+  "variants": [
+    {
+      "grid": [
+        ">..",
+        "...",
+        "..*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F F > F F"
+  }
+}

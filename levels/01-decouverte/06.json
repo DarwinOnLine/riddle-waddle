@@ -1,0 +1,26 @@
+{
+  "id": "decouverte-06",
+  "title": {
+    "fr": "Trois coins",
+    "en": "Three corners"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 16,
+  "variants": [
+    {
+      "grid": [
+        "*....",
+        ".~~~.",
+        ">...*",
+        ".~~~.",
+        "*...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "U U D D D D U U R R R R"
+  }
+}

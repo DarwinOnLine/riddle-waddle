@@ -1,0 +1,32 @@
+{
+  "id": "fonctions-07",
+  "title": {
+    "fr": "Le potager",
+    "en": "The vegetable patch"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 14,
+  "variants": [
+    {
+      "grid": [
+        ">*****",
+        "******",
+        "******",
+        "******",
+        "G....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P P",
+    "fn": "5(F) > F > 5(F) < F <"
+  }
+}

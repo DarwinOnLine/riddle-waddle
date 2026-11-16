@@ -1,0 +1,27 @@
+{
+  "id": "boucles-08",
+  "title": {
+    "fr": "Le grand serpent",
+    "en": "The big snake"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 10,
+  "variants": [
+    {
+      "grid": [
+        ">*****",
+        "******",
+        "******",
+        "******",
+        "******"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(5(R) D 5(L) D) 5(R)"
+  }
+}

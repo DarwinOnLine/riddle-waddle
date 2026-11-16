@@ -1,0 +1,38 @@
+{
+  "id": "conditions-02",
+  "title": {
+    "fr": "Jusqu'à l'eau",
+    "en": "Up to the water"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 5,
+  "variants": [
+    {
+      "grid": [
+        ">..~",
+        "..*."
+      ]
+    },
+    {
+      "grid": [
+        ">....~",
+        "....*."
+      ]
+    },
+    {
+      "grid": [
+        ">~",
+        "*."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@danger(F) > F"
+  }
+}

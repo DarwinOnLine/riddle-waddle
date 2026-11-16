@@ -1,0 +1,28 @@
+{
+  "id": "decouverte-04",
+  "title": {
+    "fr": "Plouf !",
+    "en": "Splash!"
+  },
+  "hint": {
+    "fr": "Contourne le danger !",
+    "en": "Go around the danger!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        ".....",
+        ">.~.*",
+        "....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "U R R R D R"
+  }
+}

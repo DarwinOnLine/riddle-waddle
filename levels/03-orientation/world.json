@@ -1,0 +1,12 @@
+{
+  "id": "orientation",
+  "title": {
+    "fr": "Boussole",
+    "en": "Compass"
+  },
+  "description": {
+    "fr": "Avancer et tourner",
+    "en": "Move forward and turn"
+  },
+  "color": "#845ef7"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "fonctions",
+  "title": {
+    "fr": "Fonctions",
+    "en": "Functions"
+  },
+  "description": {
+    "fr": "Ranger un motif dans une fonction",
+    "en": "Store a pattern in a function"
+  },
+  "color": "#f06595"
+}

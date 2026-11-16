@@ -1,0 +1,32 @@
+{
+  "id": "decouverte-10",
+  "title": {
+    "fr": "Grande aventure",
+    "en": "Big adventure"
+  },
+  "hint": {
+    "fr": "Prends ton temps : c'est un long voyage !",
+    "en": "Take your time: it's a long trip!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 30,
+  "variants": [
+    {
+      "grid": [
+        "*..~...",
+        "..#~.*.",
+        ">.#....",
+        "..#.~~~",
+        "*....#G",
+        ".~~.#..",
+        "...*..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "U U D D D D R R R U U R U R D L L D D D D R R U R U"
+  }
+}

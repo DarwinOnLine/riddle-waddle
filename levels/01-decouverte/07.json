@@ -1,0 +1,28 @@
+{
+  "id": "decouverte-07",
+  "title": {
+    "fr": "Rentrer à la maison",
+    "en": "Back home"
+  },
+  "hint": {
+    "fr": "Ramasse tout, puis termine sur l'arrivée !",
+    "en": "Collect everything, then end on the finish!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        ">..#.",
+        ".#.*.",
+        "...#G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R D R R D"
+  }
+}

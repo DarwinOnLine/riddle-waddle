@@ -1,0 +1,30 @@
+{
+  "id": "fonctions-03",
+  "title": {
+    "fr": "Deux croix",
+    "en": "Two crosses"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 9,
+  "variants": [
+    {
+      "grid": [
+        "~*~~~*~",
+        "*>*.*.*",
+        "~*~~~*~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P 4(F) P",
+    "fn": "4(F B >)"
+  }
+}

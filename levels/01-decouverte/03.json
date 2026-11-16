@@ -1,0 +1,24 @@
+{
+  "id": "decouverte-03",
+  "title": {
+    "fr": "Deux à la suite",
+    "en": "Two in a row"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        ">.*..",
+        ".....",
+        "....*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R D D R R"
+  }
+}

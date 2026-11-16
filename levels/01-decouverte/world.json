@@ -1,0 +1,12 @@
+{
+  "id": "decouverte",
+  "title": {
+    "fr": "Découverte",
+    "en": "Discovery"
+  },
+  "description": {
+    "fr": "Les flèches pour se déplacer",
+    "en": "Arrows to move around"
+  },
+  "color": "#4dabf7"
+}

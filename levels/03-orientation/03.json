@@ -1,0 +1,25 @@
+{
+  "id": "orientation-03",
+  "title": {
+    "fr": "Marche arrière",
+    "en": "Reverse gear"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight"
+  ],
+  "maxBlocks": 10,
+  "variants": [
+    {
+      "grid": [
+        "*.>.*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F F B B B B"
+  }
+}

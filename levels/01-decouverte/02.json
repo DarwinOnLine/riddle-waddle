@@ -1,0 +1,28 @@
+{
+  "id": "decouverte-02",
+  "title": {
+    "fr": "Vers le bas",
+    "en": "Going down"
+  },
+  "hint": {
+    "fr": "Chaque flèche fait bouger d'une case.",
+    "en": "Each arrow moves one square."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "variants": [
+    {
+      "grid": [
+        "v....",
+        ".....",
+        "...*."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D D R R R"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "boucles-05",
+  "title": {
+    "fr": "Boucle dans la boucle",
+    "en": "Loop in a loop"
+  },
+  "hint": {
+    "fr": "On peut mettre un Répéter dans un autre Répéter !",
+    "en": "You can put a Repeat inside another Repeat!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 5,
+  "variants": [
+    {
+      "grid": [
+        ">.*~~~~",
+        "~~..*~~",
+        "~~~~..*",
+        "~~~~~~*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(2(R) D)"
+  }
+}

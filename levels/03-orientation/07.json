@@ -1,0 +1,34 @@
+{
+  "id": "orientation-07",
+  "title": {
+    "fr": "Glisse !",
+    "en": "Slide!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 24,
+  "variants": [
+    {
+      "grid": [
+        "v#....",
+        "=====*",
+        "#.....",
+        "*=====",
+        ".....G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F < F < B B < F F F F F < B < F < B"
+  },
+  "stars": [
+    19,
+    23
+  ]
+}

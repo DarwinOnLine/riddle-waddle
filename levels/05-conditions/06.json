@@ -1,0 +1,45 @@
+{
+  "id": "conditions-06",
+  "title": {
+    "fr": "Pêche à la ligne",
+    "en": "Fishing line"
+  },
+  "hint": {
+    "fr": "Regarde en haut à chaque pas : objet ou danger ?",
+    "en": "Look up at every step: item or danger?"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 9,
+  "variants": [
+    {
+      "grid": [
+        "~*~*~",
+        ">...G"
+      ]
+    },
+    {
+      "grid": [
+        "*~~*~~",
+        ">....G"
+      ]
+    },
+    {
+      "grid": [
+        "~~**~",
+        ">...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< ?item(F B) > F)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "boucles-01",
+  "title": {
+    "fr": "Tout droit",
+    "en": "Straight ahead"
+  },
+  "hint": {
+    "fr": "Le bloc Répéter refait plusieurs fois ce qu'il contient. Règle le nombre avec + et −.",
+    "en": "The Repeat block does what's inside several times. Set the number with + and −."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 3,
+  "variants": [
+    {
+      "grid": [
+        ">........*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(R)"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "orientation-08",
+  "title": {
+    "fr": "Le labyrinthe tournant",
+    "en": "The twisty maze"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 22,
+  "variants": [
+    {
+      "grid": [
+        "*..#.",
+        ">#.~*",
+        "..#..",
+        "~...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "< F B B > F > F < F F F < F F B B"
+  }
+}

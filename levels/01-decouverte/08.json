@@ -1,0 +1,32 @@
+{
+  "id": "decouverte-08",
+  "title": {
+    "fr": "Miam !",
+    "en": "Yum!"
+  },
+  "hint": {
+    "fr": "Cette fois, marcher dessus ne suffit pas : appuie sur Manger quand tu es sur l'objet.",
+    "en": "This time walking over it is not enough: press Eat when you're on the item."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat"
+  ],
+  "maxBlocks": 12,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*.",
+        "....",
+        ".*.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R E D D L E"
+  }
+}

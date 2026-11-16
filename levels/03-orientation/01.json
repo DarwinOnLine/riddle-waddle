@@ -1,0 +1,29 @@
+{
+  "id": "orientation-01",
+  "title": {
+    "fr": "Droit devant",
+    "en": "Straight on"
+  },
+  "hint": {
+    "fr": "Avancer, c'est aller dans la direction de la petite flèche.",
+    "en": "Forward means going where the little arrow points."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight"
+  ],
+  "maxBlocks": 8,
+  "variants": [
+    {
+      "grid": [
+        ">...*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F F F F"
+  }
+}

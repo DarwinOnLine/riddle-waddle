@@ -1,0 +1,28 @@
+{
+  "id": "boucles-04",
+  "title": {
+    "fr": "Les créneaux",
+    "en": "Battlements"
+  },
+  "hint": {
+    "fr": "Trouve le motif qui se répète.",
+    "en": "Find the pattern that repeats."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 8,
+  "variants": [
+    {
+      "grid": [
+        "..*~..*~~",
+        ">~...~..*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(U R R D R R)"
+  }
+}

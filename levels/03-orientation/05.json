@@ -1,0 +1,30 @@
+{
+  "id": "orientation-05",
+  "title": {
+    "fr": "Les marches",
+    "en": "The steps"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 6,
+  "variants": [
+    {
+      "grid": [
+        "~~~~*",
+        "~~~*.",
+        "~~*.~",
+        "~*.~~",
+        ">.~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(F < F >)"
+  }
+}
