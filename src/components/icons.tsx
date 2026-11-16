@@ -1,4 +1,5 @@
 import type { Block, BlockType, Dir } from '../engine/types'
+import { useTheme } from '../themes/ThemeContext'
 
 const ROT: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 }
 
@@ -106,7 +107,14 @@ export function BlockIcon({ type, dir }: { type: BlockType; dir?: Dir }) {
   }
 }
 
-export const blockIconFor = (b: Block) => <BlockIcon type={b.type} dir={b.type === 'move' ? b.dir : undefined} />
+/** Block icon, except the action block which shows the theme's collectible. */
+export function ThemedBlockIcon({ type, dir }: { type: BlockType; dir?: Dir }) {
+  const { sprite } = useTheme()
+  if (type === 'eat') return <img className="icon action-icon" src={sprite('collect')} alt="" draggable={false} />
+  return <BlockIcon type={type} dir={dir} />
+}
+
+export const blockIconFor = (b: Block) => <ThemedBlockIcon type={b.type} dir={b.type === 'move' ? b.dir : undefined} />
 
 /** Category drives the block color. */
 export function blockCategory(type: BlockType): string {

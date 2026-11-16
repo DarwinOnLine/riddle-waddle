@@ -1,0 +1,39 @@
+{
+  "id": "jungle",
+  "name": {
+    "fr": "Jungle",
+    "en": "Jungle"
+  },
+  "colors": {
+    "bg": "#e4f4d2",
+    "bg2": "#bfe3a0",
+    "floorA": "#f2f9e1",
+    "floorB": "#d2e9a8",
+    "grid": "#8fb85c",
+    "accent": "#2f9e44",
+    "ink": "#1e3b17"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "œuf",
+      "items": "œufs",
+      "hazard": "la lave",
+      "obstacle": "un rocher",
+      "goal": "le nid",
+      "itemGender": "m",
+      "action": "Prendre",
+      "fall": "Ouille, ça brûle ! {hero} a marché dans la lave."
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "egg",
+      "items": "eggs",
+      "hazard": "the lava",
+      "obstacle": "a rock",
+      "goal": "the nest",
+      "action": "Take",
+      "fall": "Ouch, hot! {hero} stepped into the lava."
+    }
+  }
+}

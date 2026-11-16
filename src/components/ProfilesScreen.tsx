@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logo from '../assets/logo.svg'
 import { useI18n } from '../i18n/I18n'
 import { AVATAR_COLORS, type Profile } from '../state/storage'
 import { useStore } from '../state/store'
@@ -20,7 +21,7 @@ const totalStars = (p: Profile) => Object.values(p.progress).reduce((n, lp) => n
 
 export function ProfilesScreen({ onPlay, onSettings }: { onPlay: () => void; onSettings: () => void }) {
   const { t } = useI18n()
-  const { themes, sprite } = useTheme()
+  const { themes } = useTheme()
   const { state, dispatch } = useStore()
   const [creating, setCreating] = useState(state.profiles.length === 0)
   const [name, setName] = useState('')
@@ -40,9 +41,10 @@ export function ProfilesScreen({ onPlay, onSettings }: { onPlay: () => void; onS
   return (
     <div className="screen profiles">
       <header className="hero-header">
-        <img className="logo-hero" src={sprite('hero')} alt="" />
-        <div>
-          <h1 className="logo">{t('app.title')}</h1>
+        <div className="brand">
+          <h1 className="logo">
+            <img src={logo} alt={t('app.title')} />
+          </h1>
           <p className="tagline">{t('app.tagline')}</p>
         </div>
         <button type="button" className="icon-btn corner" onClick={onSettings} aria-label={t('settings.title')}>

@@ -1,6 +1,7 @@
 import type { BlockType, Dir } from '../engine/types'
 import { useI18n } from '../i18n/I18n'
-import { blockCategory, BlockIcon } from './icons'
+import { useTheme } from '../themes/ThemeContext'
+import { blockCategory, ThemedBlockIcon } from './icons'
 
 export type PaletteItem = { type: BlockType; dir?: Dir }
 
@@ -17,6 +18,7 @@ interface Props {
 
 export function Palette({ blocks, actionsOnly, disabled, onPick }: Props) {
   const { t } = useI18n()
+  const { nouns } = useTheme()
   const items: PaletteItem[] = []
   for (const type of ORDER) {
     if (!blocks.includes(type)) continue
@@ -27,7 +29,12 @@ export function Palette({ blocks, actionsOnly, disabled, onPick }: Props) {
   return (
     <div className="palette" role="toolbar">
       {items.map((it) => {
-        const label = it.type === 'move' ? t(`block.${it.dir!}`) : t(`block.${it.type}` as 'block.forward')
+        const label =
+          it.type === 'move'
+            ? t(`block.${it.dir!}`)
+            : it.type === 'eat'
+              ? (nouns.action ?? t('block.eat'))
+              : t(`block.${it.type}` as 'block.forward')
         const off = disabled || (actionsOnly && !ACTION_TYPES.has(it.type))
         return (
           <button
@@ -37,7 +44,7 @@ export function Palette({ blocks, actionsOnly, disabled, onPick }: Props) {
             disabled={off}
             onClick={() => onPick(it)}
           >
-            <BlockIcon type={it.type} dir={it.dir} />
+            <ThemedBlockIcon type={it.type} dir={it.dir} />
             <small>{label}</small>
           </button>
         )

@@ -3,7 +3,6 @@ import type { Frame, HeroState } from '../engine/interpreter'
 import type { Dir, MoveMode } from '../engine/types'
 import { useI18n } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
-import { FULL_TILE_ROLES } from '../themes/types'
 
 interface Props {
   board: BoardData
@@ -20,7 +19,7 @@ const ARROW_ROT: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 
 
 export function Board({ board, hero, mode, missed = [], moveMs = 250, celebrate = false }: Props) {
   const { t } = useI18n()
-  const { sprite, nouns, theme } = useTheme()
+  const { sprite, nouns, isFullTile } = useTheme()
   const event = 'event' in hero ? hero.event : 'start'
   const w = 100 / board.cols
   const h = 100 / board.rows
@@ -28,8 +27,6 @@ export function Board({ board, hero, mode, missed = [], moveMs = 250, celebrate 
   const left = board.collectibles.filter((k) => !hero.collected.has(k)).length
   // Sprites face right; mirror them when facing left (never rotated upside down).
   const flip = hero.dir === 'left'
-  const fullTile = (id: string) =>
-    FULL_TILE_ROLES.has(id) || !!theme.tiles?.find((tt) => tt.id === id && (tt.fullTile ?? ['hazard', 'slide'].includes(tt.behavior)))
 
   const cells = []
   for (let r = 0; r < board.rows; r++)
@@ -37,7 +34,7 @@ export function Board({ board, hero, mode, missed = [], moveMs = 250, celebrate 
       const id = board.tiles[r][c]
       const k = key(r, c)
       const collected = board.behaviorAt(r, c) === 'collect' && hero.collected.has(k)
-      const isFull = fullTile(id)
+      const isFull = isFullTile(id)
       cells.push(
         <div
           key={k}

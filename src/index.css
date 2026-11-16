@@ -7,7 +7,24 @@
   --t-accent: #2f80ed;
   --t-ink: #17324d;
 
+  /* Page text, set by ThemeProvider (theme ink, lightened for light themes in dark mode). */
+  --page-ink: var(--t-ink);
+
+  /* UI surfaces: overridden in dark mode below. Never use theme colors here, themes only paint the page and board. */
   --panel: #ffffffee;
+  /* Text on surfaces stays dark even when a theme's ink is light (dark themes). */
+  --panel-ink: #1d2b3a;
+  --surface: #fff;
+  --surface-2: #f1f3f5;
+  --surface-off: #e9ecef;
+  --nested: rgba(255, 255, 255, 0.65);
+  --star-off: #dee2e6;
+  --star-off-line: #adb5bd;
+  --ok-bg: #ebfbee;
+  --ko-bg: #fff5f5;
+  --warn-bg: #fff3bf;
+  --ring: #fff;
+  --logo-shadow: rgba(255, 255, 255, 0.8);
   --radius: 18px;
   --shadow: 0 4px 0 rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.08);
   --c-move: #339af0;
@@ -21,8 +38,32 @@
   --tap: 52px;
 
   font-family: 'Fredoka Variable', 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
-  color: var(--t-ink);
+  color: var(--page-ink);
+  color-scheme: light;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Dark page (dark theme or dark mode): the logo already has its own light outline, a white halo would double it. */
+:root[data-page='dark'] {
+  --logo-shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* Dark mode: data-scheme is set on <html> by ThemeProvider (choice "system" follows prefers-color-scheme in JS). */
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+  --panel: #1b2433ee;
+  --panel-ink: #e6edf5;
+  --surface: #263244;
+  --surface-2: #1d2736;
+  --surface-off: #36435a;
+  --nested: rgba(255, 255, 255, 0.06);
+  --star-off: #3a4658;
+  --star-off-line: #5c6b80;
+  --ok-bg: #1c3a27;
+  --ko-bg: #45232a;
+  --warn-bg: #4a3f14;
+  --ring: #2b3748;
+  --shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 * {
@@ -38,8 +79,25 @@ body,
 
 body {
   min-height: 100dvh;
-  background: radial-gradient(circle at 20% 0%, var(--t-bg) 0%, var(--t-bg2) 100%) fixed;
+  background: var(--t-background, radial-gradient(circle at 20% 0%, var(--t-bg) 0%, var(--t-bg2) 100%)) fixed;
+  background-color: var(--t-bg);
   overscroll-behavior: none;
+}
+
+.panel,
+.lane,
+.world,
+.modal,
+.palette,
+.bubble,
+.count,
+.toggle,
+.sensor-menu,
+.field input,
+.select,
+button,
+.btn {
+  color: var(--panel-ink);
 }
 
 button,
@@ -47,7 +105,6 @@ input,
 select,
 .btn {
   font: inherit;
-  color: inherit;
 }
 
 button,
@@ -56,7 +113,7 @@ button,
   padding: 0.4em 1em;
   border: 0;
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
   cursor: pointer;
   font-weight: 600;
@@ -183,17 +240,19 @@ input:focus-visible {
   text-align: left;
 }
 
-.logo-hero {
-  width: clamp(72px, 16vw, 120px);
-  animation: waddle 1.6s ease-in-out infinite;
+.brand {
+  text-align: center;
 }
 
 .logo {
   margin: 0;
-  font-size: clamp(2rem, 7vw, 3.4rem);
-  color: var(--t-accent);
-  text-shadow: 0 3px 0 #fff, 0 6px 0 rgba(0, 0, 0, 0.1);
-  line-height: 1;
+  line-height: 0;
+}
+
+.logo img {
+  width: min(420px, 78vw);
+  height: auto;
+  filter: drop-shadow(0 4px 0 var(--logo-shadow));
 }
 
 .tagline {
@@ -256,7 +315,7 @@ input:focus-visible {
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  border: 3px solid #fff;
+  border: 3px solid var(--ring);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
   overflow: hidden;
   flex: none;
@@ -285,7 +344,7 @@ input:focus-visible {
   padding: 10px 14px;
   border-radius: 14px;
   border: 3px solid var(--t-grid);
-  background: #fff;
+  background: var(--surface);
 }
 
 fieldset {
@@ -324,7 +383,7 @@ legend {
 }
 
 .swatch.on {
-  outline: 4px solid var(--t-ink);
+  outline: 4px solid var(--panel-ink);
   outline-offset: 2px;
 }
 
@@ -397,13 +456,28 @@ legend {
   gap: 0;
 }
 
+/* World tint as an overlay: color-mix() is not available on Safari 14. */
 .level-btn.done {
-  background: color-mix(in srgb, var(--world) 22%, #fff);
+  isolation: isolate;
+}
+
+.level-btn.done::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--world);
+  opacity: 0.22;
+  pointer-events: none;
 }
 
 .level-btn:disabled {
   opacity: 0.5;
-  background: #e9ecef;
+  background: var(--surface-off);
 }
 
 .mini-stars {
@@ -422,8 +496,8 @@ legend {
 }
 
 .star.off {
-  fill: #dee2e6;
-  stroke: #adb5bd;
+  fill: var(--star-off);
+  stroke: var(--star-off-line);
   stroke-width: 1.5;
 }
 
@@ -461,14 +535,23 @@ legend {
   max-height: calc(100dvh - 220px);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 0 0 4px #fff, 0 6px 0 4px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 4px var(--ring), 0 6px 0 4px rgba(0, 0, 0, 0.12);
   background: var(--t-floorA);
   user-select: none;
 }
 
 .cell {
   position: absolute;
-  box-shadow: inset 0 0 0 0.5px var(--t-grid);
+}
+
+/* Grid lines drawn above the tiles so every square can be counted, even on full-tile sprites. */
+.cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 0.75px var(--t-grid);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .cell.a {
@@ -499,6 +582,7 @@ legend {
 .cell.missed::after {
   content: '';
   position: absolute;
+  z-index: 2;
   inset: 6%;
   border: 4px solid var(--ko);
   border-radius: 50%;
@@ -507,6 +591,7 @@ legend {
 
 .tp-num {
   position: absolute;
+  z-index: 2;
   right: 6%;
   bottom: 4%;
   font-weight: 700;
@@ -589,7 +674,7 @@ legend {
 }
 
 .bubble {
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   padding: 12px 16px;
   font-size: 1.1rem;
@@ -601,12 +686,12 @@ legend {
 
 .bubble.ok {
   border-color: var(--ok);
-  background: #ebfbee;
+  background: var(--ok-bg);
 }
 
 .bubble.ko {
   border-color: var(--ko);
-  background: #fff5f5;
+  background: var(--ko-bg);
   animation: shake 0.35s;
 }
 
@@ -628,7 +713,7 @@ legend {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  background: #fff;
+  background: var(--surface);
   border-radius: 999px;
   padding: 6px 14px 6px 8px;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
@@ -643,7 +728,7 @@ legend {
 
 .count {
   font-weight: 700;
-  background: #fff;
+  background: var(--surface);
   padding: 6px 12px;
   border-radius: 999px;
 }
@@ -694,7 +779,7 @@ legend {
 
 .blist.nested {
   min-height: 48px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--nested);
   margin: 4px 0 2px 10px;
   border-radius: 10px;
 }
@@ -811,7 +896,7 @@ legend {
   flex-direction: column;
   gap: 4px;
   padding: 6px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow);
   min-width: 200px;
@@ -823,7 +908,7 @@ legend {
 }
 
 .sensor-menu button.on {
-  background: #fff3bf;
+  background: var(--warn-bg);
 }
 
 .else-label {
@@ -903,7 +988,7 @@ legend {
 }
 
 .modal {
-  background: #fff;
+  background: var(--surface);
   border-radius: 24px;
   box-shadow: var(--shadow);
   padding: 20px;
@@ -957,7 +1042,7 @@ legend {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #f1f3f5;
+  border-bottom: 1px solid var(--surface-2);
   font-weight: 600;
   flex-wrap: wrap;
 }
@@ -965,6 +1050,8 @@ legend {
 .setting.column {
   flex-direction: column;
   align-items: stretch;
+  /* Column + wrap makes Chrome size the theme grid as a single column (very tall cards). */
+  flex-wrap: nowrap;
 }
 
 .setting.check {
@@ -980,7 +1067,7 @@ legend {
 .seg {
   display: inline-flex;
   gap: 4px;
-  background: #f1f3f5;
+  background: var(--surface-2);
   padding: 4px;
   border-radius: 14px;
   flex-wrap: wrap;
@@ -1003,6 +1090,54 @@ legend {
   gap: 8px;
 }
 
+/* Settings: wide dialog with a fixed height; only the tab content scrolls, so switching tabs never resizes it. */
+.modal.settings {
+  width: min(760px, 100%);
+  /* 100vh first: Safari < 15.4 drops the dvh line and keeps this one. */
+  height: min(640px, calc(100vh - 32px));
+  height: min(640px, calc(100dvh - 32px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal.settings h2 {
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.tabs button {
+  flex: 1;
+  min-height: var(--tap);
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.05rem;
+}
+
+.tabs button.on {
+  background: var(--surface);
+  box-shadow: inset 0 -4px 0 var(--t-accent), 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.tab-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 4px 0;
+}
+
+.tab-panel .setting:last-child {
+  border-bottom: 0;
+}
+
 .theme-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -1016,7 +1151,7 @@ legend {
 }
 
 .theme-card.on {
-  outline: 4px solid var(--t-ink);
+  outline: 4px solid var(--panel-ink);
 }
 
 .theme-sprites {
@@ -1046,15 +1181,6 @@ legend {
   }
   50% {
     translate: 0 -3%;
-  }
-}
-@keyframes waddle {
-  0%,
-  100% {
-    rotate: -6deg;
-  }
-  50% {
-    rotate: 6deg;
   }
 }
 @keyframes jump {
@@ -1209,9 +1335,232 @@ legend {
   }
 }
 
-/* Controls inside colored blocks keep dark text on their white background. */
+/* Controls inside colored blocks: surface text, not the theme ink (light on dark themes). */
 .sensor-btn,
 .mini,
 .sensor-menu button {
-  color: var(--t-ink);
+  color: var(--panel-ink);
+}
+
+.action-icon {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);
+}
+
+/* ---------- designer ---------- */
+
+.icon-btn-spacer {
+  width: var(--tap);
+  flex: none;
+}
+
+.push-right {
+  margin-left: auto;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.select {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 0;
+  padding: 0 12px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+  max-width: 100%;
+}
+
+.designer .panel h2 {
+  margin-top: 0;
+}
+
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.custom-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.custom-list li .btn-row {
+  margin-left: auto;
+}
+
+.designer-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.tool {
+  flex-direction: column;
+  width: 74px;
+  min-height: 70px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.tool.on {
+  outline: 4px solid var(--t-accent);
+}
+
+.tool small {
+  font-size: 0.7rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.tool-img img,
+.floor-swatch {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.floor-swatch {
+  border-radius: 6px;
+  background: repeating-conic-gradient(var(--t-floorA) 0 25%, var(--t-floorB) 0 50%) 0 0 / 18px 18px;
+  border: 2px solid var(--t-grid);
+}
+
+.edit-board {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.start-dir {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  color: var(--t-accent);
+  font-size: clamp(10px, 2vw, 18px);
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 0 0 3px #fff;
+}
+
+.size-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.size-row .mini {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.field.small input {
+  font-size: 1rem;
+  padding: 8px 10px;
+  border-width: 2px;
+}
+
+details.panel summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.block-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-toggle {
+  width: 52px;
+  height: 52px;
+  min-height: 0;
+  padding: 0;
+  background: var(--surface-off);
+  opacity: 0.55;
+}
+
+.chip-toggle.on {
+  background: var(--t-accent);
+  opacity: 1;
+}
+
+.chip-toggle .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.mod-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mod-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mod-list img {
+  width: 36px;
+  height: 36px;
+}
+
+.mod-list .danger {
+  margin-left: auto;
+}
+
+.designer-entry > header {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .designer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sits on the theme's floor color, which does not follow dark mode. */
+.theme-name {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1d2b3a;
+  border-radius: 999px;
+  padding: 0 0.6em;
 }

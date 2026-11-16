@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { play, type Sfx } from '../audio/sfx'
 import { backspace, findBlock, insertBlock, laneRef, updateBlock, type Cursor } from '../engine/edit'
-import { makeRegistry, parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
+import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
 import { initialState, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
 import { countProgram, newId } from '../engine/notation'
 import type { Block, Level, Program } from '../engine/types'
@@ -70,15 +70,15 @@ function makeBlock(it: PaletteItem): Block {
 
 export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, isLast }: GameScreenProps) {
   const { t, loc } = useI18n()
-  const { nouns } = useTheme()
+  const { nouns, vars, registry: themeRegistry } = useTheme()
   const { state, dispatch } = useStore()
   const { muted, speed } = state.settings
   const moveMs = SPEED_MS[speed]
 
   const boards: BoardData[] = useMemo(() => {
-    const reg = registry ?? makeRegistry()
+    const reg = registry ?? themeRegistry
     return level.variants.map((v) => parseVariant(v, level.legend, reg))
-  }, [level, registry])
+  }, [level, registry, themeRegistry])
 
   const eatRule = !!level.rules?.eat
   const [program, setProgram] = useState<Program>(emptyProgram)
@@ -106,29 +106,28 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     const b = boards[0]
     const hasItems = b.collectibles.length > 0
     const parts: string[] = []
-    if (hasItems && b.hasGoal) parts.push(t('game.goalBoth', { items: nouns.items, goal: nouns.goal }))
-    else if (b.hasGoal) parts.push(t('game.goalReach', { goal: nouns.goal }))
-    else parts.push(t('game.goalCollect', { items: nouns.items }))
-    if (eatRule) parts.push(t('game.eatRule', { item: nouns.item }))
+    if (hasItems && b.hasGoal) parts.push(t('game.goalBoth', vars))
+    else if (b.hasGoal) parts.push(t('game.goalReach', vars))
+    else parts.push(t('game.goalCollect', vars))
+    if (eatRule) parts.push(t('game.eatRule', { ...vars, action: nouns.action ?? t('block.eat') }))
     if (boards.length > 1) parts.push(t('game.variantsInfo', { n: boards.length }))
     const hint = loc(level.hint)
     if (hint) parts.push(hint)
     return parts.join(' ')
-  }, [boards, eatRule, level.hint, loc, nouns, t])
+  }, [boards, eatRule, level.hint, loc, nouns, vars, t])
 
   // The parent remounts this screen per level (key={level.id}), so initial state is enough.
   const [message, setMessage] = useState<{ text: string; kind: MsgKind }>(() => ({ text: goalText(), kind: 'info' }))
 
   const say = (text: string, kind: MsgKind = 'info') => setMessage({ text, kind })
 
-  const outcomeText = (o: Outcome) =>
-    t(`outcome.${o}` as MessageKey, {
-      hero: nouns.hero,
-      hazard: nouns.hazard,
-      obstacle: nouns.obstacle,
-      items: nouns.items,
-      goal: nouns.goal,
-    })
+  const outcomeText = (o: Outcome) => {
+    if (o === 'fall' && nouns.fall) {
+      const txt = nouns.fall.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '')
+      return txt.charAt(0).toUpperCase() + txt.slice(1)
+    }
+    return t(`outcome.${o}` as MessageKey, vars)
+  }
 
   const stopPlayback = (msg?: string) => {
     setPb(null)
@@ -163,7 +162,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     setMissed([])
     if (on) {
       resetTraining()
-      say(t('game.trainingInfo', { hero: nouns.hero }))
+      say(t('game.trainingInfo', vars))
     } else {
       setTrainFrame(null)
       say(goalText())
@@ -236,7 +235,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     setWin(null)
     setVariant(seq[0].variant)
     setPb({ seq, s: 0, f: 0, auto, done: false })
-    say(t('game.running', { hero: nouns.hero }))
+    say(t('game.running', vars))
   }
 
   const finish = (p: Playback) => {

@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
 import { setMuted } from './audio/sfx'
+import { DesignerEditor, DesignerList } from './components/DesignerScreen'
 import { GameScreen } from './components/GameScreen'
 import { MapScreen } from './components/MapScreen'
 import { ProfilesScreen } from './components/ProfilesScreen'
 import { SettingsDialog } from './components/SettingsDialog'
 import { I18nProvider, useI18n } from './i18n/I18n'
 import { findLevel, isUnlocked, locateLevel, nextLevel } from './levels'
+import { useMods } from './mods/useMods'
+import { useCustomLevels } from './state/customLevels'
 import { useStore } from './state/store'
 import { DEFAULT_THEME_ID } from './themes'
+import { useScheme } from './themes/scheme'
 import { ThemeProvider } from './themes/ThemeContext'
 import { useHashRoute } from './useHashRoute'
 
@@ -15,6 +19,7 @@ function Routes() {
   const { t, loc } = useI18n()
   const { profile, dispatch } = useStore()
   const [route, go] = useHashRoute()
+  const { levels: customLevels } = useCustomLevels()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const settings = settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />
 
@@ -48,10 +53,30 @@ function Routes() {
     }
   }
 
+  if (page === 'designer') {
+    if (arg) return <DesignerEditor key={arg} levelId={arg} onBack={() => go('designer')} onPlay={(id) => go(`custom/${id}`)} />
+    return <DesignerList onBack={() => go('map')} onEdit={(id) => go(`designer/${id}`)} onPlay={(id) => go(`custom/${id}`)} />
+  }
+
+  if (page === 'custom' && arg) {
+    const level = customLevels.find((l) => l.id === arg)
+    if (level) {
+      return (
+        <GameScreen
+          key={level.id}
+          level={level}
+          subtitle={t('map.customTitle')}
+          onExit={() => go(`designer/${level.id}`)}
+        />
+      )
+    }
+  }
+
   return (
     <>
       <MapScreen
         onPlay={(id) => go(`play/${id}`)}
+        onDesigner={() => go('designer')}
         onSettings={() => setSettingsOpen(true)}
         onProfiles={() => {
           dispatch({ type: 'selectProfile', id: null })
@@ -65,6 +90,8 @@ function Routes() {
 
 export default function App() {
   const { state, profile } = useStore()
+  const { mods, install, uninstall } = useMods()
+  const scheme = useScheme(state.settings.appearance)
   useEffect(() => setMuted(state.settings.muted), [state.settings.muted])
   useEffect(() => {
     document.documentElement.lang = state.settings.lang
@@ -72,7 +99,7 @@ export default function App() {
 
   return (
     <I18nProvider lang={state.settings.lang}>
-      <ThemeProvider themeId={profile?.themeId ?? DEFAULT_THEME_ID}>
+      <ThemeProvider themeId={profile?.themeId ?? DEFAULT_THEME_ID} scheme={scheme} mods={mods} installMod={install} uninstallMod={uninstall}>
         <Routes />
       </ThemeProvider>
     </I18nProvider>

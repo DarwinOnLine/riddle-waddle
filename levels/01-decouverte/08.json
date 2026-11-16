@@ -1,12 +1,12 @@
 {
   "id": "decouverte-08",
   "title": {
-    "fr": "Miam !",
-    "en": "Yum!"
+    "fr": "Hop, c'est pris !",
+    "en": "Got it!"
   },
   "hint": {
-    "fr": "Cette fois, marcher dessus ne suffit pas : appuie sur Manger quand tu es sur l'objet.",
-    "en": "This time walking over it is not enough: press Eat when you're on the item."
+    "fr": "Cette fois, marcher dessus ne suffit pas : utilise le bloc d'action (celui avec l'objet) quand tu es dessus.",
+    "en": "This time walking over it is not enough: use the action block (the one showing the item) when you're on it."
   },
   "mode": "absolute",
   "blocks": [

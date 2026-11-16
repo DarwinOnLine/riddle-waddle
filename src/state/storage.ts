@@ -17,11 +17,13 @@ export interface Profile {
 }
 
 export type Speed = 'slow' | 'normal' | 'fast'
+export type Appearance = 'system' | 'light' | 'dark'
 
 export interface Settings {
   lang: Lang
   muted: boolean
   speed: Speed
+  appearance: Appearance
 }
 
 export interface SaveData {
@@ -39,7 +41,7 @@ export const emptySave = (): SaveData => ({
   version: 1,
   profiles: [],
   activeProfileId: null,
-  settings: { lang: detectLang(), muted: false, speed: 'normal' },
+  settings: { lang: detectLang(), muted: false, speed: 'normal', appearance: 'system' },
 })
 
 /** Storage may throw (private mode, blocked cookies): the game must keep working without it. */
@@ -97,6 +99,7 @@ export function normalizeSave(data: unknown): SaveData | null {
       lang: s.lang === 'en' || s.lang === 'fr' ? s.lang : base.settings.lang,
       muted: !!s.muted,
       speed: s.speed === 'slow' || s.speed === 'fast' ? s.speed : 'normal',
+      appearance: s.appearance === 'light' || s.appearance === 'dark' ? s.appearance : 'system',
     },
   }
 }

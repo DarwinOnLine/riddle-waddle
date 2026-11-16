@@ -5,11 +5,13 @@ pour guider le héros sur une grille, ramasser des objets et atteindre l'arrivé
 
 - 40 niveaux en 5 mondes : Découverte, Boucles, Boussole, Fonctions, Conditions
 - Déplacements absolus (flèches) ou relatifs (avancer / tourner), boucles, fonction, si/sinon, répéter jusqu'à
-- Thèmes visuels interchangeables, profils joueurs, étoiles, sauvegarde locale
+- 5 thèmes visuels interchangeables + thèmes perso (mods), profils joueurs, étoiles, sauvegarde locale
+- Concepteur de niveaux intégré (avec solveur et export JSON)
+- Apparence claire, sombre ou système
 - Français / anglais, tactile (tablette, téléphone) et clavier
 - Version hors ligne en **un seul fichier HTML** (double-clic, aucune installation)
 
-Spécification complète : [`docs/SPEC.md`](docs/SPEC.md).
+Spécification complète : [`docs/SPEC.md`](docs/SPEC.md) · Créer un thème ou un mod : [`docs/MODDING.md`](docs/MODDING.md).
 
 ## Démarrer
 
@@ -29,7 +31,8 @@ par le hash (`#/play/…`). Le fichier hors ligne est publié dans `dist/downloa
 
 ## Ajouter un niveau
 
-1. Créer `levels/<NN-monde>/<NN>.json` (format dans `docs/SPEC.md`), avec une solution de référence.
+1. Le plus simple : **Concepteur de niveaux** (en bas de la carte) → « Exporter (JSON) ».
+   Ou créer `levels/<NN-monde>/<NN>.json` à la main (format dans `docs/SPEC.md`), avec une solution de référence.
 2. `npm test` vérifie que la solution réussit sur toutes les variantes.
 3. Commit → Vercel redéploie.
 
@@ -39,6 +42,7 @@ par le hash (`#/play/…`). Le fichier hors ligne est publié dans `dist/downloa
 levels/            niveaux JSON (un dossier par monde, world.json + NN.json)
 src/engine/        moteur pur : grille, interpréteur, notation, validation, solveur (testé)
 src/themes/<id>/   thèmes : theme.json + un SVG par rôle (hero, collect, block, hazard, goal, slide, teleport)
+src/mods/          import de thèmes perso (.json validé, stocké dans IndexedDB)
 src/components/    écrans React (profils, carte, jeu, réglages)
 src/state/         sauvegarde localStorage (profils, progression, réglages)
 src/i18n/          fr.json / en.json

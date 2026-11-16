@@ -15,7 +15,11 @@ interface Props {
   onUpdate: (id: string, patch: Partial<Block>) => void
 }
 
-export function blockLabel(b: Block, t: (k: MessageKey, v?: Record<string, string | number>) => string): string {
+export function blockLabel(
+  b: Block,
+  t: (k: MessageKey, v?: Record<string, string | number>) => string,
+  action?: string,
+): string {
   switch (b.type) {
     case 'move':
       return t(`block.${b.dir}`)
@@ -25,6 +29,8 @@ export function blockLabel(b: Block, t: (k: MessageKey, v?: Record<string, strin
       return `${t('block.if')} ${t(`sensor.${b.cond}`)}`
     case 'until':
       return `${t('block.until')} ${t(`sensor.${b.cond}`)}`
+    case 'eat':
+      return action ?? t('block.eat')
     default:
       return t(`block.${b.type}`)
   }
@@ -48,6 +54,7 @@ const Caret = () => <span className="caret" aria-hidden="true" />
 
 export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate }: Props) {
   const { t } = useI18n()
+  const { nouns } = useTheme()
   const [sensorFor, setSensorFor] = useState<string | null>(null)
 
   const renderList = (blocks: Block[], ref: ListRef, depth: number) => {
@@ -75,7 +82,7 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
     const active = b.id === activeId
     const cls = `chip cat-${blockCategory(b.type)} ${active ? 'active' : ''}`
     const placeAfter = () => !disabled && onCursor({ ...ref, index: index + 1 })
-    const label = blockLabel(b, t)
+    const label = blockLabel(b, t, nouns.action)
 
     if (b.type === 'repeat' || b.type === 'until' || b.type === 'if') {
       const slotRef = (slot: ListRef['slot']): ListRef => ({ lane: ref.lane, parentId: b.id, slot })

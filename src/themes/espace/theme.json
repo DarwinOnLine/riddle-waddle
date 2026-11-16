@@ -1,0 +1,40 @@
+{
+  "id": "espace",
+  "name": {
+    "fr": "Espace",
+    "en": "Space"
+  },
+  "colors": {
+    "bg": "#141a3c",
+    "bg2": "#232b5e",
+    "floorA": "#8380cc",
+    "floorB": "#6a67b6",
+    "grid": "#3b3880",
+    "accent": "#6d4ae6",
+    "ink": "#eef0ff"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "étoile",
+      "items": "étoiles",
+      "hazard": "le trou noir",
+      "obstacle": "un astéroïde",
+      "goal": "la base lunaire",
+      "itemGender": "f",
+      "action": "Attraper",
+      "fall": "Oh non ! {hero} est aspiré par le trou noir."
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "star",
+      "items": "stars",
+      "hazard": "the black hole",
+      "obstacle": "an asteroid",
+      "goal": "the moon base",
+      "action": "Catch",
+      "fall": "Oh no! {hero} got sucked into the black hole."
+    }
+  },
+  "background": "radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90px 80px, #cfd6ff 50%, transparent 51%), radial-gradient(2px 2px at 150px 140px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 60px 170px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 180px 50px, #ffe9a8 50%, transparent 51%), radial-gradient(circle at 20% 0%, #2a3170 0%, #141a3c 70%)"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "pirates",
+  "name": {
+    "fr": "Pirates",
+    "en": "Pirates"
+  },
+  "colors": {
+    "bg": "#d3f3ee",
+    "bg2": "#9fe0d6",
+    "floorA": "#fdf3d8",
+    "floorB": "#ecd29a",
+    "grid": "#a9844a",
+    "accent": "#11998e",
+    "ink": "#123f3b"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "pièce d'or",
+      "items": "pièces d'or",
+      "hazard": "le tourbillon",
+      "obstacle": "un récif",
+      "goal": "le coffre",
+      "itemGender": "f",
+      "action": "Prendre",
+      "fall": "Glouglou ! {hero} est emporté par le tourbillon."
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "gold coin",
+      "items": "gold coins",
+      "hazard": "the whirlpool",
+      "obstacle": "a reef",
+      "goal": "the chest",
+      "action": "Grab",
+      "fall": "Glug glug! {hero} got swept away by the whirlpool."
+    }
+  }
+}

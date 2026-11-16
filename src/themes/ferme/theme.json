@@ -1,0 +1,39 @@
+{
+  "id": "ferme",
+  "name": {
+    "fr": "Ferme",
+    "en": "Farm"
+  },
+  "colors": {
+    "bg": "#f3f8e0",
+    "bg2": "#d9eab0",
+    "floorA": "#eef6d2",
+    "floorB": "#d2e6a0",
+    "grid": "#8fb35a",
+    "accent": "#4a8a2a",
+    "ink": "#2d3d17"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "carotte",
+      "items": "carottes",
+      "hazard": "la mare",
+      "obstacle": "une botte de foin",
+      "goal": "la cabane",
+      "itemGender": "f",
+      "action": "Cueillir",
+      "fall": "Plouf ! {hero} est tombé dans la mare."
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "carrot",
+      "items": "carrots",
+      "hazard": "the pond",
+      "obstacle": "a hay bale",
+      "goal": "the hutch",
+      "action": "Pick",
+      "fall": "Splash! {hero} fell into the pond."
+    }
+  }
+}

@@ -6,11 +6,12 @@ import { Avatar } from './ProfilesScreen'
 
 interface Props {
   onPlay: (levelId: string) => void
+  onDesigner: () => void
   onSettings: () => void
   onProfiles: () => void
 }
 
-export function MapScreen({ onPlay, onSettings, onProfiles }: Props) {
+export function MapScreen({ onPlay, onDesigner, onSettings, onProfiles }: Props) {
   const { t, loc } = useI18n()
   const { profile } = useStore()
   if (!profile) return null
@@ -71,6 +72,18 @@ export function MapScreen({ onPlay, onSettings, onProfiles }: Props) {
             </div>
           </section>
         ))}
+        <section className="world designer-entry" style={{ '--world': '#868e96' } as React.CSSProperties}>
+          <header>
+            <span className="world-num">✏️</span>
+            <div>
+              <h2>{t('map.designer')}</h2>
+              <p>{t('map.designerInfo')}</p>
+            </div>
+            <button type="button" className="primary push-right" onClick={onDesigner}>
+              {t('map.designer')} ▶
+            </button>
+          </header>
+        </section>
       </div>
     </div>
   )
