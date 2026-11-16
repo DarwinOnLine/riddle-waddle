@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { insertBlock, backspace, findBlock, laneRef, moveBlock, removeBlock, updateBlock, type Cursor } from '../engine/edit'
+import { addBlock, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { DEFAULT_LEGEND, START_CHARS, parseVariant } from '../engine/grid'
 import {
   blankLevel,
@@ -15,9 +15,9 @@ import {
   setCell,
   withMode,
 } from '../engine/levelEdit'
-import { newId, parseProgram, stringifyBlocks } from '../engine/notation'
+import { parseProgram, stringifyBlocks } from '../engine/notation'
 import { solve } from '../engine/solver'
-import type { Block, BlockType, Dir, Level, Program } from '../engine/types'
+import type { BlockType, Dir, Level, Program } from '../engine/types'
 import { ABSOLUTE_BLOCKS, RELATIVE_BLOCKS, validateLevel } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { ALL_LEVELS } from '../levels'
@@ -175,22 +175,6 @@ export function DesignerList({ onBack, onEdit, onPlay }: { onBack: () => void; o
 // Level editor
 // ---------------------------------------------------------------------------
 
-function makeBlock(it: PaletteItem): Block {
-  const id = newId()
-  switch (it.type) {
-    case 'move':
-      return { id, type: 'move', dir: it.dir ?? 'up' }
-    case 'repeat':
-      return { id, type: 'repeat', times: 2, body: [] }
-    case 'if':
-      return { id, type: 'if', cond: 'free', then: [], else: [] }
-    case 'until':
-      return { id, type: 'until', cond: 'done', body: [] }
-    default:
-      return { id, type: it.type } as Block
-  }
-}
-
 const safeProgram = (l: Level): Program => {
   try {
     return parseProgram(l.solution.main, l.solution.fn)
@@ -240,10 +224,9 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
 
   const setGrid = (g: string[]) => update({ variants: level.variants.map((v, i) => (i === variant ? { grid: g } : v)) })
 
-  const setSolution = (p: Program, c: Cursor) => {
-    const valid = !c.parentId || findBlock(p[c.lane], c.parentId)
+  const setSolution = ({ program: p, cursor: c }: Edit) => {
     setProgram(p)
-    setCursor(valid ? c : { ...laneRef('main'), index: p.main.length })
+    setCursor(ensureCursor(p, c))
     update({ solution: { main: stringifyBlocks(p.main), fn: p.fn.length ? stringifyBlocks(p.fn) : undefined } })
   }
 
@@ -303,19 +286,13 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
     try {
       const sol = solve(parseVariant(level.variants[0], level.legend), level.mode, !!level.rules?.eat)
       if (!sol) return setReport({ ok: false, lines: [t('designer.solveFail', { n: 1 })] })
-      setSolution({ main: sol, fn: [] }, { ...laneRef('main'), index: sol.length })
+      setSolution({ program: { main: sol, fn: [] }, cursor: { ...laneRef('main'), index: sol.length } })
     } catch (e) {
       setReport({ ok: false, lines: [(e as Error).message] })
     }
   }
 
-  const pick = (it: PaletteItem) => {
-    const block = makeBlock(it)
-    const next = insertBlock(program, cursor, block)
-    if (block.type === 'repeat' || block.type === 'until') setSolution(next, { lane: cursor.lane, parentId: block.id, slot: 'body', index: 0 })
-    else if (block.type === 'if') setSolution(next, { lane: cursor.lane, parentId: block.id, slot: 'then', index: 0 })
-    else setSolution(next, { ...cursor, index: cursor.index + 1 })
-  }
+  const pick = (it: PaletteItem) => setSolution(addBlock(program, cursor, makeBlock(it.type, it.dir)))
 
   const field = (key: 'title' | 'hint', lang: 'fr' | 'en', label: MessageKey) => (
     <label className="field small">
@@ -563,34 +540,18 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
               activeId={null}
               disabled={false}
               onCursor={setCursor}
-              onUpdate={(id, patch) => setSolution(updateBlock(program, id, patch), cursor)}
-              onRemove={(id) => {
-                const r = removeBlock(program, cursor, id)
-                setSolution(r.program, r.cursor)
-              }}
-              onMove={(ref, from, to) => {
-                const r = moveBlock(program, ref, from, to)
-                setSolution(r.program, r.cursor)
-              }}
+              onChange={setSolution}
+              actions={
+                <>
+                  <button type="button" onClick={autoSolve}>
+                    🔍 {t('designer.solve')}
+                  </button>
+                  <button type="button" className="primary" onClick={check}>
+                    ✔ {t('designer.check')}
+                  </button>
+                </>
+              }
             />
-            <div className="edit-bar">
-              <button
-                type="button"
-                onClick={() => {
-                  const r = backspace(program, cursor)
-                  setSolution(r.program, r.cursor)
-                }}
-                aria-label={t('game.backspace')}
-              >
-                ⌫
-              </button>
-              <button type="button" onClick={autoSolve}>
-                🔍 {t('designer.solve')}
-              </button>
-              <button type="button" className="primary" onClick={check}>
-                ✔ {t('designer.check')}
-              </button>
-            </div>
             <Palette blocks={level.blocks} actionsOnly={false} disabled={false} onPick={pick} />
             {report && (
               <div className={`bubble ${report.ok ? 'ok' : 'ko'}`} role="status">

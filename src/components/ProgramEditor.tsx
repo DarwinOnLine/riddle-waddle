@@ -1,5 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
-import { findBlock, isEmptyContainer, sameList, type Cursor, type ListRef } from '../engine/edit'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  backspace,
+  findBlock,
+  isEmptyContainer,
+  moveBlock,
+  removeBlock,
+  sameList,
+  updateBlock,
+  type Cursor,
+  type Edit,
+  type ListRef,
+} from '../engine/edit'
 import { SENSORS, type Block, type Program, type Sensor } from '../engine/types'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
@@ -11,11 +22,12 @@ interface Props {
   showFn: boolean
   activeId: string | null
   disabled: boolean
+  /** Cursor moved, program unchanged. */
   onCursor: (c: Cursor) => void
-  onUpdate: (id: string, patch: Partial<Block>) => void
-  onRemove: (id: string) => void
-  /** Moves a block within its list (`to` is an insertion index before the move). */
-  onMove: (ref: ListRef, from: number, to: number) => void
+  /** Any change to the program (settings, remove, move, ⌫), with the cursor that goes with it. */
+  onChange: (e: Edit) => void
+  /** Extra buttons in the edit bar, after ⌫. */
+  actions?: ReactNode
 }
 
 interface Drag {
@@ -83,10 +95,12 @@ export function SensorIcon({ sensor }: { sensor: Sensor }) {
 
 const Caret = () => <span className="caret" aria-hidden="true" />
 
-export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onUpdate, onRemove, onMove }: Props) {
+export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onChange, actions }: Props) {
   const { t } = useI18n()
   const { nouns } = useTheme()
   const [sensorFor, setSensorFor] = useState<string | null>(null)
+  const onUpdate = (id: string, patch: Partial<Block>) => onChange({ program: updateBlock(program, id, patch), cursor })
+  const onRemove = (id: string) => onChange(removeBlock(program, cursor, id))
   /** Non-empty container waiting for a second tap on its remove button. */
   const [armed, setArmed] = useState<string | null>(null)
 
@@ -130,7 +144,7 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
             if (!drag) return
             dropped.current = true
             setDrag(null)
-            if (drag.to !== drag.from && drag.to !== drag.from + 1) onMove(drag.ref, drag.from, drag.to)
+            if (drag.to !== drag.from && drag.to !== drag.from + 1) onChange(moveBlock(program, drag.ref, drag.from, drag.to))
           },
           onPointerCancel: () => {
             press.current = null
@@ -327,18 +341,31 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
   )
 
   return (
-    <div className="program">
-      {lane('main')}
-      {showFn && lane('fn')}
-      {drag && dragged && (
-        <div
-          className={`drag-ghost chip cat-${blockCategory(dragged.type)}`}
-          style={{ left: drag.x, top: drag.y }}
-          aria-hidden="true"
+    <>
+      <div className="program">
+        {lane('main')}
+        {showFn && lane('fn')}
+        {drag && dragged && (
+          <div
+            className={`drag-ghost chip cat-${blockCategory(dragged.type)}`}
+            style={{ left: drag.x, top: drag.y }}
+            aria-hidden="true"
+          >
+            {blockIconFor(dragged)}
+          </div>
+        )}
+      </div>
+      <div className="edit-bar">
+        <button
+          type="button"
+          onClick={() => onChange(backspace(program, cursor))}
+          disabled={disabled}
+          aria-label={t('game.backspace')}
         >
-          {blockIconFor(dragged)}
-        </div>
-      )}
-    </div>
+          ⌫
+        </button>
+        {actions}
+      </div>
+    </>
   )
 }

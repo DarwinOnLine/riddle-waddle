@@ -1,4 +1,5 @@
-import type { Block, Program } from './types'
+import { newId } from './notation'
+import type { Block, BlockType, Dir, Program } from './types'
 
 /** Identifies a list of blocks inside a program: a lane, or a slot of a container block. */
 export interface ListRef {
@@ -9,6 +10,12 @@ export interface ListRef {
 
 export interface Cursor extends ListRef {
   index: number
+}
+
+/** Result of an editing operation: the new program and where the cursor goes. */
+export interface Edit {
+  program: Program
+  cursor: Cursor
 }
 
 export const laneRef = (lane: 'main' | 'fn'): ListRef => ({ lane, parentId: null, slot: 'body' })
@@ -99,7 +106,7 @@ export function locate(p: Program, id: string): Cursor | null {
 }
 
 /** Removes a block (and its content), keeping the cursor close to where it was. */
-export function removeBlock(p: Program, cur: Cursor, id: string): { program: Program; cursor: Cursor } {
+export function removeBlock(p: Program, cur: Cursor, id: string): Edit {
   const where = locate(p, id)
   if (!where) return { program: p, cursor: cur }
   const program = removeAt(p, where, where.index)
@@ -112,7 +119,7 @@ export function removeBlock(p: Program, cur: Cursor, id: string): { program: Pro
  * Moves a block within its list. `to` is an insertion index in the list before the move (0..length).
  * The cursor lands right after the moved block, so the child sees where it went.
  */
-export function moveBlock(p: Program, ref: ListRef, from: number, to: number): { program: Program; cursor: Cursor } {
+export function moveBlock(p: Program, ref: ListRef, from: number, to: number): Edit {
   const at = to > from ? to - 1 : to
   const program = withLane(p, ref, (list) => {
     const next = [...list]
@@ -130,7 +137,7 @@ export const isEmptyContainer =(b: Block) =>
  * Backspace semantics: deletes the block before the cursor.
  * At the start of a container slot, deletes the container if it is empty, else moves the cursor out, before it.
  */
-export function backspace(p: Program, cur: Cursor): { program: Program; cursor: Cursor } {
+export function backspace(p: Program, cur: Cursor): Edit {
   if (cur.index > 0) {
     return { program: removeAt(p, cur, cur.index - 1), cursor: { ...cur, index: cur.index - 1 } }
   }
@@ -142,5 +149,34 @@ export function backspace(p: Program, cur: Cursor): { program: Program; cursor: 
   }
   return { program: p, cursor: cur }
 }
+
+/** A fresh block as picked from the palette (containers start empty, with default settings). */
+export function makeBlock(type: BlockType, dir?: Dir): Block {
+  const id = newId()
+  switch (type) {
+    case 'move':
+      return { id, type, dir: dir ?? 'up' }
+    case 'repeat':
+      return { id, type, times: 2, body: [] }
+    case 'if':
+      return { id, type, cond: 'free', then: [], else: [] }
+    case 'until':
+      return { id, type, cond: 'done', body: [] }
+    default:
+      return { id, type } as Block
+  }
+}
+
+/** Inserts at the cursor; a new container takes the cursor inside, ready to be filled. */
+export function addBlock(p: Program, cur: Cursor, block: Block): Edit {
+  const program = insertBlock(p, cur, block)
+  if (block.type === 'repeat' || block.type === 'until') return { program, cursor: { lane: cur.lane, parentId: block.id, slot: 'body', index: 0 } }
+  if (block.type === 'if') return { program, cursor: { lane: cur.lane, parentId: block.id, slot: 'then', index: 0 } }
+  return { program, cursor: { ...cur, index: cur.index + 1 } }
+}
+
+/** Falls back to the end of the main lane if the cursor's list no longer exists. */
+export const ensureCursor = (p: Program, c: Cursor): Cursor =>
+  !c.parentId || findBlock(p[c.lane], c.parentId) ? c : { ...laneRef('main'), index: p.main.length }
 
 export const isContainer = (b: Block) => b.type === 'repeat' || b.type === 'if' || b.type === 'until'

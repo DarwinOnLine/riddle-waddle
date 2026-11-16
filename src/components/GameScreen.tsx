@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { play, type Sfx } from '../audio/sfx'
-import { backspace, findBlock, insertBlock, laneRef, moveBlock, removeBlock, updateBlock, type Cursor } from '../engine/edit'
+import { addBlock, backspace, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
 import { initialState, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
-import { countProgram, newId } from '../engine/notation'
+import { countProgram } from '../engine/notation'
 import type { Block, Level, Program } from '../engine/types'
 import { starsFor, starThresholds } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
@@ -51,22 +51,6 @@ const EVENT_SFX: Partial<Record<Frame['event'], Sfx>> = {
 }
 
 const emptyProgram = (): Program => ({ main: [], fn: [] })
-
-function makeBlock(it: PaletteItem): Block {
-  const id = newId()
-  switch (it.type) {
-    case 'move':
-      return { id, type: 'move', dir: it.dir ?? 'up' }
-    case 'repeat':
-      return { id, type: 'repeat', times: 2, body: [] }
-    case 'if':
-      return { id, type: 'if', cond: 'free', then: [], else: [] }
-    case 'until':
-      return { id, type: 'until', cond: 'done', body: [] }
-    default:
-      return { id, type: it.type } as Block
-  }
-}
 
 export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, isLast }: GameScreenProps) {
   const { t, loc } = useI18n()
@@ -135,11 +119,9 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     if (msg) say(msg)
   }
 
-  const edit = (next: Program, nextCursor: Cursor) => {
-    // Keep the cursor in a list that still exists.
-    const valid = !nextCursor.parentId || findBlock(next[nextCursor.lane], nextCursor.parentId)
-    setProgram(next)
-    setCursor(valid ? nextCursor : { ...laneRef('main'), index: next.main.length })
+  const edit = (e: Edit) => {
+    setProgram(e.program)
+    setCursor(ensureCursor(e.program, e.cursor))
     setMissed([])
     setClearArmed(false)
     setPb(null)
@@ -195,23 +177,15 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
   const pick = (it: PaletteItem) => {
     if (busy) return
     sfx('tap')
-    const block = makeBlock(it)
+    const block = makeBlock(it.type, it.dir)
     if (training) return trainAction(block)
     if (full) return say(t('game.full'), 'ko')
-    const next = insertBlock(program, cursor, block)
-    if (block.type === 'repeat' || block.type === 'until') {
-      edit(next, { lane: cursor.lane, parentId: block.id, slot: 'body', index: 0 })
-    } else if (block.type === 'if') {
-      edit(next, { lane: cursor.lane, parentId: block.id, slot: 'then', index: 0 })
-    } else {
-      edit(next, { ...cursor, index: cursor.index + 1 })
-    }
+    edit(addBlock(program, cursor, block))
   }
 
   const onBackspace = () => {
     if (busy) return
-    const r = backspace(program, cursor)
-    edit(r.program, r.cursor)
+    edit(backspace(program, cursor))
   }
 
   const onClear = () => {
@@ -221,7 +195,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
       setTimeout(() => setClearArmed(false), 3000)
       return
     }
-    edit(emptyProgram(), { ...laneRef('main'), index: 0 })
+    edit({ program: emptyProgram(), cursor: { ...laneRef('main'), index: 0 } })
   }
 
   // ---- running -------------------------------------------------------------
@@ -433,24 +407,13 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
                   if (finished) setPb(null)
                   setCursor(c)
                 }}
-                onUpdate={(id, patch) => edit(updateBlock(program, id, patch), cursor)}
-                onRemove={(id) => {
-                  const r = removeBlock(program, cursor, id)
-                  edit(r.program, r.cursor)
-                }}
-                onMove={(ref, from, to) => {
-                  const r = moveBlock(program, ref, from, to)
-                  edit(r.program, r.cursor)
-                }}
+                onChange={edit}
+                actions={
+                  <button type="button" className={`danger ${clearArmed ? 'armed' : ''}`} onClick={onClear} disabled={busy || count === 0}>
+                    {t(clearArmed ? 'game.clearConfirm' : 'game.clear')}
+                  </button>
+                }
               />
-              <div className="edit-bar">
-                <button type="button" onClick={onBackspace} disabled={busy} aria-label={t('game.backspace')}>
-                  ⌫
-                </button>
-                <button type="button" className={`danger ${clearArmed ? 'armed' : ''}`} onClick={onClear} disabled={busy || count === 0}>
-                  {t(clearArmed ? 'game.clearConfirm' : 'game.clear')}
-                </button>
-              </div>
             </>
           )}
 
