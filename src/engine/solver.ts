@@ -35,7 +35,8 @@ export function solve(board: Board, mode: MoveMode, eat = false): Block[] | null
         const outcome = runner.tryAction(a)
         if (outcome && outcome !== 'win') continue
         const p = [...path, a]
-        if (outcome === 'win') return p
+        // Paths share the same action objects: give each step its own id (ids key the editor's blocks).
+        if (outcome === 'win') return p.map((b) => ({ ...b, id: newId() }))
         const k = stateKey(runner.state, mode)
         if (seen.has(k)) continue
         seen.add(k)
