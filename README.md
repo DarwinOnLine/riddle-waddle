@@ -30,6 +30,8 @@ npm run serve      # serves dist/ with npx http-server
 
 Default **Vite** preset (build `npm run build`, output `dist/`). No server config needed: routing goes through
 the hash (`#/play/…`). The offline file is published in `dist/download/` and offered in the settings.
+Missing paths get `public/404.html` (Vercel serves `404.html` from the output root): a standalone page, so it
+inlines everything and only uses absolute URLs.
 
 The link preview image (`public/og-image.png`, referenced by the Open Graph tags in `index.html`) is rendered from
 the logo by `scripts/og-image.sh` (ImageMagick + librsvg): re-run it when the logo changes. The tags use the absolute
