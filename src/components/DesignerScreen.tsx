@@ -16,7 +16,7 @@ import {
   withMode,
 } from '../engine/levelEdit'
 import { parseProgram, stringifyBlocks } from '../engine/notation'
-import { solve } from '../engine/solver'
+import { compressRuns, solve } from '../engine/solver'
 import type { BlockType, Dir, Level, Program } from '../engine/types'
 import { ABSOLUTE_BLOCKS, RELATIVE_BLOCKS, validateLevel } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
@@ -286,7 +286,8 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
     try {
       const sol = solve(parseVariant(level.variants[0], level.legend), level.mode, !!level.rules?.eat)
       if (!sol) return setReport({ ok: false, lines: [t('designer.solveFail', { n: 1 })] })
-      setSolution({ program: { main: sol, fn: [] }, cursor: { ...laneRef('main'), index: sol.length } })
+      const main = level.blocks.includes('repeat') ? compressRuns(sol) : sol
+      setSolution({ program: { main, fn: [] }, cursor: { ...laneRef('main'), index: main.length } })
     } catch (e) {
       setReport({ ok: false, lines: [(e as Error).message] })
     }

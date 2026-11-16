@@ -100,7 +100,8 @@ Accessible depuis la carte (`#/designer`). Peinture des cases (glisser pour pein
 tourner ; téléporteurs numérotés par paires automatiquement ; cases des mods installés ajoutées à la `legend`),
 taille 3–10, onglets de variantes, mode, blocs autorisés, maximum de blocs, règle « ramasser avec le bloc
 d'action », solution de référence écrite avec l'éditeur du jeu, « Vérifier » (`validateLevel`), « Trouver une
-solution » (solveur BFS, une seule variante, sans boucle). Copie d'un niveau de la campagne, import/export JSON.
+solution » (solveur BFS sur des déplacements simples, une seule variante ; si « Répéter » est autorisé, 3 déplacements
+identiques ou plus à la suite sont regroupés en boucle, jusqu'à 9). Copie d'un niveau de la campagne, import/export JSON.
 « Mes niveaux » en localStorage (`riddle-waddle:levels`) ; export JSON → `levels/<monde>/` → commit → Vercel redéploie.
 
 ## Interface

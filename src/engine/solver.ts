@@ -47,3 +47,31 @@ export function solve(board: Board, mode: MoveMode, eat = false): Block[] | null
   }
   return null
 }
+
+/** Same limits as the editor's −/+ buttons. */
+const MAX_TIMES = 9
+/** Below 3, a loop saves nothing (2 moves = repeat + 1 move) and reads worse for a child. */
+const MIN_RUN = 3
+
+const sameAction = (a: Block, b: Block) => a.type === b.type && (a.type !== 'move' || a.dir === (b as typeof a).dir)
+
+/**
+ * Folds runs of identical actions into "repeat" blocks: R R R R D D → 4(R) D D.
+ * Runs longer than 9 are split (11 × R → 9(R) R R).
+ */
+export function compressRuns(blocks: Block[]): Block[] {
+  const out: Block[] = []
+  let i = 0
+  while (i < blocks.length) {
+    let n = 1
+    while (i + n < blocks.length && sameAction(blocks[i], blocks[i + n])) n++
+    for (let left = n; left > 0; ) {
+      const take = Math.min(left, MAX_TIMES)
+      if (take >= MIN_RUN) out.push({ id: newId(), type: 'repeat', times: take, body: [{ ...blocks[i], id: newId() }] })
+      else for (let k = 0; k < take; k++) out.push({ ...blocks[i], id: newId() })
+      left -= take
+    }
+    i += n
+  }
+  return out
+}
