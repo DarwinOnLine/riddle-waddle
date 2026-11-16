@@ -1,6 +1,7 @@
 {
   "app.title": "Riddle Waddle",
   "app.tagline": "Program your hero, one step at a time!",
+  "app.madeBy": "Made by",
   "profiles.title": "Who's playing?",
   "profiles.new": "New player",
   "profiles.name": "Name",

@@ -55,3 +55,8 @@ src/components/    React screens (profiles, map, game, settings)
 src/state/         localStorage save (profiles, progress, settings)
 src/i18n/          fr.json / en.json
 ```
+
+## Credits
+
+Made by [DarwinOnLine](https://github.com/DarwinOnLine) · Inspired by TuxBot (Primàbord / RUN Mayenne) ·
+Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License)

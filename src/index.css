@@ -170,6 +170,28 @@ input:focus-visible {
   opacity: 0.7;
 }
 
+.credits {
+  margin: 0;
+  padding: 0 16px max(10px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.credits a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.credits .icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 3px;
+  vertical-align: -0.15em;
+  opacity: 1;
+}
+
 .icon {
   width: 1.6em;
   height: 1.6em;
@@ -186,11 +208,19 @@ input:focus-visible {
 
 /* ---------- screens ---------- */
 
+/* App shell: the screen fills the viewport, the credits footer sits right below it (bottom of the viewport on short pages). */
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 .screen {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-  min-height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;

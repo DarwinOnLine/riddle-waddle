@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { setMuted } from './audio/sfx'
+import { Credits } from './components/Credits'
 import { DesignerEditor, DesignerList } from './components/DesignerScreen'
 import { GameScreen } from './components/GameScreen'
 import { MapScreen } from './components/MapScreen'
@@ -100,7 +101,10 @@ export default function App() {
   return (
     <I18nProvider lang={state.settings.lang}>
       <ThemeProvider themeId={profile?.themeId ?? DEFAULT_THEME_ID} scheme={scheme} mods={mods} installMod={install} uninstallMod={uninstall}>
-        <Routes />
+        <div className="app">
+          <Routes />
+          <Credits />
+        </div>
       </ThemeProvider>
     </I18nProvider>
   )
