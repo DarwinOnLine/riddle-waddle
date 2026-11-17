@@ -39,7 +39,8 @@ production URL `https://riddle-waddle.vercel.app/`: update them if the domain ch
 
 Analytics (PostHog, optional): set `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` in the Vercel project's environment
 variables (build-time, a redeploy is needed). Without them, nothing is loaded. The PostHog project is shared with other
-apps: filter on the `app = riddle-waddle` property. What is tracked and what never is: `src/analytics.ts`.
+apps: filter on the `app = riddle-waddle` property. Uncaught errors and unhandled rejections are sent to PostHog Error
+tracking. What is tracked and what never is: `src/analytics.ts`.
 
 ## Adding a level
 

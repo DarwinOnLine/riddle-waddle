@@ -97,8 +97,9 @@ mods dans IndexedDB.
 Mesure d'audience anonyme (PostHog, `src/analytics.ts`), bornée parce que le public est mineur : événements
 explicites seulement (pages vues, niveau commencé / réussi / quitté, échecs, designer, export, téléchargement,
 langue, thème), sans autocapture, replay ni identifiant stocké (persistance mémoire, aucun profil). Jamais de
-prénom ni de contenu créé (niveaux perso → `custom`, mods → `mod`). Absente de la version hors ligne et sans
-les variables `VITE_POSTHOG_*`.
+prénom ni de contenu créé (niveaux perso → `custom`, mods → `mod`). Suivi d'erreurs : erreurs non interceptées
+et promesses rejetées seulement (jamais la console), y compris celles levées avant le chargement du SDK.
+Absente de la version hors ligne et sans les variables `VITE_POSTHOG_*`.
 
 ## Concepteur de niveaux
 
