@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { parseVariant } from '../engine/grid'
 import type { BlockType } from '../engine/types'
 import { validateLevel } from '../engine/validate'
-import { ALL_LEVELS, WORLDS } from './index'
+import type { Profile } from '../state/storage'
+import { ALL_LEVELS, isUnlocked, WORLDS } from './index'
 
 const MIN_LEVELS_PER_WORLD = 20
 
@@ -76,5 +77,36 @@ describe('bundled levels', () => {
     expect([1, 2, 3]).toContain(level.difficulty)
     const early = level.blocks.filter((b) => worldIndex(INTRODUCED_IN[b]) > wi)
     expect(early, 'blocks offered before their world').toEqual([])
+  })
+})
+
+describe('isUnlocked', () => {
+  const profile = (won: string[], unlockAll = false): Profile => ({
+    id: 'p',
+    name: 'Lou',
+    avatar: 'banquise',
+    color: '#000',
+    themeId: 'banquise',
+    unlockAll,
+    progress: Object.fromEntries(won.map((id) => [id, { stars: 3, best: 1 }])),
+  })
+  const id = (i: number) => ALL_LEVELS[i].id
+
+  it('opens the first level, then each level once the previous one is won', () => {
+    expect(isUnlocked(id(0), profile([]))).toBe(true)
+    expect(isUnlocked(id(1), profile([]))).toBe(false)
+    expect(isUnlocked(id(1), profile([id(0)]))).toBe(true)
+  })
+
+  it('keeps a won level open even when the one before it is not won (levels added later)', () => {
+    const p = profile([id(5)])
+    expect(isUnlocked(id(5), p)).toBe(true)
+    expect(isUnlocked(id(6), p)).toBe(true)
+    expect(isUnlocked(id(4), p)).toBe(false)
+  })
+
+  it('opens everything in teacher mode, nothing without a profile', () => {
+    expect(isUnlocked(id(42), profile([], true))).toBe(true)
+    expect(isUnlocked(id(0), null)).toBe(false)
   })
 })

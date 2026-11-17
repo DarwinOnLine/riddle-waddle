@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseVariant } from './grid'
-import { runProgram, Runner } from './interpreter'
-import { countProgram, parseBlocks, parseProgram, stringifyBlocks } from './notation'
-import type { Level } from './types'
+import { frontKind, initialState, runProgram, Runner, test as testCondition } from './interpreter'
+import { countProgram, parseBlocks, parseProgram, stringifyBlocks, usedTypes } from './notation'
+import type { Condition, Level } from './types'
 import { starsFor, validateLevel } from './validate'
 
 const board = (...grid: string[]) => parseVariant({ grid })
@@ -136,5 +136,109 @@ describe('validateLevel', () => {
     expect(starsFor(level, 2)).toBe(3)
     expect(starsFor(level, 4)).toBe(2)
     expect(starsFor(level, 5)).toBe(1)
+  })
+
+  it('rejects repeat counts the editor cannot build', () => {
+    const blocks: Level['blocks'] = [...level.blocks, 'repeat']
+    expect(validateLevel({ ...level, blocks, solution: { main: '10(F)' } })).toContainEqual({
+      code: 'repeat-range',
+      detail: '10',
+    })
+    expect(validateLevel({ ...level, blocks, solution: { main: '2(1(F))' } })).toContainEqual({
+      code: 'repeat-range',
+      detail: '1',
+    })
+  })
+})
+
+describe('logic conditions', () => {
+  // The hero faces a rock: obstacle is true, free / danger / item are false.
+  const b = board('>#')
+  const s = initialState(b)
+  const check = (c: Condition) => testCondition(b, s, c)
+
+  it('negates with NOT', () => {
+    expect(check({ cond: 'free' })).toBe(false)
+    expect(check({ cond: 'free', not: true })).toBe(true)
+  })
+
+  it('combines two sensors with AND / OR, each side negatable', () => {
+    expect(check({ cond: 'obstacle', op: 'and', cond2: 'danger', not2: true })).toBe(true)
+    expect(check({ cond: 'obstacle', op: 'and', cond2: 'danger' })).toBe(false)
+    expect(check({ cond: 'free', op: 'or', cond2: 'danger' })).toBe(false)
+    expect(check({ cond: 'free', op: 'or', cond2: 'obstacle' })).toBe(true)
+    expect(check({ cond: 'free', not: true, op: 'and', cond2: 'item', not2: true })).toBe(true)
+  })
+
+  it('ignores an operator without a second sensor', () => {
+    expect(check({ cond: 'free', op: 'or' })).toBe(false)
+    expect(check({ cond: 'obstacle', op: 'and' })).toBe(true)
+  })
+
+  it('runs combined conditions from the notation', () => {
+    // Walks until it hits a rock OR water: stops in front of whichever comes first.
+    const end = (grid: string) => {
+      const { frames } = run([grid], '@obstacle|danger(F)')
+      return frames[frames.length - 1]
+    }
+    expect(end('>..~')).toMatchObject({ r: 0, c: 2 })
+    expect(end('>.#.')).toMatchObject({ r: 0, c: 1 })
+  })
+})
+
+describe('switch', () => {
+  it('classifies the tile in front, first match wins', () => {
+    expect(frontKind(board('>*'), initialState(board('>*')))).toBe('item')
+    expect(frontKind(board('>~'), initialState(board('>~')))).toBe('danger')
+    expect(frontKind(board('>#'), initialState(board('>#')))).toBe('obstacle')
+    expect(frontKind(board('.>'), initialState(board('.>')))).toBe('obstacle')
+    expect(frontKind(board('>.'), initialState(board('>.')))).toBe('free')
+    expect(frontKind(board('>G'), initialState(board('>G')))).toBe('free')
+  })
+
+  it('treats an item already picked up as free', () => {
+    const b = board('>*')
+    expect(frontKind(b, { ...initialState(b), collected: new Set(['0,1']) })).toBe('free')
+  })
+
+  it('runs exactly one branch', () => {
+    // The item branch wins over free: the free branch (two steps) would walk off the board.
+    expect(run(['>*'], '%[item(F) free(F F)]').outcome).toBe('win')
+    expect(run(['>.~*'], '%[danger(>) free(F)] %[danger(F) free(F)]').outcome).toBe('fall')
+  })
+
+  it('does nothing in an empty branch', () => {
+    expect(run(['>*'], '%[free(F)]').outcome).toBe('incomplete')
+    expect(run(['>*'], '%[]').outcome).toBe('incomplete')
+  })
+})
+
+describe('logic and switch notation', () => {
+  it('round-trips NOT / AND / OR on both sides', () => {
+    const src = '?!free&!item(F)(>) @done|danger(F) ?obstacle|!done(<)'
+    expect(stringifyBlocks(parseBlocks(src))).toBe(src)
+  })
+
+  it('round-trips switches in canonical case order, empty cases dropped', () => {
+    expect(stringifyBlocks(parseBlocks('%[free(F) item(F E)]'))).toBe('%[item(F E) free(F)]')
+    expect(stringifyBlocks(parseBlocks('%[]'))).toBe('%[]')
+  })
+
+  it('rejects a case given twice or a sensor that is not a case', () => {
+    expect(() => parseBlocks('%[item(F) item(>)]')).toThrow(/twice/)
+    expect(() => parseBlocks('%[done(F)]')).toThrow(/not a switch case/)
+  })
+
+  it('does not count operators as blocks', () => {
+    expect(countProgram(parseProgram('?free&!item(F)(>)'))).toBe(3)
+    expect(countProgram(parseProgram('%[item(F E) danger(<)]'))).toBe(4)
+  })
+
+  it('reports the operators a program uses', () => {
+    expect([...usedTypes(parseBlocks('?free&!item(F)'))]).toEqual(expect.arrayContaining(['if', 'not', 'and']))
+    expect([...usedTypes(parseBlocks('@done|danger(F)'))]).not.toContain('not')
+    expect([...usedTypes(parseBlocks('%[free(?!free(F))]'))]).toEqual(
+      expect.arrayContaining(['switch', 'if', 'not', 'forward']),
+    )
   })
 })
