@@ -1,0 +1,33 @@
+{
+  "id": "fonctions-01",
+  "title": {
+    "fr": "Ma première fonction",
+    "en": "My first function"
+  },
+  "hint": {
+    "fr": "Une Fonction, c'est une recette : écris-la une fois dans la Fonction (★), puis utilise le bloc Fonction autant que tu veux.",
+    "en": "A Function is a recipe: write it once in the Function (★), then use the Function block as often as you like."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "call"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">**",
+        "*~*",
+        "***"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P P P P",
+    "fn": "F F >"
+  }
+}

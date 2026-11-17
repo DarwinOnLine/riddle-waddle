@@ -1,0 +1,53 @@
+{
+  "id": "non-09",
+  "title": {
+    "fr": "Le grand ménage",
+    "en": "Spring cleaning"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">.*..~",
+        "#.*...",
+        "~...*.",
+        "..*...",
+        "G~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">...#",
+        "..*..",
+        ".*..~",
+        "~.*..",
+        "..*..",
+        "#...*",
+        "~G~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">....*.#",
+        "~.*.....",
+        "#....*.~",
+        ".*......",
+        "G~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) > F > @!free(F) < F <)"
+  }
+}

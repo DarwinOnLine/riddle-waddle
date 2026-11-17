@@ -1,0 +1,60 @@
+{
+  "id": "et-ou-16",
+  "title": {
+    "fr": "Demi-tour au bord de l'eau",
+    "en": "U-turn at the water"
+  },
+  "hint": {
+    "fr": "Devant l'eau OU une fois arrivé, fais demi-tour.",
+    "en": "At the water OR once arrived, turn around."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "if",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".*.G.#",
+        ".####.",
+        ".>.*~.",
+        "###.##",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        "..~...",
+        ".#*...",
+        "G#.#..",
+        "*#.#..",
+        "..^#.."
+      ]
+    },
+    {
+      "grid": [
+        ".....#",
+        ".~*..<",
+        "....#.",
+        ".....*",
+        "...G.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(9(?danger|done(> >)(?free(F E)(>))))"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fonctions-12",
+  "title": {
+    "fr": "Le chemin de ronde",
+    "en": "The wall walk"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "**~**~~**~",
+        "..~..~~..~",
+        "..~..~~..~",
+        ">........G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(P F) F P",
+    "fn": "< 3(F) > F > 3(F) < F"
+  }
+}

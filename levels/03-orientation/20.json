@@ -1,0 +1,33 @@
+{
+  "id": "orientation-20",
+  "title": {
+    "fr": "Le grand rallye",
+    "en": "The grand rally"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "*===1~G",
+        "=~~~~~=",
+        "=.#*==.",
+        "2~~~~~=",
+        "=#==*=.",
+        "=~~~~~1",
+        "v===.=2"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "B 3(B < B F >) B"
+  }
+}

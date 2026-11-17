@@ -1,0 +1,52 @@
+{
+  "id": "final-03",
+  "title": {
+    "fr": "L'escalier gourmand",
+    "en": "The greedy staircase"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">**.....",
+        "...***..",
+        "......*.",
+        ".......*",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        ">***....",
+        "....*...",
+        ".....**.",
+        ".......*",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        ">*......",
+        "..*****.",
+        ".......~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!item(F E) > F <)"
+  }
+}

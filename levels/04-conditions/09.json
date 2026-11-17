@@ -1,0 +1,54 @@
+{
+  "id": "conditions-09",
+  "title": {
+    "fr": "La ronde",
+    "en": "The patrol"
+  },
+  "hint": {
+    "fr": "Un « Répéter » peut contenir un « Répéter jusqu'à » : une boucle qui en transporte une autre. Fais tout le tour !",
+    "en": "A \"Repeat\" can hold a \"Repeat until\": a loop carrying another loop. Go all the way round!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..*.",
+        "*~~~.",
+        ".~~~*",
+        "..*.."
+      ]
+    },
+    {
+      "grid": [
+        ">.....*",
+        ".~~~~~.",
+        "*~~~~~.",
+        ".~~~~~.",
+        "...*..."
+      ]
+    },
+    {
+      "grid": [
+        "#####",
+        "#>.*#",
+        "#*~.#",
+        "#.*.#",
+        "#####"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(@obstacle(F) >)"
+  }
+}

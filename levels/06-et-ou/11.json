@@ -1,0 +1,56 @@
+{
+  "id": "et-ou-11",
+  "title": {
+    "fr": "Rocher à droite, eau à gauche",
+    "en": "Rock right, water left"
+  },
+  "hint": {
+    "fr": "Avance seulement si c'est libre ET que tu n'es pas arrivé. Sinon, le titre te dit de quel côté tourner !",
+    "en": "Only move if it's clear AND you haven't arrived. Otherwise, the title tells you which way to turn!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "if",
+    "not",
+    "and"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..#.G",
+        "......",
+        ".....~",
+        "..~...",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        "..#....",
+        ".....~.",
+        "......G",
+        ".......",
+        ">..~..."
+      ]
+    },
+    {
+      "grid": [
+        "~.....",
+        "......",
+        "G.~...",
+        "......",
+        "..*...",
+        ".#.*.<"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(9(?free&!done(F)(?danger(<)(>))))"
+  }
+}

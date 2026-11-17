@@ -12,6 +12,7 @@
     "turnRight"
   ],
   "maxBlocks": 10,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

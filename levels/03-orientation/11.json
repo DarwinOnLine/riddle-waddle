@@ -1,0 +1,33 @@
+{
+  "id": "orientation-11",
+  "title": {
+    "fr": "Patin à reculons",
+    "en": "Skating backward"
+  },
+  "hint": {
+    "fr": "Sur la glace, on glisse aussi en reculant !",
+    "en": "On ice, you slide backward too!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ".=====G",
+        ".~~~~~~",
+        "*=====>"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(B > B)"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "selon-06",
+  "title": {
+    "fr": "Le yoyo des marches",
+    "en": "Yo-yo steps"
+  },
+  "hint": {
+    "fr": "Un rocher ? Monte d'une marche. De l'eau ? Descends d'une marche.",
+    "en": "A rock? Step up. Water? Step down."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".........",
+        ".........",
+        ".....~...",
+        "...#..~..",
+        ">.#....G.",
+        "........."
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        ">~......",
+        "...~....",
+        "...~..G.",
+        ".....#..",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        "........",
+        "......G.",
+        "...~.#..",
+        ".#...#..",
+        ">#......",
+        "........"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[danger(> F <) obstacle(< F >) free(F)])"
+  }
+}

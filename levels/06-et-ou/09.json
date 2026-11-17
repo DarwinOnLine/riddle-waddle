@@ -1,0 +1,62 @@
+{
+  "id": "et-ou-09",
+  "title": {
+    "fr": "Les lacets du col",
+    "en": "Mountain hairpins"
+  },
+  "hint": {
+    "fr": "Deux virages à droite, puis deux à gauche… et recommence !",
+    "en": "Two right turns, then two left turns… and start again!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">......",
+        ".......",
+        ".......",
+        "......#",
+        "...G...",
+        "#......",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ".>...~.",
+        "#......",
+        "....~..",
+        ".G.....",
+        ".......",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ">....~",
+        "......",
+        "......",
+        "......",
+        "....~.",
+        "...G..",
+        "~....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(2(@done|!free(F) >) 2(@done|!free(F) <))"
+  }
+}

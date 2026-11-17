@@ -1,0 +1,59 @@
+{
+  "id": "selon-04",
+  "title": {
+    "fr": "Le goûter malin",
+    "en": "The clever snack"
+  },
+  "hint": {
+    "fr": "Ici, chaque poisson se mange avec le bloc d'action. Le regarder très fort en passant ne suffit pas.",
+    "en": "Here, every fish must be eaten with the action block. Staring at it really hard on the way past doesn't count."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 1,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".#....",
+        ".***#.",
+        ".*~*..",
+        "#***..",
+        "..**..",
+        "..^..."
+      ]
+    },
+    {
+      "grid": [
+        ">*****",
+        "~*****",
+        ".****#",
+        ".~..*."
+      ]
+    },
+    {
+      "grid": [
+        "....~.",
+        ".~***.",
+        "..*#*.",
+        "..***~",
+        "..**..",
+        "...^.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) obstacle(>) danger(<)])"
+  }
+}

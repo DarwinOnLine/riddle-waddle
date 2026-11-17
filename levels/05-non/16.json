@@ -1,0 +1,55 @@
+{
+  "id": "non-16",
+  "title": {
+    "fr": "Le belvédère",
+    "en": "The lookout"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        ".......",
+        "..~*...",
+        ".....G#",
+        "*~.....",
+        ">..#..."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "...~...",
+        "...G...",
+        "*.~....",
+        ">...~.."
+      ]
+    },
+    {
+      "grid": [
+        "....~*..",
+        "......G#",
+        ".~*~....",
+        ".....#..",
+        "........",
+        "*.......",
+        ">.~....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(< ?!danger(F B) > F) < ?!done(@!free(F) >))"
+  }
+}

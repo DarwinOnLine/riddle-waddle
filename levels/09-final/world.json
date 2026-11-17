@@ -1,0 +1,12 @@
+{
+  "id": "final",
+  "title": {
+    "fr": "Le grand défi",
+    "en": "The great challenge"
+  },
+  "description": {
+    "fr": "Tout ce que tu as appris, en même temps. Échauffe-toi bien !",
+    "en": "Everything you've learned, all at once. Warm up first!"
+  },
+  "color": "#495057"
+}

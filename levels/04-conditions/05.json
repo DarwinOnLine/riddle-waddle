@@ -1,0 +1,46 @@
+{
+  "id": "conditions-05",
+  "title": {
+    "fr": "Le rocher surprise",
+    "en": "Surprise boulder"
+  },
+  "hint": {
+    "fr": "Un obstacle te barre la route ? Fais le détour par en haut, puis reprends ton chemin, l'air de rien.",
+    "en": "Something in your way? Go round it over the top, then carry on as if nothing happened."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 14,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "......",
+        ">.#..G"
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        ">#..#..G"
+      ]
+    },
+    {
+      "grid": [
+        "....",
+        ">..G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(?obstacle(< F > F F > F <)(F))"
+  }
+}

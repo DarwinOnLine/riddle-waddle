@@ -1,11 +1,11 @@
 import { newId } from './notation'
-import type { Block, BlockType, Dir, Program } from './types'
+import { childSlots, CONTAINER_SLOTS, SWITCH_CASES, type Block, type BlockType, type Dir, type Program, type Slot } from './types'
 
 /** Identifies a list of blocks inside a program: a lane, or a slot of a container block. */
 export interface ListRef {
   lane: 'main' | 'fn'
   parentId: string | null
-  slot: 'body' | 'then' | 'else'
+  slot: Slot
 }
 
 export interface Cursor extends ListRef {
@@ -23,18 +23,22 @@ export const laneRef = (lane: 'main' | 'fn'): ListRef => ({ lane, parentId: null
 export const sameList = (a: ListRef, b: ListRef) =>
   a.lane === b.lane && a.parentId === b.parentId && a.slot === b.slot
 
-function childList(b: Block, slot: ListRef['slot']): Block[] | null {
-  if (b.type === 'repeat' || b.type === 'until') return slot === 'body' ? b.body : null
-  if (b.type === 'if') return slot === 'then' ? b.then : slot === 'else' ? b.else : null
-  return null
+function childList(b: Block, slot: Slot): Block[] | null {
+  return childSlots(b).find(([s]) => s === slot)?.[1] ?? null
+}
+
+/** Copy of a container with every child list passed through `fn`. */
+function mapChildren(b: Block, fn: (list: Block[], slot: Slot) => Block[]): Block {
+  const slots = childSlots(b)
+  if (!slots.length) return b
+  return { ...b, ...Object.fromEntries(slots.map(([s, list]) => [s, fn(list, s)])) } as Block
 }
 
 export function findBlock(blocks: Block[], id: string): Block | null {
   for (const b of blocks) {
     if (b.id === id) return b
-    for (const slot of ['body', 'then', 'else'] as const) {
-      const list = childList(b, slot)
-      const found = list && findBlock(list, id)
+    for (const [, list] of childSlots(b)) {
+      const found = findBlock(list, id)
       if (found) return found
     }
   }
@@ -51,17 +55,11 @@ export function getList(p: Program, ref: ListRef): Block[] {
 /** Immutably replaces the list designated by `ref`. */
 function mapList(blocks: Block[], ref: ListRef, fn: (list: Block[]) => Block[]): Block[] {
   if (!ref.parentId) return fn(blocks)
-  return blocks.map((b) => {
-    if (b.id === ref.parentId) {
-      if ((b.type === 'repeat' || b.type === 'until') && ref.slot === 'body') return { ...b, body: fn(b.body) }
-      if (b.type === 'if' && ref.slot === 'then') return { ...b, then: fn(b.then) }
-      if (b.type === 'if' && ref.slot === 'else') return { ...b, else: fn(b.else) }
-      return b
-    }
-    if (b.type === 'repeat' || b.type === 'until') return { ...b, body: mapList(b.body, ref, fn) }
-    if (b.type === 'if') return { ...b, then: mapList(b.then, ref, fn), else: mapList(b.else, ref, fn) }
-    return b
-  })
+  return blocks.map((b) =>
+    b.id === ref.parentId
+      ? mapChildren(b, (list, slot) => (slot === ref.slot ? fn(list) : list))
+      : mapChildren(b, (list) => mapList(list, ref, fn)),
+  )
 }
 
 const withLane = (p: Program, ref: ListRef, fn: (list: Block[]) => Block[]): Program => ({
@@ -79,12 +77,7 @@ export function removeAt(p: Program, at: ListRef, index: number): Program {
 
 export function updateBlock(p: Program, id: string, patch: Partial<Block>): Program {
   const visit = (blocks: Block[]): Block[] =>
-    blocks.map((b) => {
-      if (b.id === id) return { ...b, ...patch } as Block
-      if (b.type === 'repeat' || b.type === 'until') return { ...b, body: visit(b.body) }
-      if (b.type === 'if') return { ...b, then: visit(b.then), else: visit(b.else) }
-      return b
-    })
+    blocks.map((b) => (b.id === id ? ({ ...b, ...patch } as Block) : mapChildren(b, visit)))
   return { main: visit(p.main), fn: visit(p.fn) }
 }
 
@@ -94,9 +87,8 @@ export function locate(p: Program, id: string): Cursor | null {
     for (let i = 0; i < blocks.length; i++) {
       const b = blocks[i]
       if (b.id === id) return { ...ref, index: i }
-      for (const slot of ['body', 'then', 'else'] as const) {
-        const list = childList(b, slot)
-        const found = list && search(list, { lane: ref.lane, parentId: b.id, slot })
+      for (const [slot, list] of childSlots(b)) {
+        const found = search(list, { lane: ref.lane, parentId: b.id, slot })
         if (found) return found
       }
     }
@@ -130,8 +122,7 @@ export function moveBlock(p: Program, ref: ListRef, from: number, to: number): E
   return { program, cursor: { ...ref, index: at + 1 } }
 }
 
-export const isEmptyContainer =(b: Block) =>
-  b.type === 'if' ? !b.then.length && !b.else.length : (b.type === 'repeat' || b.type === 'until') && !b.body.length
+export const isEmptyContainer = (b: Block) => isContainer(b) && childSlots(b).every(([, list]) => !list.length)
 
 /**
  * Backspace semantics: deletes the block before the cursor.
@@ -162,6 +153,8 @@ export function makeBlock(type: BlockType, dir?: Dir): Block {
       return { id, type, cond: 'free', then: [], else: [] }
     case 'until':
       return { id, type, cond: 'done', body: [] }
+    case 'switch':
+      return { id, type, ...Object.fromEntries(SWITCH_CASES.map((k) => [k, []])) } as Block
     default:
       return { id, type } as Block
   }
@@ -170,8 +163,8 @@ export function makeBlock(type: BlockType, dir?: Dir): Block {
 /** Inserts at the cursor; a new container takes the cursor inside, ready to be filled. */
 export function addBlock(p: Program, cur: Cursor, block: Block): Edit {
   const program = insertBlock(p, cur, block)
-  if (block.type === 'repeat' || block.type === 'until') return { program, cursor: { lane: cur.lane, parentId: block.id, slot: 'body', index: 0 } }
-  if (block.type === 'if') return { program, cursor: { lane: cur.lane, parentId: block.id, slot: 'then', index: 0 } }
+  const first = CONTAINER_SLOTS[block.type]?.[0]
+  if (first) return { program, cursor: { lane: cur.lane, parentId: block.id, slot: first, index: 0 } }
   return { program, cursor: { ...cur, index: cur.index + 1 } }
 }
 
@@ -179,4 +172,6 @@ export function addBlock(p: Program, cur: Cursor, block: Block): Edit {
 export const ensureCursor = (p: Program, c: Cursor): Cursor =>
   !c.parentId || findBlock(p[c.lane], c.parentId) ? c : { ...laneRef('main'), index: p.main.length }
 
-export const isContainer = (b: Block) => b.type === 'repeat' || b.type === 'if' || b.type === 'until'
+export function isContainer(b: Block): boolean {
+  return !!CONTAINER_SLOTS[b.type]
+}

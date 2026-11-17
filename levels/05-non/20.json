@@ -1,0 +1,69 @@
+{
+  "id": "non-20",
+  "title": {
+    "fr": "Le sommet",
+    "en": "The summit"
+  },
+  "hint": {
+    "fr": "Regarde en haut et en bas à chaque pas, puis grimpe : tu peux le faire !",
+    "en": "Look up and down at every step, then climb: you can do it!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".....~..",
+        ".....G..",
+        "..#*~...",
+        "......~.",
+        "...*#...",
+        "~*......",
+        ">..~....",
+        "*#......"
+      ]
+    },
+    {
+      "grid": [
+        "....~.",
+        "....G.",
+        "..#*..",
+        "#....~",
+        "*..*..",
+        ">..#..",
+        ".*~..."
+      ]
+    },
+    {
+      "grid": [
+        "......~.",
+        "..~...G.",
+        "....#*..",
+        ".~.....#",
+        "..#*.~..",
+        "~....~..",
+        "*..*....",
+        ">..#....",
+        ".*~....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(< 2(?item(F E B) > >) > F) < @!free(F) >)"
+  }
+}

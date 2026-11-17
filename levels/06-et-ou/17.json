@@ -1,0 +1,58 @@
+{
+  "id": "et-ou-17",
+  "title": {
+    "fr": "La moisson du manchot",
+    "en": "Penguin harvest"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*..~",
+        ".*....",
+        "...#..",
+        ".G*...",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        ">...*",
+        "~....",
+        ".*..#",
+        ".....",
+        "..*G.",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        ">..~...",
+        "..*....",
+        ".....*#",
+        "#...G..",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F E) ?!done(> F E > @done|!free(F E) ?!done(< F E <)))"
+  }
+}

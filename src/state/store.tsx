@@ -6,7 +6,7 @@ type Action =
   | { type: 'deleteProfile'; id: string }
   | { type: 'selectProfile'; id: string | null }
   | { type: 'updateProfile'; patch: Partial<Omit<Profile, 'id'>> }
-  | { type: 'recordResult'; levelId: string; stars: number; blocks: number }
+  | { type: 'recordResult'; levelId: string; stars: number; blocks: number; time: number }
   | { type: 'resetProgress' }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'replace'; data: SaveData }
@@ -38,6 +38,7 @@ function reducer(state: SaveData, action: Action): SaveData {
         const next = {
           stars: Math.max(prev?.stars ?? 0, action.stars),
           best: prev?.best ? Math.min(prev.best, action.blocks) : action.blocks,
+          time: prev?.time ? Math.min(prev.time, action.time) : action.time,
         }
         return { ...p, progress: { ...p.progress, [action.levelId]: next } }
       })

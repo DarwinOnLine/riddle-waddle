@@ -1,0 +1,56 @@
+{
+  "id": "conditions-13",
+  "title": {
+    "fr": "Les portails",
+    "en": "Through the portals"
+  },
+  "hint": {
+    "fr": "Garde ta main gauche contre le mur, même après un saut magique. Téléporté ou pas, un mur reste un mur.",
+    "en": "Keep your left hand on the wall, even after a magic jump. Teleported or not, a wall is still a wall."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">.~~~~",
+        "~.~~~~",
+        "~..1~~",
+        "~~~~~~",
+        "~~1..~",
+        "~~~~G~"
+      ]
+    },
+    {
+      "grid": [
+        ">...~~",
+        "~~~.~~",
+        "~~~.1~",
+        "~~~~~~",
+        "~1..~~",
+        "~~~G~~"
+      ]
+    },
+    {
+      "grid": [
+        "v~~1~",
+        ".~~.~",
+        "..1.~",
+        "~~~G~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< @free(>) F)"
+  }
+}

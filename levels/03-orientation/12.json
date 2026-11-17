@@ -1,0 +1,35 @@
+{
+  "id": "orientation-12",
+  "title": {
+    "fr": "Tout droit dans le portail",
+    "en": "Straight through the portal"
+  },
+  "hint": {
+    "fr": "Le téléporteur ne te fait pas tourner : tu regardes toujours du même côté.",
+    "en": "Teleporters don't turn you: you keep facing the same way."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~~~~.G",
+        "~~~~.~",
+        "1...*~",
+        "~~~~~~",
+        ">.*.1~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "8(F) < F F > F"
+  }
+}

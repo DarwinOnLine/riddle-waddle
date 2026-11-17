@@ -1,0 +1,52 @@
+{
+  "id": "conditions-08",
+  "title": {
+    "fr": "L'ascenseur à rochers",
+    "en": "The rock elevator"
+  },
+  "hint": {
+    "fr": "Grimpe chaque tour jusqu'en haut, puis redescends. Les grandes comme les petites !",
+    "en": "Climb every tower to the top, then come back down. Tall ones and short ones alike!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "#.#.*.",
+        "*.#.*.",
+        "*#*#*#",
+        ">....G"
+      ]
+    },
+    {
+      "grid": [
+        "....#.",
+        "#*#.*.",
+        "#*#**#",
+        ">....G"
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "...*..",
+        "#*#*##",
+        ">....G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< @obstacle(F) > > @obstacle(F) < F)"
+  }
+}

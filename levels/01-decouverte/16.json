@@ -1,0 +1,29 @@
+{
+  "id": "decouverte-16",
+  "title": {
+    "fr": "Le jardin de pierres",
+    "en": "The stone garden"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 24,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">...#...",
+        ".##.#.#.",
+        ".#*.#.#*",
+        ".#.##.#.",
+        ".#......",
+        ".####.#.",
+        "......#G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R R D D L D D R R R R R U U D D D D"
+  }
+}

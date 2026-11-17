@@ -1,0 +1,61 @@
+{
+  "id": "selon-10",
+  "title": {
+    "fr": "La tondeuse",
+    "en": "The lawnmower"
+  },
+  "hint": {
+    "fr": "Fais comme une tondeuse : va et viens, rangée par rangée. Pas un seul poisson ne doit t'échapper !",
+    "en": "Be a lawnmower: back and forth, row by row. Not a single fish gets away!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~>.*..",
+        "~.*...",
+        "~...*.",
+        "~.G.*."
+      ]
+    },
+    {
+      "grid": [
+        "~>*...#",
+        "~...*.#",
+        "~.*...#",
+        "~..*..#",
+        "~..G..#"
+      ]
+    },
+    {
+      "grid": [
+        "..~.*.<",
+        "....*.#",
+        ".~..*..",
+        "...*...",
+        "...G.*.",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(< F <) obstacle(> F >) free(F)])"
+  }
+}

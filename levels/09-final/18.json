@@ -1,0 +1,71 @@
+{
+  "id": "final-18",
+  "title": {
+    "fr": "La machine à écrire",
+    "en": "The typewriter"
+  },
+  "hint": {
+    "fr": "Au bout de la ligne, descends dans le portail pour passer à la ligne suivante.",
+    "en": "At the end of a line, step down into the portal to reach the next line."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "#~...~~~#~",
+        ">*.~.*..#~",
+        "~~#~=~~1~~",
+        "~...~...~~",
+        "1.~.*.~.*.",
+        "~~~~#~~~~2",
+        "~#~...~~~~",
+        "2.*.~.G#~~",
+        "#~~~~~#~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~...~#...~",
+        ">.~.*..~.*",
+        "#~~~~=~~~1",
+        "~~...~~#~~",
+        "1*.~..#~~~",
+        "~~#~~2~~~~",
+        "~...~...~#",
+        "2.~.*.~.G#",
+        "~~~~#~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~#~...~~~~",
+        ">.*.~.#~#~",
+        "~=~#~1~~~~",
+        "~~~~...~~#",
+        "1*.*.~.*.#",
+        "~~~~~~#~2~",
+        "~~...~...~",
+        "2..~.*.~.G",
+        "~#~~~~~~#~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(< F > F F > F <) obstacle(> F <) free(F)])"
+  }
+}

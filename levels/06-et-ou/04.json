@@ -1,0 +1,52 @@
+{
+  "id": "et-ou-04",
+  "title": {
+    "fr": "Zig ou zag",
+    "en": "Zig or zag"
+  },
+  "hint": {
+    "fr": "Arrête-toi si tu es arrivé OU si un obstacle te bloque.",
+    "en": "Stop if you've arrived OR if something blocks you."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..#...",
+        ".......",
+        "....G..",
+        "..#...."
+      ]
+    },
+    {
+      "grid": [
+        ">....#.",
+        ".......",
+        "....G..",
+        ".......",
+        "....#.."
+      ]
+    },
+    {
+      "grid": [
+        ">.#.....",
+        ".....#..",
+        ".#......",
+        "....G...",
+        "........"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|obstacle(F) > @done|obstacle(F) <)"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "final-10",
+  "title": {
+    "fr": "Les ricochets",
+    "en": "Skipping stones"
+  },
+  "hint": {
+    "fr": "Sur la glace, tu glisses jusqu'à ce que quelque chose t'arrête. Rocher : à droite. Eau : à gauche.",
+    "en": "On ice you slide until something stops you. Rock: turn right. Water: turn left."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">===*==#",
+        "~~~~=~=~",
+        "~#~~~~==",
+        "~~~~~~.=",
+        "~~#~~~~=",
+        "~~~~~~~=",
+        "~~~~#~~*",
+        "~~~~~~#G"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~~~~",
+        "v~~~#~~~~",
+        "=~~~~~~~~",
+        "=~~#~~~~~",
+        "*=~~~~~~~",
+        "=~~~~~~~~",
+        ".===*=.#~",
+        "~~~~=~=~~",
+        "~~~~~~G~~"
+      ]
+    },
+    {
+      "grid": [
+        ">=*==1~~#",
+        "~~=~~~~~~",
+        "~~~=~~~~#",
+        "#1=*==.#~",
+        "~~~~~~=~~",
+        "~#~~~~=~~",
+        "~~~~~~*~~",
+        "~~~~~~.=G",
+        "~~~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(F E %[obstacle(>) danger(<)])"
+  }
+}

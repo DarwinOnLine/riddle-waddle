@@ -1,0 +1,64 @@
+{
+  "id": "final-09",
+  "title": {
+    "fr": "Le gâteau roulé",
+    "en": "The swiss roll"
+  },
+  "hint": {
+    "fr": "Un poisson mangé disparaît (forcément). Mange tout droit, puis tourne quand il n'y a plus de poisson devant.",
+    "en": "An eaten fish disappears (obviously). Eat straight ahead, then turn when there's no fish in front."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "if",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~~~#~~~",
+        "~>****~",
+        "~*****~",
+        "~*****~",
+        "~*****~",
+        "#~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "#~~~~~~~",
+        "~>*****~",
+        "~******~",
+        "~******#",
+        "~******~",
+        "~******~",
+        "~******~",
+        "~~~~~#~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~~~#~",
+        "~>*******~",
+        "~********~",
+        "~********~",
+        "~~#~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!item(F E) >)"
+  }
+}

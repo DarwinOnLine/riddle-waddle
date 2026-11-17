@@ -2,7 +2,10 @@ import { detectLang, type Lang } from '../i18n/I18n'
 
 export interface LevelProgress {
   stars: number
+  /** Fewest blocks. */
   best: number
+  /** Best solving time in ms (absent for levels won before the timer existed). */
+  time?: number
 }
 
 export interface Profile {
@@ -83,7 +86,15 @@ export function normalizeSave(data: unknown): SaveData | null {
             .filter(([, v]) => isObj(v))
             .map(([k, v]) => {
               const lp = v as Record<string, unknown>
-              return [k, { stars: Math.min(3, Math.max(0, Number(lp.stars) || 0)), best: Number(lp.best) || 0 }]
+              const time = Number(lp.time)
+              return [
+                k,
+                {
+                  stars: Math.min(3, Math.max(0, Number(lp.stars) || 0)),
+                  best: Number(lp.best) || 0,
+                  ...(Number.isFinite(time) && time > 0 ? { time: Math.round(time) } : {}),
+                },
+              ]
             }),
         )
       : {},

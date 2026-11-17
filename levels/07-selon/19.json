@@ -1,0 +1,66 @@
+{
+  "id": "selon-19",
+  "title": {
+    "fr": "Le monde à l'envers",
+    "en": "Topsy-turvy"
+  },
+  "hint": {
+    "fr": "Avant le poisson : rocher à droite, eau à gauche. Après l'avoir mangé, tout s'inverse ! (C'était sûrement un poisson magique.)",
+    "en": "Before the fish: rock right, water left. Once you've eaten it, everything flips! (Must have been a magic fish.)"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "...*...",
+        "......~",
+        "#......",
+        "....~G.",
+        ".......",
+        ".......",
+        "^......"
+      ]
+    },
+    {
+      "grid": [
+        "...~...<",
+        ".......G",
+        "........",
+        ".*......",
+        "....#...",
+        "........",
+        "....#..."
+      ]
+    },
+    {
+      "grid": [
+        "..#...",
+        "....*.",
+        "..1...",
+        ".....1",
+        "G.....",
+        "...~.^"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@item(%[danger(<) obstacle(>) free(F)]) F E @done(%[danger(>) obstacle(<) free(F)])"
+  }
+}

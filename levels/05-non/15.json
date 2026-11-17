@@ -1,0 +1,56 @@
+{
+  "id": "non-15",
+  "title": {
+    "fr": "Le double quai",
+    "en": "The double pier"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        "*~.*.~.",
+        ">.....#",
+        "~*.~*G~",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ".....",
+        "**~..",
+        ">...~",
+        "*~.G.",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        "~.*~*.~.",
+        ">.......",
+        ".*~*.~*G",
+        "........"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@!free(< 2(?!danger(F E B) > >) > F) > F"
+  }
+}

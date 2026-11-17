@@ -1,0 +1,65 @@
+{
+  "id": "conditions-20",
+  "title": {
+    "fr": "Le donjon",
+    "en": "The keep"
+  },
+  "hint": {
+    "fr": "Des niches des deux côtés du couloir : regarde à gauche, puis à droite, à chaque pas. Comme pour traverser la rue !",
+    "en": "Nooks on both sides of the corridor: look left, then right, at every step. Just like crossing the street!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "##~*#~##",
+        "#>.....#",
+        "#.*###.*",
+        "*.~##*.~",
+        "~.#*#~.#",
+        "#......#",
+        "##~~*###"
+      ]
+    },
+    {
+      "grid": [
+        "##*~##",
+        "#>...#",
+        "~.#*.~",
+        "*.~#.*",
+        "#....#",
+        "##*~##"
+      ]
+    },
+    {
+      "grid": [
+        "###*~##",
+        "#>....#",
+        "~.#*#.~",
+        "*.~#~.*",
+        "#.*#*.~",
+        "~.##*.#",
+        "#.....#",
+        "###~*##"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(@obstacle(< 2(?item(F E B) > >) > F) >)"
+  }
+}

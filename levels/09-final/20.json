@@ -1,0 +1,80 @@
+{
+  "id": "final-20",
+  "title": {
+    "fr": "Le podium",
+    "en": "The podium"
+  },
+  "hint": {
+    "fr": "Rocher : saute la haie. Eau : prends le portail en dessous. Poisson : mange-le ! Dernière marche, tu y es presque !",
+    "en": "Rock: jump the hurdle. Water: take the portal below. Fish: eat it! Last step: you're nearly there!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "call",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 23,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "..........",
+        "..........",
+        "..........",
+        "..#.......",
+        ">*#.*##..~",
+        "####=###1#",
+        "....~.....",
+        ".#........",
+        ".#...#....",
+        "1#.*.#.*.G"
+      ]
+    },
+    {
+      "grid": [
+        "..........",
+        "..........",
+        "..#.......",
+        "..#.......",
+        ">.#.*.#.*~",
+        "#####=##1#",
+        ".....~....",
+        "..........",
+        "...##.....",
+        "1*.##.*#.G"
+      ]
+    },
+    {
+      "grid": [
+        "..........",
+        ".....#....",
+        ".....#....",
+        ".....#....",
+        ">#.*.#.*~~",
+        "=######1##",
+        "~.........",
+        "...#......",
+        "...#......",
+        "1.*#..*.G#"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(> F <) obstacle(P F > P @!free(F) <) free(F)])",
+    "fn": "@free(< F >)"
+  }
+}

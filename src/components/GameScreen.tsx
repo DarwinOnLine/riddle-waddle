@@ -4,17 +4,19 @@ import { play, type Sfx } from '../audio/sfx'
 import { addBlock, backspace, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
 import { initialState, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
+import { helpSteps, type HelpStep } from '../engine/help'
 import { countProgram } from '../engine/notation'
-import type { Block, Level, Program } from '../engine/types'
+import { LOGIC_OPS, type Block, type Level, type Program } from '../engine/types'
 import { starsFor, starThresholds } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { findLevel } from '../levels'
 import { useStore } from '../state/store'
 import { useTheme } from '../themes/ThemeContext'
 import { Board } from './Board'
-import { BackIcon, SoundIcon, Star } from './icons'
+import { Clock, formatTime, useStopwatch } from './Clock'
+import { BackIcon, DifficultyPips, SoundIcon, Star } from './icons'
 import { Palette, type PaletteItem } from './Palette'
-import { ProgramEditor } from './ProgramEditor'
+import { blockLabel, ProgramEditor } from './ProgramEditor'
 
 export interface GameScreenProps {
   level: Level
@@ -22,7 +24,10 @@ export interface GameScreenProps {
   subtitle: string
   registry?: TileRegistry
   onExit: () => void
-  onWin?: (stars: number, blocks: number) => void
+  /** Time is in ms, from opening the level to launching the winning run. */
+  onWin?: (stars: number, blocks: number, time: number) => void
+  /** Best time saved for this level (campaign only). */
+  bestTime?: number
   onNext?: () => void
   isLast?: boolean
 }
@@ -54,7 +59,10 @@ const EVENT_SFX: Partial<Record<Frame['event'], Sfx>> = {
 
 const emptyProgram = (): Program => ({ main: [], fn: [] })
 
-export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, isLast }: GameScreenProps) {
+const HELP_AFTER_FAILS = 2
+const HELP_AFTER_MS = 90_000
+
+export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast }: GameScreenProps) {
   const { t, loc } = useI18n()
   const { nouns, vars, registry: themeRegistry } = useTheme()
   const { state, dispatch } = useStore()
@@ -75,7 +83,25 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
   const runnerRef = useRef<Runner | null>(null)
   const [pb, setPb] = useState<Playback | null>(null)
   const [missed, setMissed] = useState<string[]>([])
-  const [win, setWin] = useState<{ stars: number; blocks: number } | null>(null)
+  const [win, setWin] = useState<{ stars: number; blocks: number; time: number; record: boolean } | null>(null)
+  // Clock: stops when a winning run is launched (playback speed must not count), and for good once won.
+  const watch = useStopwatch()
+  const [launchMs, setLaunchMs] = useState<number | null>(null)
+  // Automatic help: offered after a few failed runs or a while without success, one step more precise per tap.
+  const help = useMemo(() => helpSteps(level), [level])
+  const [helpReady, setHelpReady] = useState(false)
+  const [helpShown, setHelpShown] = useState(0)
+  const failsRef = useRef(0)
+  useEffect(() => {
+    // Measured on the clock, so time spent with the page hidden does not count either.
+    const id = setInterval(() => {
+      if (watch.elapsed() < HELP_AFTER_MS) return
+      setHelpReady(true)
+      clearInterval(id)
+    }, 1000)
+    return () => clearInterval(id)
+  }, [watch])
+  const [wonMs, setWonMs] = useState<number | null>(null)
   const [celebrate, setCelebrate] = useState(false)
   const [clearArmed, setClearArmed] = useState(false)
 
@@ -108,10 +134,12 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     else parts.push(t('game.goalCollect', vars))
     if (eatRule) parts.push(t('game.eatRule', { ...vars, action: nouns.action ?? t('block.eat') }))
     if (boards.length > 1) parts.push(t('game.variantsInfo', { n: boards.length }))
+    const ops = LOGIC_OPS.filter((o) => level.blocks.includes(o))
+    if (ops.length) parts.push(t('game.logicInfo', { ops: ops.map((o) => t(`logic.${o}`).toUpperCase()).join(' / ') }))
     const hint = loc(level.hint)
     if (hint) parts.push(hint)
     return parts.join(' ')
-  }, [boards, eatRule, level.hint, loc, nouns, vars, t])
+  }, [boards, eatRule, level.blocks, level.hint, loc, nouns, vars, t])
 
   // The parent remounts this screen per level (key={level.id}), so initial state is enough.
   const [message, setMessage] = useState<{ text: string; kind: MsgKind }>(() => ({ text: goalText(), kind: 'info' }))
@@ -126,8 +154,30 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     return t(`outcome.${o}` as MessageKey, vars)
   }
 
+  const helpText = (h: HelpStep) => {
+    switch (h.kind) {
+      case 'blocks':
+        return t('help.blocks', {
+          blocks: h.types
+            .map((b) => (b === 'not' || b === 'and' || b === 'or' ? t(`logic.${b}`).toUpperCase() : b === 'eat' ? (nouns.action ?? t('block.eat')) : t(`block.${b}` as MessageKey)))
+            .join(', '),
+        })
+      case 'count':
+        return t('help.count', { n: h.n })
+      case 'first':
+        return t('help.first', { block: blockLabel(h.block, t, nouns.action) })
+    }
+  }
+
+  const onHelp = () => {
+    const i = Math.min(helpShown, help.length - 1)
+    say(helpText(help[i]))
+    setHelpShown(i + 1)
+  }
+
   const stopPlayback = (msg?: string) => {
     setPb(null)
+    setLaunchMs(null)
     setCelebrate(false)
     if (msg) say(msg)
   }
@@ -138,6 +188,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     setMissed([])
     setClearArmed(false)
     setPb(null)
+    setLaunchMs(null)
     setCelebrate(false)
   }
 
@@ -153,7 +204,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
   const toggleTraining = () => {
     const on = !training
     setTraining(on)
-    setPb(null)
+    stopPlayback()
     setMissed([])
     if (on) {
       resetTraining()
@@ -217,10 +268,13 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     const results = boards.map((b) => runProgram(b, program, eatRule))
     const firstFail = results.findIndex((r) => r.outcome !== 'win')
     attemptsRef.current += 1
+    // Counted at launch: a child who stops a failing run early has still failed.
+    if (firstFail !== -1 && ++failsRef.current >= HELP_AFTER_FAILS) setHelpReady(true)
     const upto = firstFail === -1 ? results.length : firstFail + 1
     const seq = results.slice(0, upto).map((result, variant) => ({ variant, result }))
     setMissed([])
     setWin(null)
+    setLaunchMs(firstFail === -1 ? watch.elapsed() : null)
     setVariant(seq[0].variant)
     setPb({ seq, s: 0, f: 0, auto, done: false })
     say(t('game.running', vars))
@@ -231,13 +285,23 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
     setPb({ ...p, auto: false, done: true })
     if (result.outcome === 'win') {
       const stars = starsFor(level, count)
+      // Later wins in the same visit keep the first time: the clock never restarts, so it could only be worse.
+      const time = wonMs ?? launchMs ?? watch.elapsed()
+      const record = !!onWin && !!bestTime && time < bestTime
+      setWonMs(time)
       sfx('win')
       setCelebrate(true)
       say(t('outcome.win'), 'ok')
-      onWin?.(stars, count)
+      onWin?.(stars, count, time)
       wonRef.current = true
-      track('level_completed', { level: levelKey, stars, blocks: count, attempts: attemptsRef.current })
-      setTimeout(() => setWin({ stars, blocks: count }), 900)
+      track('level_completed', {
+        level: levelKey,
+        stars,
+        blocks: count,
+        attempts: attemptsRef.current,
+        seconds: Math.round(time / 1000),
+      })
+      setTimeout(() => setWin({ stars, blocks: count, time, record }), 900)
     } else {
       sfx('fail')
       if (result.outcome === 'incomplete') setMissed(result.remaining)
@@ -353,7 +417,16 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
           <BackIcon />
         </button>
         <div className="titles">
-          <small>{subtitle}</small>
+          <small>
+            {subtitle}
+            {level.difficulty && (
+              <span className="difficulty-tag">
+                {' · '}
+                <DifficultyPips level={level.difficulty} />
+                {t(`difficulty.${level.difficulty}`)}
+              </span>
+            )}
+          </small>
           <h1>{loc(level.title)}</h1>
         </div>
         <button
@@ -405,11 +478,19 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
               <input type="checkbox" checked={training} onChange={toggleTraining} disabled={running} />
               <span>{t('game.training')}</span>
             </label>
-            {!training && (
-              <span className={`count ${full ? 'full' : ''}`}>
-                {t('game.count', { n: count, max: level.maxBlocks })}
-              </span>
-            )}
+            <span className="code-bar-right">
+              {helpReady && help.length > 0 && !wonMs && (
+                <button type="button" className={`help-btn ${helpShown === 0 ? 'fresh' : ''}`} onClick={onHelp}>
+                  💡 {t('help.button')}
+                </button>
+              )}
+              <Clock watch={watch} frozen={wonMs ?? launchMs} label={t('game.timer')} />
+              {!training && (
+                <span className={`count ${full ? 'full' : ''}`}>
+                  {t('game.count', { n: count, max: level.maxBlocks })}
+                </span>
+              )}
+            </span>
           </div>
 
           {!training && (
@@ -418,6 +499,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
                 program={program}
                 cursor={cursor}
                 showFn={level.blocks.includes('call')}
+                features={level.blocks}
                 activeId={frame?.blockId ?? null}
                 disabled={busy}
                 onCursor={(c) => {
@@ -465,6 +547,13 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, onNext, i
               ))}
             </div>
             <p>{t('win.blocks', { n: win.blocks })}</p>
+            <p>
+              {t('win.time', { time: formatTime(win.time) })}
+              {win.record && <strong className="record"> · {t('win.record')}</strong>}
+            </p>
+            {bestTime !== undefined && bestTime < win.time && (
+              <p className="muted">{t('win.bestTime', { time: formatTime(bestTime) })}</p>
+            )}
             {win.stars < 3 && <p className="muted">{t('win.better', { n: threeStars })}</p>}
             {isLast && <p>{t('win.last')}</p>}
             <div className="modal-actions">

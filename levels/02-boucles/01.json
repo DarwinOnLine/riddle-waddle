@@ -1,12 +1,12 @@
 {
   "id": "boucles-01",
   "title": {
-    "fr": "Tout droit",
-    "en": "Straight ahead"
+    "fr": "Pourquoi se fatiguer ?",
+    "en": "Why work harder?"
   },
   "hint": {
-    "fr": "Le bloc Répéter refait plusieurs fois ce qu'il contient. Règle le nombre avec + et −.",
-    "en": "The Repeat block does what's inside several times. Set the number with + and −."
+    "fr": "Le bloc Répéter refait plusieurs fois ce qu'il contient, sans jamais s'ennuyer. Règle le nombre avec + et −.",
+    "en": "The Repeat block does what's inside several times, and never gets bored. Set the number with + and −."
   },
   "mode": "absolute",
   "blocks": [
@@ -14,6 +14,7 @@
     "repeat"
   ],
   "maxBlocks": 3,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

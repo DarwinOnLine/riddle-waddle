@@ -1,6 +1,7 @@
 import type { Board } from './grid'
 import { initialState, objectiveMet, Runner, type HeroState } from './interpreter'
 import { newId } from './notation'
+import { MAX_TIMES } from './validate'
 import type { Block, Dir, MoveMode } from './types'
 
 const MAX_STATES = 200_000
@@ -48,8 +49,6 @@ export function solve(board: Board, mode: MoveMode, eat = false): Block[] | null
   return null
 }
 
-/** Same limits as the editor's −/+ buttons. */
-const MAX_TIMES = 9
 /** Below 3, a loop saves nothing (2 moves = repeat + 1 move) and reads worse for a child. */
 const MIN_RUN = 3
 

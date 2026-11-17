@@ -1,0 +1,68 @@
+{
+  "id": "final-13",
+  "title": {
+    "fr": "La toupie",
+    "en": "The spinning top"
+  },
+  "hint": {
+    "fr": "À chaque pas, fais un tour complet sur toi-même pour repérer les poissons cachés. Attention, ça tourne un peu la tête !",
+    "en": "At every step, spin all the way round to spot the hidden fish. Careful, it's a bit dizzying!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "if",
+    "until"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~~~*~~#~~",
+        "~>......~",
+        "~.~*~~#.~",
+        "*.~~~~~.*",
+        "~.*~#~~.~",
+        "#.~~~~*.~",
+        "~.~~*~~.~",
+        "~.......~",
+        "~~#~~*~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~*~~~~#*~",
+        "~>.......~",
+        "~.~~*~~#.*",
+        "*.~#~~~~.~",
+        "~.*~~~*~.~",
+        "~........~",
+        "#~~*~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~*~~~",
+        "~>.....#",
+        "*.~~~*.~",
+        "~.~#~~.*",
+        "~.*~~~.~",
+        "#.~~*~.~",
+        "~......~",
+        "~~*~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(?free(F)(>) 4(> ?item(F E B)))"
+  }
+}

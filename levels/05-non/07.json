@@ -1,0 +1,49 @@
+{
+  "id": "non-07",
+  "title": {
+    "fr": "Sauts magiques",
+    "en": "Magic jumps"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..1..",
+        "......",
+        "......",
+        "1....~",
+        "....G."
+      ]
+    },
+    {
+      "grid": [
+        ">.G.#.",
+        ".~2...",
+        "......",
+        "......",
+        "..2..."
+      ]
+    },
+    {
+      "grid": [
+        ">..1",
+        "~...",
+        "1..G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) >)"
+  }
+}

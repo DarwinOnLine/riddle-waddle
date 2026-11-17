@@ -1,5 +1,5 @@
 import { key, type Board } from './grid'
-import { DELTA, DIRS, type Block, type Dir, type Program, type Sensor } from './types'
+import { DELTA, DIRS, type Block, type Condition, type Dir, type Program, type Sensor, type SwitchCase } from './types'
 
 export interface HeroState {
   r: number
@@ -79,6 +79,21 @@ export function sense(board: Board, s: HeroState, sensor: Sensor): boolean {
     case 'item':
       return b === 'collect' && !s.collected.has(key(r, c))
   }
+}
+
+export function test(board: Board, s: HeroState, c: Condition): boolean {
+  const a = sense(board, s, c.cond) !== !!c.not
+  if (!c.op || !c.cond2) return a
+  const b = sense(board, s, c.cond2) !== !!c.not2
+  return c.op === 'and' ? a && b : a || b
+}
+
+/** Kind of the tile in front, for "switch": the first of item, danger, obstacle that applies, else free. */
+export function frontKind(board: Board, s: HeroState): SwitchCase {
+  if (sense(board, s, 'item')) return 'item'
+  if (sense(board, s, 'danger')) return 'danger'
+  if (sense(board, s, 'obstacle')) return 'obstacle'
+  return 'free'
 }
 
 /**
@@ -204,14 +219,18 @@ export class Runner {
         break
       case 'if': {
         this.push('sense', block.id)
-        this.run(sense(this.board, this.state, block.cond) ? block.then : block.else, depth)
+        this.run(test(this.board, this.state, block) ? block.then : block.else, depth)
         break
       }
+      case 'switch':
+        this.push('sense', block.id)
+        this.run(block[frontKind(this.board, this.state)], depth)
+        break
       case 'until':
         for (;;) {
           this.tick()
           this.push('sense', block.id)
-          if (sense(this.board, this.state, block.cond)) break
+          if (test(this.board, this.state, block)) break
           this.run(block.body, depth)
         }
         break

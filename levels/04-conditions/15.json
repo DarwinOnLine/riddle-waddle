@@ -1,0 +1,55 @@
+{
+  "id": "conditions-15",
+  "title": {
+    "fr": "Zigzag",
+    "en": "Zigzag"
+  },
+  "hint": {
+    "fr": "Avance jusqu'au rocher, monte jusqu'au rocher… et recommence !",
+    "en": "Go to the rock, climb to the rock… and start again!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ".....G.",
+        ".......",
+        "..#....",
+        "..*..*#",
+        "..*....",
+        ">.*#..."
+      ]
+    },
+    {
+      "grid": [
+        "....#..G",
+        ".#....*.",
+        ".*..*#..",
+        "........",
+        ">.#....."
+      ]
+    },
+    {
+      "grid": [
+        "..*G#",
+        ".....",
+        ".*...",
+        ">.#.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@obstacle(F) < @obstacle(F) >)"
+  }
+}

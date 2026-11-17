@@ -1,0 +1,39 @@
+{
+  "id": "fonctions-10",
+  "title": {
+    "fr": "Les nids",
+    "en": "The nests"
+  },
+  "hint": {
+    "fr": "Appelle la Fonction dans un Répéter : une recette répétée, c'est un gâteau à plusieurs étages !",
+    "en": "Call the Function inside a Repeat: a recipe on repeat makes a cake with lots of layers!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~**~~*~~*",
+        "~**~~*~~*",
+        ">........"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(F P) 2(3(F) P)",
+    "fn": "< 2(F E) 2(B) >"
+  }
+}

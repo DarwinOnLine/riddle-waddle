@@ -1,0 +1,35 @@
+{
+  "id": "final-06",
+  "title": {
+    "fr": "Le goûter des quatre coins",
+    "en": "Four-corner snack"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 22,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">**..**",
+        "~**~~**",
+        "~~~~~.~",
+        "~~~~~.~",
+        "~**..**",
+        "~**~~**"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R P 4(R) P 4(D) P 4(L) P",
+    "fn": "E R E D E L E U"
+  }
+}

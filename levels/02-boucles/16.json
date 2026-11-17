@@ -1,0 +1,27 @@
+{
+  "id": "boucles-16",
+  "title": {
+    "fr": "Le grand peigne",
+    "en": "The big comb"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "*..~*..~~",
+        ".~.~.~.~~",
+        ".~.~.~.~~",
+        ">~*..~*.G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(3(U) R R 3(D) R R)"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "et-ou-14",
+  "title": {
+    "fr": "Retour à la case arrivée",
+    "en": "Back to the finish"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "..G.<1.",
+        "...*...",
+        "#1..*..",
+        "......#"
+      ]
+    },
+    {
+      "grid": [
+        ".....<",
+        "..1...",
+        "..G.*.",
+        "#.....",
+        ".....1"
+      ]
+    },
+    {
+      "grid": [
+        "....<",
+        ".*...",
+        "#....",
+        "...G.",
+        "....#"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(2(@done|!free(F) <) 2(@done|!free(F) >))"
+  }
+}

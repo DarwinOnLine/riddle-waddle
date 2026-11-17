@@ -1,0 +1,56 @@
+{
+  "id": "fonctions-13",
+  "title": {
+    "fr": "Les tours de guet",
+    "en": "The watchtowers"
+  },
+  "hint": {
+    "fr": "Ta Fonction peut contenir un « Répéter jusqu'à » : grande tour ou petite tour, elle s'adapte !",
+    "en": "Your Function can hold a “Repeat until”: tall tower or short tower, it adapts!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call",
+    "until"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "~#~~*~~~",
+        "~*~~.~~#",
+        "~.#~.~~*",
+        "~.*~.~~.",
+        ">......."
+      ]
+    },
+    {
+      "grid": [
+        "~~*~~~~#",
+        "~~.~#~~*",
+        "~#.~*~~.",
+        "~*.~.~~.",
+        ">......."
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~~*",
+        "~##~~~~.",
+        "~**~#~~.",
+        "~..~*~~.",
+        ">......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(P) F P 2(F) P",
+    "fn": "F < @obstacle(F) > > @obstacle(F) <"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "fonctions-19",
+  "title": {
+    "fr": "Les grottes",
+    "en": "The caves"
+  },
+  "hint": {
+    "fr": "Dans les grottes, il y a des rochers… et de l'eau ! Ta Fonction doit s'arrêter devant les deux.",
+    "en": "In the caves there are rocks… and water! Your Function must stop in front of both."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "call",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~###G##~#",
+        "####.**~#",
+        "****.####",
+        "#~##.###~",
+        "####.*~##",
+        "#***.####",
+        "##~#.####",
+        "~###.****",
+        "#~**.~###",
+        "###~^####"
+      ]
+    },
+    {
+      "grid": [
+        "~###G##~#",
+        "##**.~###",
+        "###~.####",
+        "#~##.***~",
+        "****.#~##",
+        "####.####",
+        "##~#.**##",
+        "~#~*.##~#",
+        "####.~###",
+        "###~^***~"
+      ]
+    },
+    {
+      "grid": [
+        "~###G##~#",
+        "##~*.~###",
+        "###~.**##",
+        "#~**.###~",
+        "####.#~##",
+        "####.****",
+        "~***.####",
+        "~###.##~#",
+        "####.*###",
+        "###~^####"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< P P > F)",
+    "fn": "?free(@!free(F E) > > @!free(F))(> >)"
+  }
+}

@@ -5,9 +5,12 @@
 A programming game for kids (ages 5 to 11): build a program out of blocks to guide the hero across a grid,
 pick up items and reach the goal. Inspired by TuxBot.
 
-- 40 levels in 5 worlds: Discovery, Loops, Compass, Functions, Conditions
-- Absolute moves (arrows) or relative moves (forward / turn), loops, a function, if/else, repeat until
-- 5 interchangeable visual themes + custom themes (mods), player profiles, stars, local save
+- 180 levels in 9 worlds of 20, grouped by notion: Discovery, Loops, Compass, Conditions, Opposites (NOT), And / Or,
+  Switches, Functions, and a final world mixing everything; a difficulty (easy / medium / hard) per level
+- Automatic hints generated from each level's reference solution when the player is stuck
+- Absolute moves (arrows) or relative moves (forward / turn), loops, a function, if/else, repeat until,
+  NOT / AND / OR conditions, "depending on what's ahead" (switch)
+- 5 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save
 - Built-in level designer (with solver and JSON export)
 - Light, dark or system appearance
 - French / English, touch (tablet, phone) and keyboard
@@ -44,9 +47,10 @@ tracking. What is tracked and what never is: `src/analytics.ts`.
 
 ## Adding a level
 
-1. Easiest: the **Level designer** (at the bottom of the map) → "Export (JSON)".
+1. Easiest: the **Level designer** (button at the top of the map) → "Export (JSON)".
    Or write `levels/<NN-world>/<NN>.json` by hand (format in `docs/SPEC.md`), with a reference solution.
-2. `npm test` checks that the solution succeeds on every variant.
+2. `npm test` checks that the solution succeeds on every variant, that the level has a `difficulty` and a title unique
+   in each language, that its world has at least 20 levels, and that it offers no block before the world that introduces it.
 3. Commit → Vercel redeploys.
 
 ## Structure

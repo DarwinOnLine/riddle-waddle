@@ -1,0 +1,66 @@
+{
+  "id": "selon-07",
+  "title": {
+    "fr": "Patinoire sans freins",
+    "en": "Ice rink, no brakes"
+  },
+  "hint": {
+    "fr": "Sur la glace, un seul pas et zou : tu glisses jusqu'au bout !",
+    "en": "On ice, one single step and whoosh: you slide all the way!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "#......",
+        "=*====#",
+        "=....*.",
+        "=.....G",
+        "=....~.",
+        "=......",
+        "^......"
+      ]
+    },
+    {
+      "grid": [
+        ".#.G...",
+        ".=.*~..",
+        ".=.....",
+        ".=.....",
+        ".*.....",
+        "#.====<"
+      ]
+    },
+    {
+      "grid": [
+        ">=====",
+        ".....*",
+        ".....=",
+        ".....=",
+        ".....=",
+        "..~*.=",
+        "...G.#"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(<) obstacle(>) free(F)])"
+  }
+}

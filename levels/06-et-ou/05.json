@@ -1,0 +1,48 @@
+{
+  "id": "et-ou-05",
+  "title": {
+    "fr": "La berge",
+    "en": "The lakeshore"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "if",
+    "or"
+  ],
+  "maxBlocks": 4,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "~~~~~~",
+        "~...<~",
+        "~.~~~~",
+        "~G~~~~",
+        "~.~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~",
+        "~...<~",
+        "~.~~~~",
+        "~.G..~",
+        "~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~",
+        "~.G.<",
+        "~.~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(?danger|done(<)(F))"
+  }
+}

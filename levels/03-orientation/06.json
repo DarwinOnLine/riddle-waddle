@@ -1,8 +1,8 @@
 {
   "id": "orientation-06",
   "title": {
-    "fr": "Le chemin d'eau",
-    "en": "The water trail"
+    "fr": "Pieds au sec",
+    "en": "Keep your feet dry"
   },
   "mode": "relative",
   "blocks": [
@@ -13,6 +13,7 @@
     "repeat"
   ],
   "maxBlocks": 20,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

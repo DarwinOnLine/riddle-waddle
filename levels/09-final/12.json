@@ -1,0 +1,38 @@
+{
+  "id": "final-12",
+  "title": {
+    "fr": "Le téléphérique",
+    "en": "The cable car"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "#*~#*~*#",
+        "~*~~*~*~",
+        "2......G",
+        "~*~#*~*#",
+        "#*~~*~*~",
+        "1......2",
+        "~*~~*#*~",
+        "~*~#*~*~",
+        ">......1"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(P R P P)",
+    "fn": "R 2(U E) 2(D) R"
+  }
+}

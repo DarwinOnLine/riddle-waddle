@@ -1,0 +1,28 @@
+{
+  "id": "boucles-09",
+  "title": {
+    "fr": "Grimpe, puis dévale",
+    "en": "Up and over"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "~~~~*.~~~",
+        "~~~....~~",
+        "~~..~~..~",
+        "~..~~~~..",
+        ">.~~~~~~*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(R U) 4(R D)"
+  }
+}

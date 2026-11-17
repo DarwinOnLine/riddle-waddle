@@ -5,7 +5,7 @@ import { blockCategory, ThemedBlockIcon } from './icons'
 
 export type PaletteItem = { type: BlockType; dir?: Dir }
 
-const ORDER: BlockType[] = ['move', 'forward', 'backward', 'turnLeft', 'turnRight', 'eat', 'repeat', 'until', 'if', 'call']
+const ORDER: BlockType[] = ['move', 'forward', 'backward', 'turnLeft', 'turnRight', 'eat', 'repeat', 'until', 'if', 'switch', 'call']
 const ACTION_TYPES = new Set<BlockType>(['move', 'forward', 'backward', 'turnLeft', 'turnRight', 'eat'])
 
 interface Props {

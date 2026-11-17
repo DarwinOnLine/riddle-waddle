@@ -1,12 +1,12 @@
 {
   "id": "orientation-02",
   "title": {
-    "fr": "Le virage",
-    "en": "The bend"
+    "fr": "Un quart de tour !",
+    "en": "A quarter turn!"
   },
   "hint": {
-    "fr": "Tourner ne fait pas bouger : ça change la direction.",
-    "en": "Turning doesn't move you: it changes your direction."
+    "fr": "Tourner ne fait pas bouger : ça change seulement la direction. Ton manchot pivote sur place, c'est tout.",
+    "en": "Turning doesn't move you: it only changes your direction. Your penguin spins on the spot, and that's it."
   },
   "mode": "relative",
   "blocks": [
@@ -16,6 +16,7 @@
     "turnRight"
   ],
   "maxBlocks": 8,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

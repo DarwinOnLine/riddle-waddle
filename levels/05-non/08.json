@@ -1,0 +1,54 @@
+{
+  "id": "non-08",
+  "title": {
+    "fr": "Jour de marché",
+    "en": "Market day"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">..#...",
+        "..*....",
+        "..*..~.",
+        "....*.G",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ">....~",
+        "....*.",
+        "....*.",
+        "....*G",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        ">#..",
+        "*...",
+        "*..~",
+        "..*G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) > @!item(F E) <)"
+  }
+}

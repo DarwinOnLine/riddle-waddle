@@ -1,0 +1,59 @@
+{
+  "id": "non-19",
+  "title": {
+    "fr": "La tour de guet",
+    "en": "The watchtower"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        ".......",
+        "..~*...",
+        "..*..G#",
+        "*~*....",
+        ">..#..."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "...~...",
+        "...G...",
+        "*.~*...",
+        ">...~.."
+      ]
+    },
+    {
+      "grid": [
+        "....~*..",
+        "....*.G#",
+        ".~*~....",
+        ".*...#..",
+        ".*......",
+        "*.......",
+        ">.~....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(< ?!danger(F E B) > F) < ?!done(@!free(F E) >))"
+  }
+}

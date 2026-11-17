@@ -1,0 +1,61 @@
+{
+  "id": "selon-09",
+  "title": {
+    "fr": "Le slalom",
+    "en": "Slalom"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".........",
+        ".........",
+        "...*.~...",
+        "...#.*~..",
+        ">*#...*G.",
+        "........."
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        ">~......",
+        ".*.~....",
+        "...~.*G.",
+        "...*.#..",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        "........",
+        ".....*G.",
+        ".*.~.#..",
+        ".#.*.#..",
+        ">#......",
+        "........"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(> F <) obstacle(< F >) free(F)])"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "conditions-19",
+  "title": {
+    "fr": "Les ascenseurs",
+    "en": "The lifts"
+  },
+  "hint": {
+    "fr": "Regarde en haut, puis en bas. Chaque glissade a son billet retour : elle te ramène au couloir.",
+    "en": "Look up, then down. Every slide comes with a return ticket: it brings you back to the corridor."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "#*#~#~#",
+        "~=~*~#~",
+        "#=#=*~#",
+        ">.....G",
+        "=#~=~*~",
+        "*~#=#~#",
+        "~#~*~#~"
+      ]
+    },
+    {
+      "grid": [
+        "~#~#*#~#",
+        "*~#~=~*~",
+        "=#*#=#=#",
+        ">......G",
+        "#~=~=*#~",
+        "~#*#=#~#",
+        "#~#~*~#~"
+      ]
+    },
+    {
+      "grid": [
+        "#~*~",
+        "*#=#",
+        ">..G",
+        "*=~#",
+        "#*#~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< 2(?free(F > > F)(> >)) > F)"
+  }
+}

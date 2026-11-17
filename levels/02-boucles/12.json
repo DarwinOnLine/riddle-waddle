@@ -1,0 +1,34 @@
+{
+  "id": "boucles-12",
+  "title": {
+    "fr": "Le tapis magique",
+    "en": "The magic carpet"
+  },
+  "hint": {
+    "fr": "Répéter s'arrête à 9. Pas de panique : pour aller plus loin, mets un Répéter dans un Répéter !",
+    "en": "Repeat stops at 9. No problem: to go further, put a Repeat inside a Repeat!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 3,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">.*.1",
+        "~~~~~",
+        "1*..2",
+        "~~~~~",
+        "2..*3",
+        "~~~~~",
+        "3.*.G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(4(R))"
+  }
+}

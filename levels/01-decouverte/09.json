@@ -1,14 +1,15 @@
 {
   "id": "decouverte-09",
   "title": {
-    "fr": "Le labyrinthe",
-    "en": "The maze"
+    "fr": "Pas par là !",
+    "en": "Not that way!"
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 24,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

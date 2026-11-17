@@ -1,0 +1,38 @@
+{
+  "id": "orientation-16",
+  "title": {
+    "fr": "L'escalier de glace",
+    "en": "The icy staircase"
+  },
+  "hint": {
+    "fr": "Sur la glace, tu glisses jusqu'à la prochaine case sans glace.",
+    "en": "On ice, you slide until the next tile without ice."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~~~~~*=*",
+        "~~~~~=~=",
+        "~~~*=*~=",
+        "~~~=~~~=",
+        "~~~=~~~=",
+        "*==*~~~=",
+        "=~~~~~~=",
+        "^~~~~~~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(F > F <) B"
+  }
+}

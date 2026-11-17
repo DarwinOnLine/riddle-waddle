@@ -1,0 +1,12 @@
+{
+  "id": "conditions",
+  "title": {
+    "fr": "Conditions",
+    "en": "Conditions"
+  },
+  "description": {
+    "fr": "Regarder devant avant d'agir, comme pour traverser la rue",
+    "en": "Look ahead before acting, like crossing the street"
+  },
+  "color": "#fab005"
+}

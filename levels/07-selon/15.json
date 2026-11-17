@@ -1,0 +1,66 @@
+{
+  "id": "selon-15",
+  "title": {
+    "fr": "Les pistes bleues",
+    "en": "Blue runs"
+  },
+  "hint": {
+    "fr": "Un poisson ? Mange-le, puis tourne à gauche. De l'eau ? À gauche. Un rocher ? À droite.",
+    "en": "A fish? Eat it, then turn left. Water? Left. A rock? Right."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "...*==.",
+        ".......",
+        "......G",
+        ".*.....",
+        "....~..",
+        ".......",
+        "#.====<"
+      ]
+    },
+    {
+      "grid": [
+        "..G....",
+        "...~...",
+        ".*.....",
+        "...=...",
+        "...=...",
+        "...=...",
+        ".#.^..."
+      ]
+    },
+    {
+      "grid": [
+        ">===1..",
+        ".....~.",
+        ".G.....",
+        ".......",
+        "..1..*.",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E <) danger(<) obstacle(>) free(F)])"
+  }
+}

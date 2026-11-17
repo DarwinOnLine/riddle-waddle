@@ -1,0 +1,26 @@
+{
+  "id": "boucles-10",
+  "title": {
+    "fr": "Les vagues",
+    "en": "The waves"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">*~~**~~*",
+        "~********",
+        "~~**~~**~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(2(R D) 2(R U))"
+  }
+}

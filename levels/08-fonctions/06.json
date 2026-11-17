@@ -1,0 +1,35 @@
+{
+  "id": "fonctions-06",
+  "title": {
+    "fr": "Le motif farceur",
+    "en": "The sneaky pattern"
+  },
+  "hint": {
+    "fr": "Même motif, mais pas au même rythme… Repère ce qui se répète vraiment.",
+    "en": "Same pattern, but not at the same pace… Spot what really repeats."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~*~**~~*",
+        "~*~**~~*",
+        ">......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "F P 2(F) P F P 3(F) P",
+    "fn": "< 2(F) 2(B) >"
+  }
+}

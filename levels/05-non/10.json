@@ -1,0 +1,53 @@
+{
+  "id": "non-10",
+  "title": {
+    "fr": "Juste assez",
+    "en": "Just enough"
+  },
+  "hint": {
+    "fr": "Après chaque rangée, pose-toi la grande question : suis-je arrivé ? Si oui, plus une plume ne bouge !",
+    "en": "After each row, ask yourself the big question: have I arrived? If so, don't move a flipper!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">.*.~",
+        "#..*.",
+        "..*.G"
+      ]
+    },
+    {
+      "grid": [
+        ">..*.#",
+        "....*.",
+        "..*..~",
+        "G....."
+      ]
+    },
+    {
+      "grid": [
+        ">.*..",
+        "~..*.",
+        ".*...",
+        ".~...",
+        "#...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) ?!done(> F > @!free(F) ?!done(< F <)))"
+  }
+}

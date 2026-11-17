@@ -1,14 +1,15 @@
 {
   "id": "decouverte-03",
   "title": {
-    "fr": "Deux à la suite",
-    "en": "Two in a row"
+    "fr": "Un, et de deux !",
+    "en": "One down, one to go"
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

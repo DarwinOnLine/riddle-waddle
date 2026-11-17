@@ -1,0 +1,12 @@
+{
+  "id": "non",
+  "title": {
+    "fr": "Le contraire",
+    "en": "Opposites"
+  },
+  "description": {
+    "fr": "NON : agir quand ce n'est PAS vrai. Ça retourne un peu le cerveau !",
+    "en": "NOT: act when it's NOT true. A bit of a brain twister!"
+  },
+  "color": "#e8590c"
+}

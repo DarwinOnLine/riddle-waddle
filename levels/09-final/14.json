@@ -1,0 +1,69 @@
+{
+  "id": "final-14",
+  "title": {
+    "fr": "La fermeture éclair",
+    "en": "The zipper"
+  },
+  "hint": {
+    "fr": "Un puits en haut, un puits en bas : la même Fonction va au fond et revient.",
+    "en": "One shaft up, one shaft down: the same Function goes to the end and back."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "#~~~*~~~~~",
+        "~~#~.~~~*~",
+        "~~*~.~~~.~",
+        "...~.~*~.~",
+        ".>........",
+        "..~.~*~.~.",
+        "~~~.~~~.~*",
+        "#~~*~~~.~~",
+        "~~~~~#~*~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~*~~~~~~~",
+        "~~.~#~*~~~",
+        "~~.~*~.~#~",
+        "...~.~.~*~",
+        ".>........",
+        "..~*~.~.~.",
+        "~~#~~.~*~.",
+        "~~~~~.~~~*",
+        "~#~~~*~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~#~~~*~~#",
+        "~~*~~~.~~~",
+        "~~.~#~.~*~",
+        "...~*~.~.~",
+        ".>........",
+        "..~.~.~*~.",
+        "~~~*~.~~~.",
+        "~~~~~*~#~.",
+        "~~~~~~~~~*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(F < P > F > P <)",
+    "fn": "2(@!free(F) > >)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "selon-02",
+  "title": {
+    "fr": "Panneaux, mode d'emploi",
+    "en": "Reading the signs"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        "....G..",
+        ".#.....",
+        ".....~.",
+        ".......",
+        ".......",
+        ".^....."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "...~...",
+        ".G.....",
+        ".......",
+        ".......",
+        "..#...<"
+      ]
+    },
+    {
+      "grid": [
+        ".v.......",
+        ".........",
+        ".........",
+        "......#..",
+        ".~.......",
+        ".......G.",
+        ".....~..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[obstacle(>) danger(<)] F)"
+  }
+}

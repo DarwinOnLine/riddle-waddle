@@ -1,0 +1,46 @@
+{
+  "id": "conditions-06",
+  "title": {
+    "fr": "Pêche à la ligne",
+    "en": "Fishing line"
+  },
+  "hint": {
+    "fr": "À chaque pas, jette un œil en haut : objet ou danger ? L'un, on va le chercher. L'autre, on le laisse tranquille.",
+    "en": "At every step, peek up: item or danger? One you go and get. The other you leave well alone."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~*~*~",
+        ">...G"
+      ]
+    },
+    {
+      "grid": [
+        "*~~*~~",
+        ">....G"
+      ]
+    },
+    {
+      "grid": [
+        "~~**~",
+        ">...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< ?item(F B) > F)"
+  }
+}

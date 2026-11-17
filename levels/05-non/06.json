@@ -1,0 +1,59 @@
+{
+  "id": "non-06",
+  "title": {
+    "fr": "Pile à l'arrivée",
+    "en": "Right on time"
+  },
+  "hint": {
+    "fr": "« Si non arrivé » : fais la suite seulement si tu n'es pas encore arrivé.",
+    "en": "“If not arrived”: only do the rest when you haven't arrived yet."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "........",
+        "..~.....",
+        ".....G#.",
+        "........",
+        ">..#...."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "...~...",
+        "...G...",
+        ".......",
+        ".......",
+        ">...#.."
+      ]
+    },
+    {
+      "grid": [
+        ".........",
+        "....#....",
+        "......G~.",
+        ".#.......",
+        ".....~...",
+        ".........",
+        ">.~......"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) < ?!done(@!free(F) >))"
+  }
+}

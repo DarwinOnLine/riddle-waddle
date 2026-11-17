@@ -1,0 +1,51 @@
+{
+  "id": "non-03",
+  "title": {
+    "fr": "La coquille",
+    "en": "The seashell"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">.....",
+        ".#....",
+        "...G~.",
+        "......",
+        "......",
+        "~....."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ">.....#",
+        "..#....",
+        "..G....",
+        ".~....."
+      ]
+    },
+    {
+      "grid": [
+        ">...",
+        ".~..",
+        ".G~.",
+        "#..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) >)"
+  }
+}

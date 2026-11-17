@@ -1,0 +1,53 @@
+{
+  "id": "conditions-11",
+  "title": {
+    "fr": "Le garde-manger",
+    "en": "The pantry"
+  },
+  "hint": {
+    "fr": "Ici, chaque objet se ramasse avec le bloc d'action. Regarde d'abord s'il y en a un : pas d'objet, rien à ramasser !",
+    "en": "Here, each item needs the action block. Check there's one first: no item, nothing to pick up!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        "~*#*~*#",
+        ">.....G"
+      ]
+    },
+    {
+      "grid": [
+        "....",
+        "*~*#",
+        ">..G"
+      ]
+    },
+    {
+      "grid": [
+        ".........",
+        "#~**#~~*#",
+        ">.......G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< ?item(F E B) > F)"
+  }
+}

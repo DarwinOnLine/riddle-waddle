@@ -22,8 +22,17 @@ Navigateurs : Safari 14+ (anciens iPad scolaires), Chrome/Edge/Firefox récents.
   `goal` (arrivée), `slide` (glisse jusqu'à un obstacle), `teleport` (paires).
 - **Objectif** : ramasser tous les objets **et**, s'il y a une arrivée, terminer dessus. Évalué en fin de programme.
 - **Blocs** : déplacements absolus (`move` ↑↓←→) ou relatifs (`forward`, `backward`, `turnLeft`, `turnRight`)
-  selon le mode du niveau ; `eat` (règle « manger ») ; `repeat N` ; `call` (une fonction) ; `if/else` ; `until`.
+  selon le mode du niveau ; `eat` (règle « manger ») ; `repeat N` ; `call` (une fonction) ; `if/else` ; `until` ;
+  `switch` (« Selon ce qui est devant » : une branche par genre de case devant, une seule s'exécute).
 - **Capteurs** (case devant le héros) : `free`, `obstacle`, `danger`, `item` ; plus `done` (objectif atteint).
+  `free` = ni obstacle, ni danger, ni bord (un objet devant est aussi `free`).
+- **Conditions** (`if`, `until`) : un capteur, éventuellement inversé par `not` (NON), et éventuellement combiné
+  à un second capteur (lui aussi inversable) par `and` (ET) ou `or` (OU). Pas de parenthèses ni de 3e capteur.
+  `not`, `and`, `or` s'autorisent par niveau dans `blocks` comme des blocs, mais ne sont pas dans la palette :
+  ce sont des options du menu de la condition, et ils **ne comptent pas** dans le nombre de blocs.
+- **`switch`** : la case devant est classée dans **un seul** genre, le premier qui s'applique dans l'ordre
+  `item` (objet pas encore ramassé), `danger`, `obstacle` (rocher ou bord), sinon `free`. Les branches vides ne
+  font rien. Le bloc compte pour 1, plus son contenu.
 - **Variantes** : un niveau peut avoir plusieurs grilles ; le programme doit gagner sur toutes.
 - Garde-fous : 400 actions max, 3000 opérations, profondeur d'appel 40 → issue `tooLong`.
 
@@ -37,6 +46,7 @@ Navigateurs : Safari 14+ (anciens iPad scolaires), Chrome/Edge/Firefox récents.
   "mode": "absolute",
   "blocks": ["move"],
   "maxBlocks": 24,
+  "difficulty": 1,
   "rules": { "eat": false },
   "legend": { "X": "mod-id:tile-id" },
   "variants": [{ "grid": ["......", ">.*...", "......"] }],
@@ -51,16 +61,40 @@ Légende par défaut : `.` sol, `#` obstacle, `~` danger, `*` objet, `G` arrivé
 `world.json` dans chaque dossier : `{ "id", "title", "description", "color" }`. L'ordre suit les noms de fichiers.
 
 **Notation compacte des programmes** (solutions, exports) : `U D L R` (absolu), `F B` (avancer/reculer),
-`< >` (pivoter), `E` (manger), `P` (fonction), `3(…)` (répéter), `?capteur(…)(…)` (si/sinon), `@capteur(…)` (jusqu'à).
+`< >` (pivoter), `E` (manger), `P` (fonction), `3(…)` (répéter), `?cond(…)(…)` (si/sinon), `@cond(…)` (jusqu'à),
+`%[item(…) danger(…) obstacle(…) free(…)]` (selon ; branches facultatives, dans n'importe quel ordre).
+Une condition `cond` s'écrit `capteur`, `!capteur` (NON), `a&b` (ET), `a|b` (OU), avec `!` possible de chaque côté :
+`?!free(>)`, `@done|danger(F)`, `?free&!item(F)(>)`.
 
 **Étoiles** : 3 si nb de blocs ≤ solution de référence, 2 si ≤ référence + 2, sinon 1 (surchargeable via `stars`).
 
-Un test Vitest rejoue la solution de chaque niveau livré sur toutes ses variantes.
+**Chrono** : mesure le temps de résolution, de l'ouverture du niveau au lancement du programme gagnant (la vitesse
+d'animation ne compte pas), en pause quand la page est cachée. Il ne repart pas à zéro pendant la visite (« Rejouer »
+ne peut donc pas améliorer le temps). Le meilleur temps est gardé par niveau, comme les étoiles (`progress.time`, ms),
+affiché sur la carte et dans la fenêtre de victoire (« Nouveau record ! »). Les victoires en entraînement ne comptent pas.
+
+Un test Vitest (`src/levels/levels.test.ts`) rejoue la solution de chaque niveau livré sur toutes ses variantes et
+vérifie la campagne : au moins 20 niveaux par monde, `difficulty` présente, titres uniques en fr et en en (article initial
+ignoré), et aucun bloc proposé avant le monde qui l'introduit (`call` seulement à partir de Fonctions, etc.).
 
 ## Campagne
 
-40 niveaux originaux en 5 mondes de 8 à 10 niveaux : Découverte (absolu), Boucles (absolu + répéter),
-Boussole (relatif), Fonctions, Conditions (variantes de terrain). Le thème est un choix du joueur, purement visuel.
+180 niveaux originaux en 9 mondes de 20, regroupés par notion : Découverte (absolu), Boucles (absolu + répéter),
+Boussole (relatif), Conditions (si / jusqu'à, variantes de terrain), Le contraire (NON), Et / Ou, Aiguillages (selon),
+Fonctions, puis Le grand défi qui mélange toutes les notions. L'ordre des mondes suit le nom des dossiers
+(`01-…` à `09-…`). Le thème est un choix du joueur, purement visuel.
+
+**Difficulté** : `difficulty` 1 (facile), 2 (moyen), 3 (difficile), rapportée à toute la campagne ; pastilles
+vertes / orange / rouges sur la carte et dans l'en-tête du niveau. Obligatoire pour les niveaux de la campagne.
+
+**Aides automatiques** (`src/engine/help.ts`) : générées depuis la solution de référence, donc présentes sur
+chaque niveau sans rédaction. Un bouton « 💡 Coup de pouce » apparaît après 2 lancements ratés ou 90 s sans
+réussite ; chaque appui donne une aide plus précise : les blocs spéciaux utilisés, puis le nombre de blocs de la
+solution, puis son premier bloc.
+
+Déblocage linéaire dans l'ordre de la carte ; un niveau déjà réussi reste ouvert, pour que l'ajout de niveaux en fin
+de monde ne bloque pas les joueurs dans les mondes suivants. Les identifiants de niveaux ne changent jamais
+(la progression y est attachée).
 
 ## Thèmes et mods
 
@@ -103,12 +137,13 @@ Absente de la version hors ligne et sans les variables `VITE_POSTHOG_*`.
 
 ## Concepteur de niveaux
 
-Accessible depuis la carte (`#/designer`). Peinture des cases (glisser pour peindre ; départ : re-cliquer pour
+Accessible depuis le bouton « Concepteur de niveaux » en haut de la carte (`#/designer`) ; la carte ne montre que
+les niveaux. Peinture des cases (glisser pour peindre ; départ : re-cliquer pour
 tourner ; téléporteurs numérotés par paires automatiquement ; cases des mods installés ajoutées à la `legend`),
 taille 3–10, onglets de variantes, mode, blocs autorisés, maximum de blocs, règle « ramasser avec le bloc
 d'action », solution de référence écrite avec l'éditeur du jeu, « Vérifier » (`validateLevel`), « Trouver une
 solution » (solveur BFS sur des déplacements simples, une seule variante ; si « Répéter » est autorisé, 3 déplacements
-identiques ou plus à la suite sont regroupés en boucle, jusqu'à 9). Copie d'un niveau de la campagne, import/export JSON.
+identiques ou plus à la suite sont regroupés en boucle, jusqu'à 9). Copie d'un niveau de la campagne (liste groupée par monde, « 01 - Titre »), import/export JSON.
 « Mes niveaux » en localStorage (`riddle-waddle:levels`) ; export JSON → `levels/<monde>/` → commit → Vercel redéploie.
 
 ## Interface
@@ -116,9 +151,9 @@ identiques ou plus à la suite sont regroupés en boucle, jusqu'à 9). Copie d'u
 Responsive jusqu'au téléphone. Ajout de bloc par **tap**. Un bloc déjà posé se **fait glisser** au doigt ou à la souris pour le déplacer
 dans sa liste (Pointer Events, pas le drag & drop HTML5, peu fiable sur iPad) ; on ne sort pas d'une boucle en glissant.
 Curseur d'insertion type traitement de texte, « ⌫ » efface le bloc avant le curseur (au début d'une boucle vide,
-il retire la boucle). Chaque liste (programme, corps de boucle, branches du « si ») se termine par une case « + »
+il retire la boucle). Chaque liste (programme, corps de boucle, branches du « si » et du « selon ») se termine par une case « + »
 qui place le curseur à sa fin : c'est elle qui permet de poser un bloc après une boucle plutôt que dedans. La liste
-qui recevra le prochain bloc est entourée. Bouton ✕ sur chaque boucle / « si » (deux appuis si elle n'est pas vide).
+qui recevra le prochain bloc est entourée. Bouton ✕ sur chaque boucle / « si » / « selon » (deux appuis si elle n'est pas vide).
 Le bloc juste avant le curseur (celui que « ⌫ » effacerait, donc le dernier posé) porte un badge ✕ qui le
 supprime d'un appui, sans confirmation.
 Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Sons Web Audio + bouton muet.

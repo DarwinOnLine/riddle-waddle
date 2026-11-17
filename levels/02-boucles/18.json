@@ -1,0 +1,34 @@
+{
+  "id": "boucles-18",
+  "title": {
+    "fr": "La récolte",
+    "en": "The harvest"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat",
+    "repeat"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">****",
+        "****.",
+        ".****",
+        "****.",
+        ".****",
+        "****.",
+        "G~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(4(R E) D 4(L E) D)"
+  }
+}

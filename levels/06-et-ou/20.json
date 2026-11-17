@@ -1,0 +1,57 @@
+{
+  "id": "et-ou-20",
+  "title": {
+    "fr": "Tout ou rien",
+    "en": "All or nothing"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".G..<1.",
+        ".==*...",
+        "..1.*..",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        "#....<",
+        ".*...~",
+        "..==..",
+        "*..G..",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        "....<",
+        ".*.1.",
+        ".....",
+        ".1*G.",
+        "....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F E) ?!done(< F E < @done|!free(F E) ?!done(> F E >)))"
+  }
+}

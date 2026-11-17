@@ -1,0 +1,56 @@
+{
+  "id": "non-14",
+  "title": {
+    "fr": "Les niches",
+    "en": "The nooks"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 14,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "......#.",
+        "......G.",
+        "...~*...",
+        ".......~",
+        "........",
+        "*~......",
+        ">...#..."
+      ]
+    },
+    {
+      "grid": [
+        "....G.",
+        ".~*~..",
+        ".....#",
+        "......",
+        "*.....",
+        ">.~..."
+      ]
+    },
+    {
+      "grid": [
+        "......G",
+        "..~*.*.",
+        ".......",
+        ".......",
+        "~*.....",
+        ">..~..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(< ?!danger(F B) > F) < @!free(F) >)"
+  }
+}

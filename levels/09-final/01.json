@@ -1,0 +1,30 @@
+{
+  "id": "final-01",
+  "title": {
+    "fr": "L'ascenseur magique",
+    "en": "The magic lift"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".1~~~~G~~~",
+        "*...~~*...",
+        "...*~~...*",
+        "*...~~*...",
+        ">..*~1...*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P R R P",
+    "fn": "2(3(R) U 3(L) U)"
+  }
+}

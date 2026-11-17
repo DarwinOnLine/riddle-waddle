@@ -1,0 +1,46 @@
+{
+  "id": "final-07",
+  "title": {
+    "fr": "Les terriers",
+    "en": "The burrows"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~~*~~~~~~",
+        "~*.~~~~~~",
+        "~..~~...~",
+        ">.....*.G",
+        "~~~*....~",
+        "~~~~*~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~*~~~~~~~",
+        "~.~~~~~~~",
+        "~.*~~...~",
+        ">.....*.G",
+        "~~~.~...~",
+        "~~~*~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(F < P <) 2(F > P >) 4(F)",
+    "fn": "@!free(F) > > @!free(F)"
+  }
+}

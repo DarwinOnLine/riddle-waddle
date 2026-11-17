@@ -1,0 +1,41 @@
+{
+  "id": "final-15",
+  "title": {
+    "fr": "La rosace",
+    "en": "The rose window"
+  },
+  "hint": {
+    "fr": "Chaque branche porte deux petites barres : une Fonction pour la barre, un Répéter pour les branches.",
+    "en": "Each arm has two little bars: a Function for the bar, a Repeat for the arms."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "~~~***~~~",
+        "~#~~*~~#~",
+        "~~~~*~~~~",
+        "*~~***~~*",
+        "****^****",
+        "*~~***~~*",
+        "~~~~*~~~~",
+        "~#~~*~~#~",
+        "~~~***~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(P 2(F) P 4(B) >)",
+    "fn": "F < F 2(B) F >"
+  }
+}

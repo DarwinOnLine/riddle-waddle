@@ -5,8 +5,8 @@
     "en": "Got it!"
   },
   "hint": {
-    "fr": "Cette fois, marcher dessus ne suffit pas : utilise le bloc d'action (celui avec l'objet) quand tu es dessus.",
-    "en": "This time walking over it is not enough: use the action block (the one showing the item) when you're on it."
+    "fr": "Cette fois, marcher dessus ne suffit pas. Arrête-toi dessus et utilise le bloc d'action (celui avec l'objet) : rien ne se ramasse tout seul !",
+    "en": "This time, walking over it isn't enough. Stop on it and use the action block (the one showing the item): nothing picks itself up!"
   },
   "mode": "absolute",
   "blocks": [
@@ -14,6 +14,7 @@
     "eat"
   ],
   "maxBlocks": 12,
+  "difficulty": 2,
   "rules": {
     "eat": true
   },

@@ -1,12 +1,12 @@
 {
   "id": "boucles-02",
   "title": {
-    "fr": "L'escalier",
-    "en": "The staircase"
+    "fr": "Attention à la marche !",
+    "en": "Mind the step!"
   },
   "hint": {
-    "fr": "Une marche, c'est droite puis bas…",
-    "en": "One step is right then down…"
+    "fr": "Une marche, c'est droite puis bas… Et ensuite ? Encore une marche !",
+    "en": "One step is right then down… And then? Another step!"
   },
   "mode": "absolute",
   "blocks": [
@@ -14,6 +14,7 @@
     "repeat"
   ],
   "maxBlocks": 4,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

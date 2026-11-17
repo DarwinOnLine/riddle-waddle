@@ -1,0 +1,37 @@
+{
+  "id": "decouverte-17",
+  "title": {
+    "fr": "Glissade gourmande",
+    "en": "Slippery snack"
+  },
+  "hint": {
+    "fr": "Quand tu glisses, un objet t'arrête aussi. Il faut bien le temps de le ramasser !",
+    "en": "When you slide, an item stops you too. You need a moment to pick it up, after all!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat"
+  ],
+  "maxBlocks": 20,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">====*=#",
+        "=#=====*",
+        "===#===.",
+        "*=====#.",
+        "=#==*===",
+        ".==#====",
+        "G======#"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D E U R E R D R U E D L D E D L"
+  }
+}

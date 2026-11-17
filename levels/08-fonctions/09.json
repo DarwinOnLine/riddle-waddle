@@ -1,0 +1,34 @@
+{
+  "id": "fonctions-09",
+  "title": {
+    "fr": "Saute-mouton",
+    "en": "Leapfrog"
+  },
+  "hint": {
+    "fr": "Range le saut par-dessus le rocher dans la Fonction.",
+    "en": "Store the hop over the rock in the Function."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".*..*.*.~~",
+        ">#*.#*#*.G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P F P P F F",
+    "fn": "< F > F F > F <"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "conditions-10",
+  "title": {
+    "fr": "Marche après marche",
+    "en": "Up the steps"
+  },
+  "hint": {
+    "fr": "Un rocher devant ? Monte d'une case et continue. Pas besoin de compter les marches : « Si » regarde pour toi.",
+    "en": "A rock ahead? Step up one square and carry on. No need to count the steps: “If” looks for you."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "........",
+        "......G.",
+        "......#.",
+        "....#...",
+        ">.#....."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ".......",
+        ".....G.",
+        ".....#.",
+        "...#...",
+        ">..#..."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "....G.",
+        "...#..",
+        ">#...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(?obstacle(< F >)(F))"
+  }
+}

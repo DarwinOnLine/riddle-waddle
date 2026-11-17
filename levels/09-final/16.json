@@ -1,0 +1,62 @@
+{
+  "id": "final-16",
+  "title": {
+    "fr": "Les cheminées",
+    "en": "The chimneys"
+  },
+  "hint": {
+    "fr": "Avec les flèches, « devant », c'est le sens de ta dernière flèche. Monte tant que c'est libre, puis redescends, comme un ramoneur !",
+    "en": "With arrows, “ahead” means the way your last arrow pointed. Climb while it's clear, then come back down, like a chimney sweep!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat",
+    "call",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "#~~~~~~~#~",
+        "~~~*~~~~~~",
+        "~#~.~~~~*~",
+        "~*~.~~#~.~",
+        "~.~.~~*~.~",
+        "~.~.~~.~.~",
+        ">........G",
+        "#~~~#~~~~#"
+      ]
+    },
+    {
+      "grid": [
+        "~*~~~~~~~#",
+        "~.~~~~#~~~",
+        "~.~~~~*~~~",
+        "~.~#~~.~~~",
+        "~.~*~~.~#~",
+        "~.~.~~.~*~",
+        ">........G",
+        "~~#~~~#~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~#~~*~~~",
+        "~~~*~~.~#~",
+        "~#~.~~.~*~",
+        "~*~.~~.~.~",
+        "~.~.~~.~.~",
+        ">........G",
+        "~#~~~#~~#~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P P R P P",
+    "fn": "R @!free(U) D @!free(D) R"
+  }
+}

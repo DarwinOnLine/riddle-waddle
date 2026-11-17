@@ -5,8 +5,8 @@
     "en": "Discovery"
   },
   "description": {
-    "fr": "Les flèches pour se déplacer",
-    "en": "Arrows to move around"
+    "fr": "Haut, bas, gauche, droite : les bases de l'explorateur",
+    "en": "Up, down, left, right: explorer basics"
   },
   "color": "#4dabf7"
 }

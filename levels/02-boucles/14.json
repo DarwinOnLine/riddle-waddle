@@ -1,0 +1,30 @@
+{
+  "id": "boucles-14",
+  "title": {
+    "fr": "Le colimaçon",
+    "en": "The winding path"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">......",
+        "~~~~~~.",
+        ".....~.",
+        ".~~~.~.",
+        ".~G..~.",
+        ".~~~~~.",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "6(R) 6(D) 6(L) 4(U) 4(R) D D L L"
+  }
+}

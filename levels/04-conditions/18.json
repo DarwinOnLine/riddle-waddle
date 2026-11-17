@@ -1,0 +1,61 @@
+{
+  "id": "conditions-18",
+  "title": {
+    "fr": "Le grand balayage",
+    "en": "The big sweep"
+  },
+  "hint": {
+    "fr": "Une rangée vers la droite, une rangée vers la gauche, comme on passe l'aspirateur… sans oublier de manger !",
+    "en": "One row to the right, one row to the left, like vacuuming the floor… and don't forget to eat!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*...",
+        ".*..*.",
+        "...*..",
+        "*.....",
+        "G~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">..*",
+        ".*..",
+        "..*.",
+        "*...",
+        ".*.*",
+        "*.*.",
+        "G~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">....*..",
+        "..*.....",
+        ".....*.*",
+        ".*......",
+        "G~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@obstacle(F E) > F > @obstacle(F E) < F <)"
+  }
+}

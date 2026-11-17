@@ -1,0 +1,58 @@
+{
+  "id": "et-ou-08",
+  "title": {
+    "fr": "Le goûter en spirale",
+    "en": "Spiral snack"
+  },
+  "hint": {
+    "fr": "Si c'est libre ET que tu n'es pas arrivé : avance et mange. Sinon, tourne. Et ça tourne, et ça mange…",
+    "en": "If it's clear AND you haven't arrived: move and eat. Otherwise, turn. Round and round, munch and munch…"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "if",
+    "not",
+    "and"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "..*..",
+        ".###.",
+        ".#G#.",
+        ".*.#.",
+        "#>.*."
+      ]
+    },
+    {
+      "grid": [
+        "#.*...",
+        ".*....",
+        "...G..",
+        ".#>.*."
+      ]
+    },
+    {
+      "grid": [
+        "....<#",
+        "..G...",
+        "*~~~~*",
+        ".~~~~.",
+        "...*.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(9(?free&!done(F E)(<)))"
+  }
+}

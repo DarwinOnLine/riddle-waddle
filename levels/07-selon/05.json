@@ -1,0 +1,63 @@
+{
+  "id": "selon-05",
+  "title": {
+    "fr": "Quatre cas, zéro surprise",
+    "en": "Four cases, no surprises"
+  },
+  "hint": {
+    "fr": "Objet, danger, obstacle ou chemin libre : prévois une action pour chaque cas. L'ordinateur ne devine rien, il obéit.",
+    "en": "Item, danger, obstacle or clear path: plan an action for each case. The computer never guesses, it just obeys."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "....#..",
+        ".....G.",
+        ".#..*..",
+        ".*.*.~.",
+        ".......",
+        ".*.....",
+        ".^....."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ".~*.*<.",
+        ".G.....",
+        "#**....",
+        "..#....",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ".~....",
+        "G.....",
+        ".*..~.",
+        "#.*.*.",
+        "......",
+        "....*.",
+        "....^."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(<) obstacle(>) free(F)])"
+  }
+}

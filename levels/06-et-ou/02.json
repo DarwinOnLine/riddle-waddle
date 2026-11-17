@@ -1,0 +1,44 @@
+{
+  "id": "et-ou-02",
+  "title": {
+    "fr": "L'escalier mixte",
+    "en": "The mixed staircase"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "or"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..~....",
+        "....*.#.",
+        ".......~",
+        "......*."
+      ]
+    },
+    {
+      "grid": [
+        ">.#...",
+        "...~..",
+        "..*..."
+      ]
+    },
+    {
+      "grid": [
+        ">....",
+        ".....",
+        "....*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@obstacle|danger(F) > F <)"
+  }
+}

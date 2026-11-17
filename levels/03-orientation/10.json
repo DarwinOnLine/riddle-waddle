@@ -1,0 +1,35 @@
+{
+  "id": "orientation-10",
+  "title": {
+    "fr": "Ma gauche ou ta gauche ?",
+    "en": "My left or your left?"
+  },
+  "hint": {
+    "fr": "Tu regardes vers le bas : ta gauche est à droite de l'écran ! Oui, ça fait des nœuds dans la tête.",
+    "en": "You're facing down: your left is on the right of the screen! Yes, it's a real brain-twister."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "v~~~~",
+        "..~~~",
+        "~.*~~",
+        "~~.*~",
+        "~~~.G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(F < F >)"
+  }
+}

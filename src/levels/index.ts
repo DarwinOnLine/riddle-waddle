@@ -44,10 +44,13 @@ export function nextLevel(id: string): Level | null {
   return i >= 0 ? (ALL_LEVELS[i + 1] ?? null) : null
 }
 
-/** Levels unlock one after the other, unless the profile has "unlock all". */
+/**
+ * Levels unlock one after the other, unless the profile has "unlock all".
+ * A level already won stays open: levels added later in a world must not lock players out of the next worlds.
+ */
 export function isUnlocked(id: string, profile: Profile | null): boolean {
   if (!profile) return false
-  if (profile.unlockAll) return true
+  if (profile.unlockAll || profile.progress[id]) return true
   const i = ALL_LEVELS.findIndex((l) => l.id === id)
   if (i <= 0) return i === 0
   return !!profile.progress[ALL_LEVELS[i - 1].id]

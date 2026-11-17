@@ -1,0 +1,33 @@
+{
+  "id": "boucles-15",
+  "title": {
+    "fr": "L'escalier des géants",
+    "en": "Staircase for giants"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..*~~~~~~",
+        "~~~.~~~~~~",
+        "~~~.~~~~~~",
+        "~~~...*~~~",
+        "~~~~~~.~~~",
+        "~~~~~~.~~~",
+        "~~~~~~...*",
+        "~~~~~~~~~.",
+        "~~~~~~~~~.",
+        "~~~~~~~~~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(3(R) 3(D))"
+  }
+}

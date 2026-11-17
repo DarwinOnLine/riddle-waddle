@@ -1,0 +1,63 @@
+{
+  "id": "selon-14",
+  "title": {
+    "fr": "Marche arrière, toute !",
+    "en": "Reverse gear!"
+  },
+  "hint": {
+    "fr": "Un rocher ? Recule d'un pas, puis tourne à droite. De l'eau ? Tourne à gauche.",
+    "en": "A rock? Step back, then turn right. Water? Turn left."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".#.....",
+        "......G",
+        ".....~.",
+        "~......",
+        "...#...",
+        ".......",
+        ".^....."
+      ]
+    },
+    {
+      "grid": [
+        ">.1....",
+        ".....~.",
+        "#......",
+        ".......",
+        ".1...#.",
+        "......G",
+        "...~..."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "#...G.",
+        "......",
+        "...~..",
+        "......",
+        ".~...<"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[danger(<) obstacle(B >) free(F)])"
+  }
+}

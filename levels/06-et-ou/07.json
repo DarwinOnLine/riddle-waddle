@@ -1,0 +1,54 @@
+{
+  "id": "et-ou-07",
+  "title": {
+    "fr": "Bloqué ou arrivé ?",
+    "en": "Stuck or home?"
+  },
+  "hint": {
+    "fr": "Marche jusqu'à ce que le chemin ne soit plus libre OU que tu sois arrivé.",
+    "en": "Walk until the path is no longer clear OR you have arrived."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "v......",
+        ".......",
+        "....~..",
+        "#......",
+        ".....G.",
+        "...#..."
+      ]
+    },
+    {
+      "grid": [
+        ".v......",
+        "......#.",
+        ".~......",
+        ".....G..",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        "v...#..",
+        "~......",
+        ".....G.",
+        "...~..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F) < @done|!free(F) >)"
+  }
+}

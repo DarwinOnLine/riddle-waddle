@@ -1,0 +1,46 @@
+{
+  "id": "final-04",
+  "title": {
+    "fr": "Suis les panneaux",
+    "en": "Follow the signs"
+  },
+  "hint": {
+    "fr": "Devant l'eau, tourne à gauche. Devant un rocher ou le bord, tourne à droite.",
+    "en": "Water ahead: turn left. Rock or edge ahead: turn right."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..*.#",
+        "......",
+        "....*.",
+        "....~.",
+        "......",
+        ".G..*."
+      ]
+    },
+    {
+      "grid": [
+        "v.....",
+        "*.....",
+        "......",
+        "..*..#",
+        "~G...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(F %[danger(<) obstacle(>)])"
+  }
+}

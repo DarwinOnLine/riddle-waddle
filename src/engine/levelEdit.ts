@@ -52,6 +52,7 @@ export function blankLevel(title: Localized): Level {
     mode: 'absolute',
     blocks: ['move'],
     maxBlocks: 12,
+    difficulty: 2,
     variants: [{ grid: ['.....', '>...*', '.....'] }],
     solution: { main: '' },
   }
@@ -84,6 +85,7 @@ export function normalizeLevel(data: unknown): Level | null {
     mode,
     blocks: blocks.filter((b) => (allowed as string[]).includes(b)) as Level['blocks'],
     maxBlocks: Math.min(99, Math.max(1, Number(data.maxBlocks) || 24)),
+    difficulty: [1, 2, 3].includes(Number(data.difficulty)) ? (Number(data.difficulty) as Level['difficulty']) : undefined,
     rules: isObj(data.rules) ? { eat: !!data.rules.eat } : undefined,
     legend: isObj(data.legend) ? (data.legend as Record<string, string>) : undefined,
     variants: variants.map((v) => ({ grid: v.grid.slice(0, MAX_SIZE).map((l) => l.slice(0, MAX_SIZE)) })),
@@ -103,6 +105,7 @@ export function exportLevel(level: Level): string {
   out.mode = level.mode
   out.blocks = level.blocks
   out.maxBlocks = level.maxBlocks
+  if (level.difficulty) out.difficulty = level.difficulty
   if (level.rules?.eat) out.rules = { eat: true }
   if (level.legend && Object.keys(level.legend).length) out.legend = level.legend
   out.variants = level.variants

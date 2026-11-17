@@ -13,6 +13,7 @@
     "repeat"
   ],
   "maxBlocks": 22,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

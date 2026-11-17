@@ -1,0 +1,62 @@
+{
+  "id": "selon-13",
+  "title": {
+    "fr": "Un pas de trop",
+    "en": "One step too far"
+  },
+  "hint": {
+    "fr": "Un rocher ? Tourne à droite. De l'eau ? Oups, trop loin : recule d'un pas, puis tourne à gauche.",
+    "en": "A rock? Turn right. Water? Oops, too far: step back, then turn left."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "......G",
+        ".#.....",
+        "...#...",
+        "......~",
+        "~......",
+        ".....#.",
+        ">....~."
+      ]
+    },
+    {
+      "grid": [
+        "G~....<",
+        ".......",
+        "......#",
+        ".......",
+        "...#...",
+        ".....~."
+      ]
+    },
+    {
+      "grid": [
+        "...G..",
+        "....~.",
+        "......",
+        "#.....",
+        "~....#",
+        "....^."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[danger(B <) obstacle(>) free(F)])"
+  }
+}

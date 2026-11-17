@@ -1,0 +1,33 @@
+{
+  "id": "decouverte-15",
+  "title": {
+    "fr": "Le lac gelé",
+    "en": "The frozen lake"
+  },
+  "hint": {
+    "fr": "Un rocher peut t'arrêter au bon endroit. Pour une fois, un obstacle te rend service !",
+    "en": "A rock can stop you right where you need it. For once, an obstacle is on your side!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">=====#",
+        "===#===",
+        "=#===*=",
+        "=====#=",
+        "#=*====",
+        "====#==",
+        "G=====#"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R D L D D L"
+  }
+}

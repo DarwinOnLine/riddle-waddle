@@ -1,0 +1,35 @@
+{
+  "id": "orientation-15",
+  "title": {
+    "fr": "Le portail arrière",
+    "en": "The back portal"
+  },
+  "hint": {
+    "fr": "Même en reculant, le téléporteur garde ta direction.",
+    "en": "Even backward, the teleporter keeps your direction."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "1.*.>~~",
+        "~~~~~~~",
+        ".*..*.1",
+        ".~~~~~~",
+        "G~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(5(B)) > F F"
+  }
+}

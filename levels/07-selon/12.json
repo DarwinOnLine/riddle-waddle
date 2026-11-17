@@ -1,0 +1,65 @@
+{
+  "id": "selon-12",
+  "title": {
+    "fr": "Le tour de la mare",
+    "en": "Around the duck pond"
+  },
+  "hint": {
+    "fr": "Une flaque ? Pas de baignade aujourd'hui : fais le tour par l'intérieur, puis reprends ta route.",
+    "en": "A puddle? No swimming today: go around it on the inside, then carry on."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">*~~..",
+        "......",
+        "G....*",
+        "......",
+        "..~~.."
+      ]
+    },
+    {
+      "grid": [
+        ">..*...",
+        "......~",
+        "......~",
+        ".......",
+        "......*",
+        "G......"
+      ]
+    },
+    {
+      "grid": [
+        ">*~~.#",
+        "......",
+        "....*.",
+        "......",
+        "....~.",
+        "....~.",
+        ".G...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(> F < 3(F) < F >) obstacle(>) free(F)])"
+  }
+}

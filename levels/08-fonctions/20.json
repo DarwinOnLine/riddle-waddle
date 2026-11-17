@@ -1,0 +1,77 @@
+{
+  "id": "fonctions-20",
+  "title": {
+    "fr": "Le grand chantier",
+    "en": "The big dig"
+  },
+  "hint": {
+    "fr": "Deux couloirs, le même travail : et si tu répétais tout ? Un bon programmeur déteste écrire deux fois la même chose.",
+    "en": "Two corridors, the same job: why not repeat it all? Good programmers hate writing the same thing twice."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "call",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 25,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~####*####",
+        "#~###*~~##",
+        "##~##*#*##",
+        "###~#*#*~#",
+        "####......",
+        "~###.~##*G",
+        "****.#~###",
+        "##~#.**###",
+        "###~.###~#",
+        "~***^####~"
+      ]
+    },
+    {
+      "grid": [
+        "~####~~#*#",
+        "#~####*#*#",
+        "##~###*~*#",
+        "###~##*#*#",
+        "####......",
+        "~***.~#*#G",
+        "#~##.*~*##",
+        "##~#.#####",
+        "##**.###~#",
+        "####^####~"
+      ]
+    },
+    {
+      "grid": [
+        "~####~####",
+        "#~###~~#*#",
+        "##~##*#~*#",
+        "###~#*##*#",
+        "####......",
+        "~###.~*##G",
+        "#~##.#~###",
+        "##~#.*#~##",
+        "****.###~#",
+        "####^**##~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(@!free(< P P > F) > F)",
+    "fn": "?free(@!free(F E) > > @!free(F))(> >)"
+  }
+}

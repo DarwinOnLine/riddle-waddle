@@ -1,0 +1,68 @@
+{
+  "id": "selon-18",
+  "title": {
+    "fr": "Chacun sa règle",
+    "en": "Every tile has a rule"
+  },
+  "hint": {
+    "fr": "Observe chaque plateau : que faire devant un poisson, devant l'eau, devant un rocher ?",
+    "en": "Study every board: what should you do in front of a fish, water, a rock?"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "........",
+        ".......~",
+        "........",
+        "..#.....",
+        "........",
+        "........",
+        "G..*....",
+        ">====.*."
+      ]
+    },
+    {
+      "grid": [
+        "v.#......",
+        ".........",
+        "....1...~",
+        "*..=.....",
+        "...=.....",
+        "...=.....",
+        "..1G....."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ".......",
+        ".#....<",
+        ".......",
+        ".......",
+        "~.*..G."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E >) danger(B <) obstacle(<) free(F)])"
+  }
+}

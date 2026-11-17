@@ -1,18 +1,19 @@
 {
   "id": "decouverte-01",
   "title": {
-    "fr": "Premiers pas",
-    "en": "First steps"
+    "fr": "Premiers pas palmés",
+    "en": "First waddle"
   },
   "hint": {
-    "fr": "Appuie deux fois sur la flèche droite, puis sur Lancer.",
-    "en": "Tap the right arrow twice, then Run."
+    "fr": "Appuie deux fois sur la flèche droite, puis sur Lancer. C'est tout. Profites-en, ça ne va pas durer !",
+    "en": "Tap the right arrow twice, then Run. That's it. Enjoy it while it lasts!"
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

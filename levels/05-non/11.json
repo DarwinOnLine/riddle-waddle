@@ -1,0 +1,57 @@
+{
+  "id": "non-11",
+  "title": {
+    "fr": "Le quai",
+    "en": "The pier"
+  },
+  "hint": {
+    "fr": "« Si non danger » : regarde en haut et vas-y seulement s'il n'y a pas d'eau. Oui, même pour un manchot.",
+    "en": "“If not danger”: look up and only go there when there's no water. Yes, even for a penguin."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        "*~.*~..",
+        ">.....#",
+        "~~~~~G~"
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "**~...",
+        ">....~",
+        "~~~~G~"
+      ]
+    },
+    {
+      "grid": [
+        ".....",
+        "~*.*.",
+        ">....",
+        "~~~~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@!free(< ?!danger(F E B) > F) > F"
+  }
+}

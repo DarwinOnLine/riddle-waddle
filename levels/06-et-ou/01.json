@@ -1,0 +1,55 @@
+{
+  "id": "et-ou-01",
+  "title": {
+    "fr": "Mur ou rivière",
+    "en": "Wall or river"
+  },
+  "hint": {
+    "fr": "Touche la condition, choisis « + OU » : la boucle s'arrête dès qu'une des deux est vraie. « OU » n'est pas difficile !",
+    "en": "Tap the condition, pick “+ OR”: the loop stops as soon as one of them is true. OR is easy to please!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "or"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        ">...~..",
+        ".......",
+        "....*..",
+        "...#...",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        ">.....#.",
+        "......*.",
+        ".....~..",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ">.#....",
+        ".......",
+        "..*....",
+        ".~.....",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@obstacle|danger(F) > @obstacle|danger(F) < F"
+  }
+}

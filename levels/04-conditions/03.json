@@ -1,0 +1,43 @@
+{
+  "id": "conditions-03",
+  "title": {
+    "fr": "Au pied du mur",
+    "en": "Cornered!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..",
+        "~~.",
+        "~~*"
+      ]
+    },
+    {
+      "grid": [
+        ">....",
+        "~~~~.",
+        "~~~~.",
+        "~~~~*"
+      ]
+    },
+    {
+      "grid": [
+        ">.#",
+        "~.~",
+        "~*~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@obstacle(F) > @obstacle(F)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "conditions-16",
+  "title": {
+    "fr": "Les toboggans",
+    "en": "The slides"
+  },
+  "hint": {
+    "fr": "Sur la glisse, un seul pas suffit pour aller jusqu'au bout.",
+    "en": "On the slide, one step takes you all the way."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ".......",
+        "#*##*.#",
+        "#=#~=*#",
+        "#=#~==#",
+        ">.....G"
+      ]
+    },
+    {
+      "grid": [
+        "........",
+        "##*#*.##",
+        "~#=~=*~#",
+        "##=#==##",
+        ">......G"
+      ]
+    },
+    {
+      "grid": [
+        ".....",
+        "#.*##",
+        "#*=~#",
+        "#==~#",
+        ">...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< ?free(F > > F <)(>) F)"
+  }
+}

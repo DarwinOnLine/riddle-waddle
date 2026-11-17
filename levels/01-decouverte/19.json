@@ -1,0 +1,34 @@
+{
+  "id": "decouverte-19",
+  "title": {
+    "fr": "Le glacier",
+    "en": "The glacier"
+  },
+  "hint": {
+    "fr": "Glisse, passe par le téléporteur… puis reviens !",
+    "en": "Slide, go through the teleporter… then come back!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 24,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">====#.*",
+        "=#.===.=",
+        "==*==#==",
+        "#===.=1=",
+        "~~~~~~~~",
+        ".*==#=.=",
+        "===1==.=",
+        "G#.===*."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D R U R D D R U L R U L D D L U R L D"
+  }
+}

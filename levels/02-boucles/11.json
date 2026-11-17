@@ -1,0 +1,38 @@
+{
+  "id": "boucles-11",
+  "title": {
+    "fr": "Miam miam !",
+    "en": "Yum yum!"
+  },
+  "hint": {
+    "fr": "Le bloc d'action peut aussi aller dans un Répéter.",
+    "en": "The action block can go inside a Repeat too."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat",
+    "repeat"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*.*.*.*",
+        "...~.....",
+        ".~....#.*",
+        "....~....",
+        "..#....~*",
+        ".~...#...",
+        "...~....*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(R R E) 3(D D E)"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "et-ou-19",
+  "title": {
+    "fr": "La main sur le mur",
+    "en": "Hand on the wall"
+  },
+  "hint": {
+    "fr": "Garde la main droite sur le mur ! Avec une aile de manchot, ça marche aussi.",
+    "en": "Keep your right hand on the wall! A flipper works too."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "if",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">..#G",
+        "##.#.",
+        "...#.",
+        ".###.",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        ">.#...",
+        "#.#.#.",
+        "..*.#.",
+        ".###..",
+        "....#G"
+      ]
+    },
+    {
+      "grid": [
+        "~~G.~.",
+        "....~.",
+        ".~*.~.",
+        ".~~...",
+        "^..~#~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(9(?free&!done(F >)(<)))"
+  }
+}

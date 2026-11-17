@@ -1,0 +1,47 @@
+{
+  "id": "fonctions-15",
+  "title": {
+    "fr": "Le sentier piégé",
+    "en": "The tricky trail"
+  },
+  "hint": {
+    "fr": "La même Fonction peut servir dans deux branches ! Écrite une fois, utilisée deux fois : c'est tout l'intérêt.",
+    "en": "The same Function can work in two branches! Written once, used twice: that's the whole point."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "call",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "~.*..*.*.~",
+        ">.#..~.#.G"
+      ]
+    },
+    {
+      "grid": [
+        ".*..*.*.~~",
+        ">~..#.~..G"
+      ]
+    },
+    {
+      "grid": [
+        "~~.*..*.*.",
+        ">..~..#.~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[free(F) danger(P) obstacle(P)])",
+    "fn": "< F > F F > F <"
+  }
+}

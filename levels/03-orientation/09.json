@@ -1,0 +1,33 @@
+{
+  "id": "orientation-09",
+  "title": {
+    "fr": "Sans se retourner",
+    "en": "No looking back"
+  },
+  "hint": {
+    "fr": "Pas besoin de faire demi-tour : tu peux reculer ! Les manchots sont très doués en marche arrière.",
+    "en": "No need to turn around: you can walk backward! Penguins are surprisingly good at reversing."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "~~~~*",
+        "~~~~.",
+        "<.*.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(B) > F F"
+  }
+}

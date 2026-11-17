@@ -1,0 +1,66 @@
+{
+  "id": "final-19",
+  "title": {
+    "fr": "Les haies",
+    "en": "The hurdles"
+  },
+  "hint": {
+    "fr": "Grimpe tant que c'est bloqué, passe par-dessus, puis avance tant que tu ne peux pas descendre.",
+    "en": "Climb while it's blocked, go over, then move along until you can drop down."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "..........",
+        "..........",
+        ".......*..",
+        "..*....#..",
+        "..#..*.#..",
+        ">.#*~~.#.G",
+        "#=########",
+        "~#~~#~~#~~"
+      ]
+    },
+    {
+      "grid": [
+        "..........",
+        "........*.",
+        ".......#..",
+        ".......#..",
+        "..*..*.#..",
+        ">.~*##*#.G",
+        "#=########",
+        "~#~~#~~#~~"
+      ]
+    },
+    {
+      "grid": [
+        "..........",
+        "..........",
+        ".*........",
+        ".#........",
+        ".#....*...",
+        ">#.*~.#.*G",
+        "###=####=#",
+        "~#~~#~~#~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@free(P F > P @!free(F) <) F)",
+    "fn": "@free(< F >)"
+  }
+}

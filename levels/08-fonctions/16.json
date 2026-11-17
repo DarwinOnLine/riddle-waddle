@@ -1,0 +1,72 @@
+{
+  "id": "fonctions-16",
+  "title": {
+    "fr": "La mine",
+    "en": "The mine"
+  },
+  "hint": {
+    "fr": "À chaque pas, regarde à gauche puis à droite, comme un vrai mineur. La Fonction fait le reste.",
+    "en": "At every step, look left then right, like a real miner. The Function does the rest."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "call",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 19,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "###G###",
+        "***.###",
+        "###.**#",
+        "###.###",
+        "##*.###",
+        "###.***",
+        "###.###",
+        "#**.###",
+        "###^###"
+      ]
+    },
+    {
+      "grid": [
+        "###G###",
+        "###.###",
+        "#**.###",
+        "###.***",
+        "###.###",
+        "***.###",
+        "###.*##",
+        "###.###",
+        "###^###"
+      ]
+    },
+    {
+      "grid": [
+        "###G###",
+        "###.*##",
+        "###.###",
+        "***.###",
+        "###.**#",
+        "###.###",
+        "##*.###",
+        "###.***",
+        "###^###"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(< P P > F)",
+    "fn": "?free(@obstacle(F E) > > @obstacle(F))(> >)"
+  }
+}

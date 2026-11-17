@@ -1,12 +1,12 @@
 {
   "id": "orientation-04",
   "title": {
-    "fr": "Le tour du lac",
-    "en": "Around the lake"
+    "fr": "Le carré parfait",
+    "en": "The perfect square"
   },
   "hint": {
-    "fr": "Un côté, puis tourner… quatre fois !",
-    "en": "One side, then turn… four times!"
+    "fr": "Un côté, puis tourner… quatre fois ! Un carré, c'est juste très répétitif.",
+    "en": "One side, then turn… four times! A square is just very repetitive."
   },
   "mode": "relative",
   "blocks": [
@@ -17,6 +17,7 @@
     "repeat"
   ],
   "maxBlocks": 6,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

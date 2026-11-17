@@ -11,7 +11,8 @@ import {
   type Edit,
   type ListRef,
 } from '../engine/edit'
-import { SENSORS, type Block, type Program, type Sensor } from '../engine/types'
+import { childSlots, SENSORS, type Block, type BlockType, type Condition, type Program, type Sensor } from '../engine/types'
+import { MAX_TIMES, MIN_TIMES } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
 import { blockCategory, blockIconFor } from './icons'
@@ -20,6 +21,8 @@ interface Props {
   program: Program
   cursor: Cursor
   showFn: boolean
+  /** The level's allowed blocks: enables NOT / AND / OR in condition menus. */
+  features: BlockType[]
   activeId: string | null
   disabled: boolean
   /** Cursor moved, program unchanged. */
@@ -58,20 +61,26 @@ function dropIndex(list: HTMLElement, x: number, y: number): number {
   return best.to
 }
 
-export function blockLabel(
-  b: Block,
-  t: (k: MessageKey, v?: Record<string, string | number>) => string,
-  action?: string,
-): string {
+type T = (k: MessageKey, v?: Record<string, string | number>) => string
+
+export function conditionLabel(c: Condition, t: T): string {
+  const one = (not: boolean | undefined, s: Sensor) => `${not ? `${t('logic.not')} ` : ''}${t(`sensor.${s}`)}`
+  const first = one(c.not, c.cond)
+  return c.op && c.cond2 ? `${first} ${t(`logic.${c.op}`)} ${one(c.not2, c.cond2)}` : first
+}
+
+export function blockLabel(b: Block, t: T, action?: string): string {
   switch (b.type) {
     case 'move':
       return t(`block.${b.dir}`)
     case 'repeat':
       return `${t('block.repeat')} ${t('block.times', { n: b.times })}`
     case 'if':
-      return `${t('block.if')} ${t(`sensor.${b.cond}`)}`
+      return `${t('block.if')} ${conditionLabel(b, t)}`
     case 'until':
-      return `${t('block.until')} ${t(`sensor.${b.cond}`)}`
+      return `${t('block.until')} ${conditionLabel(b, t)}`
+    case 'switch':
+      return t('block.switch')
     case 'eat':
       return action ?? t('block.eat')
     default:
@@ -95,10 +104,13 @@ export function SensorIcon({ sensor }: { sensor: Sensor }) {
 
 const Caret = () => <span className="caret" aria-hidden="true" />
 
-export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onCursor, onChange, actions }: Props) {
+export function ProgramEditor({ program, cursor, showFn, features, activeId, disabled, onCursor, onChange, actions }: Props) {
   const { t } = useI18n()
   const { nouns } = useTheme()
+  /** Open condition menu: "<blockId>:1" (first sensor) or "<blockId>:2" (second one). */
   const [sensorFor, setSensorFor] = useState<string | null>(null)
+  const canNot = features.includes('not')
+  const ops = (['and', 'or'] as const).filter((o) => features.includes(o))
   const onUpdate = (id: string, patch: Partial<Block>) => onChange({ program: updateBlock(program, id, patch), cursor })
   const onRemove = (id: string) => onChange(removeBlock(program, cursor, id))
   /** Non-empty container waiting for a second tap on its remove button. */
@@ -194,13 +206,103 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
     )
   }
 
+  /** One sensor of a condition, with its menu: NOT toggle, sensors, then add / remove a second sensor. */
+  const sensorPicker = (b: Block & Condition, part: 1 | 2) => {
+    const menuId = `${b.id}:${part}`
+    const open = sensorFor === menuId
+    const sensor = part === 1 ? b.cond : b.cond2!
+    const not = part === 1 ? b.not : b.not2
+    const set = (patch: Partial<Condition>) => onUpdate(b.id, patch as Partial<Block>)
+    const close = () => setSensorFor(null)
+    return (
+      <span className="sensor-pick">
+        <button
+          type="button"
+          className={`sensor-btn ${not ? 'negated' : ''}`}
+          disabled={disabled}
+          aria-expanded={open}
+          aria-label={conditionLabel({ cond: sensor, not }, t)}
+          onClick={() => setSensorFor(open ? null : menuId)}
+        >
+          {not && <span className="not-badge">{t('logic.not')}</span>}
+          <SensorIcon sensor={sensor} />
+          <span className="sensor-label">{t(`sensor.${sensor}`)}</span>
+        </button>
+        {open && !disabled && (
+          <span className="sensor-menu" role="menu">
+            {canNot && (
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={!!not}
+                className={`logic-item ${not ? 'on' : ''}`}
+                onClick={() => {
+                  set(part === 1 ? { not: !not } : { not2: !not })
+                  close()
+                }}
+              >
+                <span className="not-badge">{t('logic.not')}</span>
+                <span>{t('logic.notInfo')}</span>
+              </button>
+            )}
+            {SENSORS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="menuitem"
+                className={s === sensor ? 'on' : ''}
+                onClick={() => {
+                  set(part === 1 ? { cond: s } : { cond2: s })
+                  close()
+                }}
+              >
+                <SensorIcon sensor={s} />
+                <span>{t(`sensor.${s}`)}</span>
+              </button>
+            ))}
+            {part === 1 &&
+              !b.op &&
+              ops.map((op) => (
+                <button
+                  key={op}
+                  type="button"
+                  role="menuitem"
+                  className="logic-item"
+                  onClick={() => {
+                    set({ op, cond2: 'free', not2: undefined })
+                    close()
+                  }}
+                >
+                  <span className="not-badge op">+ {t(`logic.${op}`)}</span>
+                  <span>{t('logic.addInfo')}</span>
+                </button>
+              ))}
+            {part === 2 && (
+              <button
+                type="button"
+                role="menuitem"
+                className="logic-item"
+                onClick={() => {
+                  set({ op: undefined, cond2: undefined, not2: undefined })
+                  close()
+                }}
+              >
+                ✕ <span>{t('logic.remove')}</span>
+              </button>
+            )}
+          </span>
+        )}
+      </span>
+    )
+  }
+
   const renderBlock = (b: Block, ref: ListRef, index: number, depth: number) => {
     const active = b.id === activeId
     const cls = `chip cat-${blockCategory(b.type)} ${active ? 'active' : ''} ${drag?.id === b.id ? 'dragging' : ''}`
     const placeAfter = () => !consumeDrop() && !disabled && onCursor({ ...ref, index: index + 1 })
     const label = blockLabel(b, t, nouns.action)
 
-    if (b.type === 'repeat' || b.type === 'until' || b.type === 'if') {
+    if (b.type === 'repeat' || b.type === 'until' || b.type === 'if' || b.type === 'switch') {
       const slotRef = (slot: ListRef['slot']): ListRef => ({ lane: ref.lane, parentId: b.id, slot })
       return (
         <div key={b.id} className={`container ${cls}`} data-index={index}>
@@ -220,7 +322,7 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
                 <button
                   type="button"
                   className="mini"
-                  disabled={disabled || b.times <= 2}
+                  disabled={disabled || b.times <= MIN_TIMES}
                   onClick={() => onUpdate(b.id, { times: b.times - 1 })}
                   aria-label={t('block.less')}
                 >
@@ -232,46 +334,37 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
                 <button
                   type="button"
                   className="mini"
-                  disabled={disabled || b.times >= 9}
+                  disabled={disabled || b.times >= MAX_TIMES}
                   onClick={() => onUpdate(b.id, { times: b.times + 1 })}
                   aria-label={t('block.more')}
                 >
                   +
                 </button>
               </span>
+            ) : b.type === 'switch' ? (
+              <span className="switch-label">{t('block.switch')}</span>
             ) : (
-              <span className="sensor-pick">
-                <button
-                  type="button"
-                  className="sensor-btn"
-                  disabled={disabled}
-                  aria-expanded={sensorFor === b.id}
-                  aria-label={t(`sensor.${b.cond}`)}
-                  onClick={() => setSensorFor(sensorFor === b.id ? null : b.id)}
-                >
-                  <SensorIcon sensor={b.cond} />
-                  <span className="sensor-label">{t(`sensor.${b.cond}`)}</span>
-                </button>
-                {sensorFor === b.id && (
-                  <span className="sensor-menu" role="menu">
-                    {SENSORS.map((s) => (
+              <>
+                {sensorPicker(b, 1)}
+                {b.op && b.cond2 && (
+                  <>
+                    {ops.length > 1 ? (
                       <button
-                        key={s}
                         type="button"
-                        role="menuitem"
-                        className={s === b.cond ? 'on' : ''}
-                        onClick={() => {
-                          onUpdate(b.id, { cond: s })
-                          setSensorFor(null)
-                        }}
+                        className="op-btn"
+                        disabled={disabled}
+                        aria-label={t('logic.switchOp', { op: t(`logic.${b.op}`) })}
+                        onClick={() => onUpdate(b.id, { op: b.op === 'and' ? 'or' : 'and' })}
                       >
-                        <SensorIcon sensor={s} />
-                        <span>{t(`sensor.${s}`)}</span>
+                        {t(`logic.${b.op}`)}
                       </button>
-                    ))}
-                  </span>
+                    ) : (
+                      <span className="op-btn static">{t(`logic.${b.op}`)}</span>
+                    )}
+                    {sensorPicker(b, 2)}
+                  </>
                 )}
-              </span>
+              </>
             )}
             {!disabled && (
               <button
@@ -295,6 +388,16 @@ export function ProgramEditor({ program, cursor, showFn, activeId, disabled, onC
               <div className="else-label">{t('block.else')}</div>
               {renderList(b.else, slotRef('else'), depth + 1)}
             </>
+          ) : b.type === 'switch' ? (
+            childSlots(b).map(([slot, list]) => (
+              <div key={slot} className="case">
+                <div className="else-label case-label">
+                  <SensorIcon sensor={slot as Sensor} />
+                  {t(`sensor.${slot as Sensor}`)}
+                </div>
+                {renderList(list, slotRef(slot), depth + 1)}
+              </div>
+            ))
           ) : (
             renderList(b.body, slotRef('body'), depth + 1)
           )}

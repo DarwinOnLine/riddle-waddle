@@ -5,8 +5,8 @@
     "en": "Battlements"
   },
   "hint": {
-    "fr": "Trouve le motif qui se répète.",
-    "en": "Find the pattern that repeats."
+    "fr": "Trouve le motif qui se répète. Ensuite, le bloc Répéter fait le travail (et toi, tu admires).",
+    "en": "Find the pattern that repeats. Then the Repeat block does the work (and you just watch)."
   },
   "mode": "absolute",
   "blocks": [
@@ -14,6 +14,7 @@
     "repeat"
   ],
   "maxBlocks": 8,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

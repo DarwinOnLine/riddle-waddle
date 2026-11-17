@@ -1,18 +1,19 @@
 {
   "id": "decouverte-05",
   "title": {
-    "fr": "Le gros caillou",
-    "en": "The big boulder"
+    "fr": "Le caillou têtu",
+    "en": "The stubborn boulder"
   },
   "hint": {
-    "fr": "On ne peut pas traverser les obstacles.",
-    "en": "You can't walk through obstacles."
+    "fr": "Les obstacles ne bougent pas, et on ne peut pas les traverser. Le détour, c'est pour toi.",
+    "en": "Obstacles don't move, and you can't walk through them. The detour is on you."
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

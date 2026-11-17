@@ -1,0 +1,12 @@
+{
+  "id": "et-ou",
+  "title": {
+    "fr": "Et / Ou",
+    "en": "And / Or"
+  },
+  "description": {
+    "fr": "ET veut les deux conditions, OU se contente d'une seule",
+    "en": "AND wants both conditions, OR is happy with just one"
+  },
+  "color": "#15aabf"
+}

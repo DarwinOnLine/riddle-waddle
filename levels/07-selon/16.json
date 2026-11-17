@@ -1,0 +1,67 @@
+{
+  "id": "selon-16",
+  "title": {
+    "fr": "Le collier",
+    "en": "The necklace"
+  },
+  "hint": {
+    "fr": "Une file de poissons ? Mange-les tous (oui, tous), puis tourne à gauche.",
+    "en": "A line of fish? Eat them all (yes, all of them), then turn left."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "..G.~..",
+        ".......",
+        ".**....",
+        ".......",
+        ".......",
+        ".#.....",
+        ">.***.."
+      ]
+    },
+    {
+      "grid": [
+        "v.......",
+        "*....1.#",
+        "*.......",
+        "*..1....",
+        "........",
+        "......*.",
+        "......*G"
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "~....*",
+        ".....*",
+        ".*....",
+        "..#...",
+        "G....^"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(@!item(F E) <) danger(B <) obstacle(>) free(F)])"
+  }
+}

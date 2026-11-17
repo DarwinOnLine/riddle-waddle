@@ -1,8 +1,8 @@
 {
   "id": "boucles-07",
   "title": {
-    "fr": "Téléporteurs",
-    "en": "Teleporters"
+    "fr": "Zip, zap, téléporté !",
+    "en": "Zip, zap, zoom!"
   },
   "hint": {
     "fr": "Les téléporteurs du même numéro sont reliés.",
@@ -14,6 +14,7 @@
     "repeat"
   ],
   "maxBlocks": 8,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

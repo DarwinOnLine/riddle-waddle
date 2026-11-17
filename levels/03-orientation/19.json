@@ -1,0 +1,31 @@
+{
+  "id": "orientation-19",
+  "title": {
+    "fr": "Le miroir de glace",
+    "en": "The ice mirror"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "*===#",
+        "=====",
+        "#===*",
+        "==#==",
+        "^===G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(F 3(< B)) F"
+  }
+}

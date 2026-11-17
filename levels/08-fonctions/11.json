@@ -1,0 +1,36 @@
+{
+  "id": "fonctions-11",
+  "title": {
+    "fr": "Les terrasses",
+    "en": "The terraces"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~~~~~~~~~G",
+        "~~~~~~~~*.",
+        "~~~~~~.*.~",
+        "~~~~~*.~~~",
+        "~~~~..~~~~",
+        "~~.*.~~~~~",
+        "~..~~~~~~~",
+        ">.~~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(2(P) F P) P",
+    "fn": "F < F >"
+  }
+}

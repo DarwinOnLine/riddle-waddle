@@ -47,7 +47,8 @@ function Routes() {
           level={level}
           subtitle={t('game.levelOf', { world: loc(where.world.title), n: where.index + 1 })}
           onExit={() => go('map')}
-          onWin={(stars, blocks) => dispatch({ type: 'recordResult', levelId: level.id, stars, blocks })}
+          onWin={(stars, blocks, time) => dispatch({ type: 'recordResult', levelId: level.id, stars, blocks, time })}
+          bestTime={profile.progress[level.id]?.time}
           onNext={next ? () => go(`play/${next.id}`) : undefined}
           isLast={!next}
         />

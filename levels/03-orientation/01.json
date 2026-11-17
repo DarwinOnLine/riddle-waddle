@@ -1,12 +1,12 @@
 {
   "id": "orientation-01",
   "title": {
-    "fr": "Droit devant",
-    "en": "Straight on"
+    "fr": "Suis ton bec",
+    "en": "Follow your beak"
   },
   "hint": {
-    "fr": "Avancer, c'est aller dans la direction de la petite flèche.",
-    "en": "Forward means going where the little arrow points."
+    "fr": "Avancer, c'est aller dans la direction de la petite flèche. Là où ton manchot regarde, il va.",
+    "en": "Forward means going where the little arrow points. Wherever your penguin looks, that's where it goes."
   },
   "mode": "relative",
   "blocks": [
@@ -16,6 +16,7 @@
     "turnRight"
   ],
   "maxBlocks": 8,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

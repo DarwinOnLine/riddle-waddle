@@ -1,8 +1,8 @@
 {
   "id": "orientation-05",
   "title": {
-    "fr": "Les marches",
-    "en": "The steps"
+    "fr": "Gauche, droite, on grimpe !",
+    "en": "Left, right, up we go!"
   },
   "mode": "relative",
   "blocks": [
@@ -13,6 +13,7 @@
     "repeat"
   ],
   "maxBlocks": 6,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

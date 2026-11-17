@@ -1,0 +1,62 @@
+{
+  "id": "final-11",
+  "title": {
+    "fr": "Les montagnes russes",
+    "en": "The roller coaster"
+  },
+  "hint": {
+    "fr": "Avec les flèches, « devant », c'est le sens de ta dernière flèche. Retiens bien où tu viens d'aller !",
+    "en": "With arrows, “ahead” means the way your last arrow pointed. So remember where you just went!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "~~~~~~~~~~",
+        "~~~~~~~~~~",
+        "~~~..*~~~~",
+        "~...#..*~~",
+        ">*#~~~~..G",
+        "~~~~~~~~~~",
+        "~~~~~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~~~~~",
+        "~~~~..*~~~",
+        ">~~..#..*G",
+        "..*.#~~~~~",
+        "~~~~~~~~~~",
+        "~~~~~~~~~~",
+        "~~~~~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "~~~~~~~~~~",
+        "~~~~~~~~~~",
+        "~~~~~~~~~~",
+        "~~~~~~~~~~",
+        "~..*~~~~~~",
+        ">*#..*~..G",
+        "~~~~~..*#~",
+        "~~~~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[obstacle(U) danger(D)] R E)"
+  }
+}

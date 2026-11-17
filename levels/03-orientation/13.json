@@ -1,0 +1,37 @@
+{
+  "id": "orientation-13",
+  "title": {
+    "fr": "L'escargot",
+    "en": "The snail"
+  },
+  "hint": {
+    "fr": "Chaque longueur sert deux fois avant de rétrécir.",
+    "en": "Each length is used twice before it shrinks."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat"
+  ],
+  "maxBlocks": 16,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">.....*",
+        "~~~~~~.",
+        "~~*.*~.",
+        "~~.~.~.",
+        "~~.~G~.",
+        "~~.~~~.",
+        "~~*...*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(6(F) >) 2(4(F) >) 2(F F >)"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "non-17",
+  "title": {
+    "fr": "Le grand festin",
+    "en": "The great feast"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*..~",
+        "#.*.*.",
+        "~*..*.",
+        "..*...",
+        "G~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">...#",
+        "*.*..",
+        ".*..~",
+        "~.**.",
+        "..*..",
+        "#...*",
+        "~G~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">....*.#",
+        "~.*...*.",
+        "#....*.~",
+        ".*......",
+        "G~~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F E) > F E > @!free(F E) < F E <)"
+  }
+}

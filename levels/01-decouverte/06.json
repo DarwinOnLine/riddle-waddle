@@ -1,14 +1,15 @@
 {
   "id": "decouverte-06",
   "title": {
-    "fr": "Trois coins",
-    "en": "Three corners"
+    "fr": "Coin, coin, coin !",
+    "en": "Corner to corner to corner"
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 16,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

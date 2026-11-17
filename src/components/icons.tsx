@@ -1,4 +1,5 @@
-import type { Block, BlockType, Dir } from '../engine/types'
+import type { Block, BlockType, Dir, LogicOp } from '../engine/types'
+import { useI18n } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
 
 const ROT: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 }
@@ -82,6 +83,23 @@ const Until = () => (
   </Svg>
 )
 
+/** One road splitting into three: "depending on what is in front". */
+const Switch = () => (
+  <Svg>
+    <path d="M12 22v-8M12 14 5 7M12 14V5M12 14l7-7" fill="none" stroke="rgba(0,0,0,.55)" strokeWidth="5.6" strokeLinecap="round" />
+    <path d="M12 22v-8M12 14 5 7M12 14V5M12 14l7-7" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="5" cy="5.5" r="3" fill="#ffd43b" {...stroke} />
+    <circle cx="12" cy="3.5" r="3" fill="#ff6b6b" {...stroke} />
+    <circle cx="19" cy="5.5" r="3" fill="#69db7c" {...stroke} />
+  </Svg>
+)
+
+/** Logic operators are words (NOT / AND / OR), so they follow the language. */
+export function LogicIcon({ op }: { op: LogicOp }) {
+  const { t } = useI18n()
+  return <span className="icon logic-icon">{t(`logic.${op}`)}</span>
+}
+
 export function BlockIcon({ type, dir }: { type: BlockType; dir?: Dir }) {
   switch (type) {
     case 'move':
@@ -104,6 +122,12 @@ export function BlockIcon({ type, dir }: { type: BlockType; dir?: Dir }) {
       return <If />
     case 'until':
       return <Until />
+    case 'switch':
+      return <Switch />
+    case 'not':
+    case 'and':
+    case 'or':
+      return <LogicIcon op={type} />
   }
 }
 
@@ -134,6 +158,10 @@ export function blockCategory(type: BlockType): string {
     case 'call':
       return 'fn'
     case 'if':
+    case 'switch':
+    case 'not':
+    case 'and':
+    case 'or':
       return 'cond'
   }
 }
@@ -164,6 +192,12 @@ export const BackIcon = () => (
   </svg>
 )
 
+export const PencilIcon = () => (
+  <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+    <path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="currentColor" />
+  </svg>
+)
+
 export const LockIcon = () => (
   <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
     <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" />
@@ -176,3 +210,14 @@ export const Star = ({ on }: { on: boolean }) => (
     <path d="m12 2 2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 16.9l-5.9 3.3 1.3-6.6L2.5 9l6.6-.8z" />
   </svg>
 )
+
+/** Difficulty as 1 to 3 filled pips, colored green / orange / red. */
+export function DifficultyPips({ level }: { level: 1 | 2 | 3 }) {
+  return (
+    <span className={`difficulty d${level}`} aria-hidden="true">
+      {[1, 2, 3].map((i) => (
+        <span key={i} className={i <= level ? 'on' : ''} />
+      ))}
+    </span>
+  )
+}

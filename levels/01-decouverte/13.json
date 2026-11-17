@@ -1,0 +1,29 @@
+{
+  "id": "decouverte-13",
+  "title": {
+    "fr": "Passage secret",
+    "en": "Secret passage"
+  },
+  "hint": {
+    "fr": "Les cases avec le même numéro sont reliées : entre dans l'une, tu sors par l'autre !",
+    "en": "Squares with the same number are linked: step into one, come out of the other!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "*..#...",
+        ">.1#..*",
+        "...#1.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "U D R R U R R"
+  }
+}

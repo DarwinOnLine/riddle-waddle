@@ -1,0 +1,59 @@
+{
+  "id": "et-ou-12",
+  "title": {
+    "fr": "Le banquet des îlots",
+    "en": "Islet banquet"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "....~..",
+        "~...*.~",
+        "..*~...",
+        ".....G.",
+        "*..*.~.",
+        "..~....",
+        "^......"
+      ]
+    },
+    {
+      "grid": [
+        "~......",
+        "...~...",
+        "*.*....",
+        "....G..",
+        "^.~...."
+      ]
+    },
+    {
+      "grid": [
+        "...~....",
+        "......~.",
+        "~..*..G.",
+        "..~..*..",
+        "*...~..~",
+        "^~...~.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(2(@done|danger(F E) >) 2(@done|danger(F E) <))"
+  }
+}

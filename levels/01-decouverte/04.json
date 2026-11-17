@@ -5,14 +5,15 @@
     "en": "Splash!"
   },
   "hint": {
-    "fr": "Contourne le danger !",
-    "en": "Go around the danger!"
+    "fr": "Contourne le danger ! Passer à côté, c'est bien mieux que passer dedans.",
+    "en": "Go around the danger! Around beats through. Every single time."
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

@@ -1,0 +1,53 @@
+{
+  "id": "selon-03",
+  "title": {
+    "fr": "Le cul-de-sac",
+    "en": "Dead end"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "until",
+    "switch"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "......",
+        "......",
+        "......",
+        "~.>..#",
+        "G...#.",
+        ".#...."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        "...~..",
+        "..~...",
+        "......",
+        "~..^..",
+        ".G.#.."
+      ]
+    },
+    {
+      "grid": [
+        ".#....",
+        "~....#",
+        "....#.",
+        ".^....",
+        "......",
+        ".G...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[obstacle(>) danger(<) free(F)])"
+  }
+}

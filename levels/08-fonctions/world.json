@@ -1,0 +1,12 @@
+{
+  "id": "fonctions",
+  "title": {
+    "fr": "Fonctions",
+    "en": "Functions"
+  },
+  "description": {
+    "fr": "Ranger un motif dans une fonction, et le ressortir quand on veut",
+    "en": "Store a pattern in a function, and bring it out whenever you like"
+  },
+  "color": "#f06595"
+}

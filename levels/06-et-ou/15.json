@@ -1,0 +1,58 @@
+{
+  "id": "et-ou-15",
+  "title": {
+    "fr": "Rangée par rangée",
+    "en": "Row by row"
+  },
+  "hint": {
+    "fr": "Au bout de chaque rangée, ne descends que si tu n'es pas encore arrivé. Arrivé ? On pose les valises.",
+    "en": "At the end of each row, only go down if you haven't arrived yet. Arrived? Time to unpack!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">.....",
+        "#.....",
+        ".....~",
+        ".G....",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        ">...~",
+        ".....",
+        "..#..",
+        ".....",
+        "...G.",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        ">.*...#",
+        "~......",
+        "...*...",
+        ".#..G..",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F) ?!done(> F > @done|!free(F) ?!done(< F <)))"
+  }
+}

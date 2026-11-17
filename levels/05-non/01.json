@@ -1,0 +1,50 @@
+{
+  "id": "non-01",
+  "title": {
+    "fr": "Stop ! Pas un pas de plus (même un petit)",
+    "en": "Stop! Not another step (not even a tiny one)"
+  },
+  "hint": {
+    "fr": "Touche la condition pour choisir « non ». « Jusqu'à non chemin libre » s'arrête devant un rocher OU devant l'eau : deux pour le prix d'un !",
+    "en": "Tap the condition to pick “not”. “Until not path is clear” stops at a rock OR at water: two for the price of one!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".....",
+        ">..~.",
+        "..G..",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        ">....#",
+        "....G.",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        "...",
+        ">..",
+        "..G",
+        "..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@!free(F) > F"
+  }
+}

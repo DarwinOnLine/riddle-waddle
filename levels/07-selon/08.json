@@ -1,0 +1,62 @@
+{
+  "id": "selon-08",
+  "title": {
+    "fr": "Les arches magiques",
+    "en": "Magic gates"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "...G.~.",
+        "..#.*..",
+        ".....1.",
+        ".1.....",
+        ".*.....",
+        ".......",
+        ".^....."
+      ]
+    },
+    {
+      "grid": [
+        "v......",
+        "*.~*.1.",
+        "2..G...",
+        ".......",
+        "..1*2..",
+        "....#.."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        ".1*.#.",
+        "...*.G",
+        "...~..",
+        "......",
+        "......",
+        ">===1."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E) danger(<) obstacle(>) free(F)])"
+  }
+}

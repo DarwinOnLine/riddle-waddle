@@ -11,7 +11,7 @@ import type { Outcome } from './engine/interpreter'
 interface Events {
   $pageview: undefined
   level_started: { level: string }
-  level_completed: { level: string; stars: number; blocks: number; attempts: number }
+  level_completed: { level: string; stars: number; blocks: number; attempts: number; seconds: number }
   run_failed: { level: string; outcome: Outcome; attempt: number }
   level_exited: { level: string; attempts: number }
   designer_opened: undefined

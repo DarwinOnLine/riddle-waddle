@@ -1,0 +1,50 @@
+{
+  "id": "non-02",
+  "title": {
+    "fr": "À gauche toute !",
+    "en": "Hard left!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "......",
+        "..#...",
+        "..G...",
+        "......",
+        ">..~.."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        ".~....",
+        ".G....",
+        "......",
+        "......",
+        ".>#..."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "....~..",
+        "....G..",
+        ">....#.",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@!free(F) < @!free(F)"
+  }
+}

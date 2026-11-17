@@ -5,14 +5,15 @@
     "en": "Back home"
   },
   "hint": {
-    "fr": "Ramasse tout, puis termine sur l'arrivée !",
-    "en": "Collect everything, then end on the finish!"
+    "fr": "Ramasse tout, puis termine sur l'arrivée. Dans cet ordre : on ne rentre pas les nageoires vides !",
+    "en": "Collect everything, then end on the finish. In that order: nobody goes home empty-flippered!"
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

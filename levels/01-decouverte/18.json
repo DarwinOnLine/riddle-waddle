@@ -1,0 +1,33 @@
+{
+  "id": "decouverte-18",
+  "title": {
+    "fr": "Les portes magiques",
+    "en": "Magic doors"
+  },
+  "hint": {
+    "fr": "Un téléporteur marche dans les deux sens. Le retour est compris dans le billet !",
+    "en": "A teleporter works both ways. Return trip included, free of charge!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 28,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">..~*...",
+        ".1.~1#.2",
+        "*.3~....",
+        "~~~~~~~~",
+        "2...~...",
+        ".~*.~.3.",
+        "....~..G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D D U R U R R D R R R D U L L U L L L D D R D R"
+  }
+}

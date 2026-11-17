@@ -1,0 +1,47 @@
+{
+  "id": "final-05",
+  "title": {
+    "fr": "La glissoire",
+    "en": "The ice slide"
+  },
+  "hint": {
+    "fr": "Sur la glace, tu glisses jusqu'au bout, que tu le veuilles ou non. Essaie d'abord à droite !",
+    "en": "On ice you slide all the way, like it or not. Try right first!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">=====*#",
+        "#~~~~~==",
+        "~~~~~~=~",
+        "~#~~~~=~",
+        "#=====*=",
+        "~=~~~~#~",
+        "~G~~~~~~"
+      ]
+    },
+    {
+      "grid": [
+        ">====*#",
+        "#~~~~=~",
+        "~~~~#*~",
+        "~~#~~=~",
+        "~#===*=",
+        "~~G~~#~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(> @free(<) F)"
+  }
+}

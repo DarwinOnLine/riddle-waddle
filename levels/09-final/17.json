@@ -1,0 +1,61 @@
+{
+  "id": "final-17",
+  "title": {
+    "fr": "Le chasse-neige",
+    "en": "The snowplough"
+  },
+  "hint": {
+    "fr": "Arrête chaque rangée au bord… ou dès que tu as gagné !",
+    "en": "Stop each row at the edge… or as soon as you have won!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "if",
+    "until",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 15,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">..*..~",
+        ".*....~",
+        "...*..#",
+        "..*..*~",
+        "...G..~",
+        "~~#~~~~"
+      ]
+    },
+    {
+      "grid": [
+        "#>.*....",
+        "#.....*.",
+        "#..*....",
+        "#...G.*.",
+        "##~~~###"
+      ]
+    },
+    {
+      "grid": [
+        "~>...*",
+        "~.*...",
+        "~...*.",
+        "~.*...",
+        "~...*.",
+        "~..G..",
+        "~~~~~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F) ?!done(> F >) @done|!free(F) ?!done(< F <))"
+  }
+}

@@ -1,20 +1,26 @@
 import { makeRegistry, parseVariant, type TileRegistry } from './grid'
 import { runProgram, type Outcome } from './interpreter'
 import { countProgram, parseProgram, usedTypes } from './notation'
-import type { BlockType, Level, Program } from './types'
+import { childSlots, type Block, type BlockType, type Level, type Program } from './types'
 
-export const ABSOLUTE_BLOCKS: BlockType[] = ['move', 'eat', 'repeat', 'call', 'if', 'until']
-export const RELATIVE_BLOCKS: BlockType[] = [
-  'forward',
-  'backward',
-  'turnLeft',
-  'turnRight',
-  'eat',
-  'repeat',
-  'call',
-  'if',
-  'until',
-]
+const SHARED_BLOCKS: BlockType[] = ['eat', 'repeat', 'call', 'if', 'until', 'switch', 'not', 'and', 'or']
+export const ABSOLUTE_BLOCKS: BlockType[] = ['move', ...SHARED_BLOCKS]
+export const RELATIVE_BLOCKS: BlockType[] = ['forward', 'backward', 'turnLeft', 'turnRight', ...SHARED_BLOCKS]
+
+/** Same bounds as the editor's −/+ buttons: a solution must be something a player can build. */
+export const MIN_TIMES = 2
+export const MAX_TIMES = 9
+
+const badRepeat = (blocks: Block[]): number | null => {
+  for (const b of blocks) {
+    if (b.type === 'repeat' && (b.times < MIN_TIMES || b.times > MAX_TIMES)) return b.times
+    for (const [, list] of childSlots(b)) {
+      const n = badRepeat(list)
+      if (n !== null) return n
+    }
+  }
+  return null
+}
 
 export interface LevelIssue {
   code:
@@ -25,6 +31,7 @@ export interface LevelIssue {
     | 'solution-fails'
     | 'no-objective'
     | 'mode-blocks'
+    | 'repeat-range'
   variant?: number
   detail?: string
   outcome?: Outcome
@@ -62,6 +69,9 @@ export function validateLevel(level: Level, registry: TileRegistry = makeRegistr
   const used = new Set([...usedTypes(program.main), ...usedTypes(program.fn)])
   const notAllowed = [...used].filter((t) => !level.blocks.includes(t))
   if (notAllowed.length) issues.push({ code: 'solution-blocks', detail: notAllowed.join(', ') })
+
+  const times = badRepeat(program.main) ?? badRepeat(program.fn)
+  if (times !== null) issues.push({ code: 'repeat-range', detail: String(times) })
 
   const n = countProgram(program)
   if (n > level.maxBlocks) issues.push({ code: 'solution-too-long', detail: `${n} > ${level.maxBlocks}` })

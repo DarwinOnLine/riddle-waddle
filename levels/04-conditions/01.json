@@ -1,0 +1,40 @@
+{
+  "id": "conditions-01",
+  "title": {
+    "fr": "Trois terrains, un programme",
+    "en": "Three boards, one program"
+  },
+  "hint": {
+    "fr": "« Répéter jusqu'à » s'arrête tout seul quand la condition devient vraie. Ici, le terrain change !",
+    "en": "“Repeat until” stops by itself when the condition becomes true. Here, the board changes!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 4,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..*"
+      ]
+    },
+    {
+      "grid": [
+        ">.....*"
+      ]
+    },
+    {
+      "grid": [
+        ">*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@obstacle(F)"
+  }
+}

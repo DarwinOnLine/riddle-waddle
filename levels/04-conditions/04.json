@@ -1,0 +1,50 @@
+{
+  "id": "conditions-04",
+  "title": {
+    "fr": "Libre ? J'y vais !",
+    "en": "Clear? Off I go!"
+  },
+  "hint": {
+    "fr": "« Si », c'est le chef de gare : c'est vrai ? Première voie. C'est faux ? Deuxième voie. Pas de discussion.",
+    "en": "“If” is the station master: true? First track. False? Second track. No arguing."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..~",
+        "~~.~",
+        "G..~"
+      ]
+    },
+    {
+      "grid": [
+        ">...",
+        "~~~.",
+        "~~~.",
+        "G..."
+      ]
+    },
+    {
+      "grid": [
+        ">....",
+        "~~~~.",
+        ".G~~.",
+        ".~~~.",
+        "....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(?free(F)(>))"
+  }
+}

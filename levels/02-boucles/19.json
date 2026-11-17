@@ -1,0 +1,31 @@
+{
+  "id": "boucles-19",
+  "title": {
+    "fr": "Les wagons",
+    "en": "The train cars"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "~****~",
+        ">****1",
+        "~~~~~~",
+        "~****~",
+        "1****2",
+        "~~~~~~",
+        "~****~",
+        "2****G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "3(2(R U R D) R)"
+  }
+}

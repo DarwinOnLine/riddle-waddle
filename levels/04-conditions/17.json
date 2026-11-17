@@ -1,0 +1,66 @@
+{
+  "id": "conditions-17",
+  "title": {
+    "fr": "Le rempart",
+    "en": "The rampart"
+  },
+  "hint": {
+    "fr": "Fais le tour de la salle en jetant un œil dans chaque niche du mur. Les objets adorent jouer à cache-cache.",
+    "en": "Walk around the room and peek into every nook in the wall. Items love playing hide-and-seek."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 13,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "........",
+        ".##*~##.",
+        ".#>...#.",
+        ".*.~~.*.",
+        ".#....#.",
+        ".##*~##.",
+        "........"
+      ]
+    },
+    {
+      "grid": [
+        ".........",
+        ".###*~##.",
+        ".#>....#.",
+        ".*.~~~.~.",
+        ".~.~~~.*.",
+        ".#.....#.",
+        ".##*#*##.",
+        "........."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        ".##*##.",
+        ".#>..#.",
+        ".~.~.~.",
+        ".#...#.",
+        ".##*##.",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(@obstacle(< ?item(F E B) > F) >)"
+  }
+}

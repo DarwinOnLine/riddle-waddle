@@ -1,0 +1,31 @@
+{
+  "id": "fonctions-03",
+  "title": {
+    "fr": "Deux croix, une recette",
+    "en": "Two crosses, one recipe"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "~*~~~*~",
+        "*>*.*.*",
+        "~*~~~*~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P 4(F) P",
+    "fn": "4(F B >)"
+  }
+}

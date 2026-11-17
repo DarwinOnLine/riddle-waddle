@@ -1,0 +1,32 @@
+{
+  "id": "fonctions-02",
+  "title": {
+    "fr": "Bras dessus, bras dessous",
+    "en": "Arm in arm"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "call"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "~~*~~",
+        "~~*~~",
+        "**^**",
+        "~~*~~",
+        "~~*~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "P P P P",
+    "fn": "F F B B >"
+  }
+}

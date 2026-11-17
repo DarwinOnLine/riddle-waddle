@@ -1,0 +1,53 @@
+{
+  "id": "et-ou-06",
+  "title": {
+    "fr": "Le fjord en escalier",
+    "en": "Fjord stairway"
+  },
+  "hint": {
+    "fr": "Une boucle, deux façons de s'arrêter : devant l'eau OU une fois arrivé. Ajoute « + OU » à la condition.",
+    "en": "One loop, two ways to stop: at the water OR once you've arrived. Add “+ OR” to the condition."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "or"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..~...",
+        ".......",
+        "......~",
+        "..~....",
+        ".....G.",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ">.~.....",
+        ".....~..",
+        ".~......",
+        "......G.",
+        "....~..."
+      ]
+    },
+    {
+      "grid": [
+        ">...~",
+        ".....",
+        "...G.",
+        "....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|danger(F) > @done|danger(F) <)"
+  }
+}

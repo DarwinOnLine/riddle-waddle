@@ -1,0 +1,36 @@
+{
+  "id": "decouverte-20",
+  "title": {
+    "fr": "Le tour du monde",
+    "en": "Around the world"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat"
+  ],
+  "maxBlocks": 30,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">..#....*.",
+        ".#.#.##.#.",
+        ".#*#..1.#.",
+        ".#.####.#.",
+        "...1..#...",
+        "~~~~~~#~~=",
+        "...#~~~~~=",
+        ".=====.#~=",
+        "...2...#~2",
+        "#~..*....G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "R R D D E D D R R U U R E R D D D D D D R E U L D"
+  }
+}

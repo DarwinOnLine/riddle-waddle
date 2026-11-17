@@ -1,0 +1,71 @@
+{
+  "id": "selon-20",
+  "title": {
+    "fr": "Le grand aiguillage",
+    "en": "The grand switchyard"
+  },
+  "hint": {
+    "fr": "Une file de poissons se mange d'un coup. Mais la glace qui file vers l'eau, elle, t'emmène droit au plouf !",
+    "en": "A line of fish gets eaten in one go. But ice that slides into water? That's a one-way ticket to splash!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "...~....",
+        "...=#.#.",
+        "~==*...~",
+        "...*....",
+        "........",
+        ".....G..",
+        "........",
+        "...^...."
+      ]
+    },
+    {
+      "grid": [
+        "#........",
+        "~=***...<",
+        ".=......#",
+        "...G.....",
+        ".1....1..",
+        ".........",
+        ".......=.",
+        ".........",
+        "......~.."
+      ]
+    },
+    {
+      "grid": [
+        "....*..",
+        ".......",
+        "=......",
+        "=..>..~",
+        "=......",
+        "G......",
+        "......."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(@!item(F E) >) danger(B <) obstacle(<) free(F)])"
+  }
+}

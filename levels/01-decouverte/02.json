@@ -1,18 +1,19 @@
 {
   "id": "decouverte-02",
   "title": {
-    "fr": "Vers le bas",
-    "en": "Going down"
+    "fr": "Ça descend !",
+    "en": "Going down!"
   },
   "hint": {
-    "fr": "Chaque flèche fait bouger d'une case.",
-    "en": "Each arrow moves one square."
+    "fr": "Chaque flèche fait bouger d'une case. Une seule, même si ton manchot trépigne d'impatience.",
+    "en": "One arrow, one square. Not two, no matter how much your penguin begs."
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 12,
+  "difficulty": 1,
   "variants": [
     {
       "grid": [

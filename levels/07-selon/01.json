@@ -1,0 +1,47 @@
+{
+  "id": "selon-01",
+  "title": {
+    "fr": "Trois chemins",
+    "en": "Three roads"
+  },
+  "hint": {
+    "fr": "« Selon ce qui est devant » regarde la case devant toi et lance la bonne branche. Une branche vide ? Rien, même pas un petit pas.",
+    "en": "“Depending on what's ahead” checks the tile in front of you and runs the right branch. An empty branch? Nothing, not even a tiny step."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "if",
+    "switch"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "..G..",
+        ".....",
+        "..^.."
+      ]
+    },
+    {
+      "grid": [
+        "..#...",
+        "..^.G.",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        "..~...",
+        "G.^...",
+        "......"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "%[obstacle(>) danger(<)] F F"
+  }
+}

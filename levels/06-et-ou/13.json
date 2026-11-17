@@ -1,0 +1,62 @@
+{
+  "id": "et-ou-13",
+  "title": {
+    "fr": "Glissades et bouchées",
+    "en": "Slides and bites"
+  },
+  "hint": {
+    "fr": "Sur la glace, un seul pas te fait glisser : mange là où tu t'arrêtes, pas en pleine glissade !",
+    "en": "On the ice, one step sends you sliding: eat where you stop, not mid-slide!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">==*.#.",
+        "....=..",
+        "....=..",
+        "....*G.",
+        "....#..",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ">.====*#",
+        "......*.",
+        "......G.",
+        "........",
+        "......~."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        ">.*.~.",
+        "...=..",
+        "...=..",
+        "...*G.",
+        "...#.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F E) > @done|!free(F E) <)"
+  }
+}

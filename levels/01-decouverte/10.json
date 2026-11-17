@@ -1,18 +1,19 @@
 {
   "id": "decouverte-10",
   "title": {
-    "fr": "Grande aventure",
-    "en": "Big adventure"
+    "fr": "L'expédition du siècle",
+    "en": "Expedition of the century"
   },
   "hint": {
-    "fr": "Prends ton temps : c'est un long voyage !",
-    "en": "Take your time: it's a long trip!"
+    "fr": "Prends ton temps : c'est un long voyage. De toute façon, ton manchot n'est pas pressé.",
+    "en": "Take your time: it's a long trip. Your penguin is in no hurry anyway."
   },
   "mode": "absolute",
   "blocks": [
     "move"
   ],
   "maxBlocks": 30,
+  "difficulty": 2,
   "variants": [
     {
       "grid": [

@@ -1,0 +1,56 @@
+{
+  "id": "et-ou-10",
+  "title": {
+    "fr": "Pas encore fini !",
+    "en": "Not done yet!"
+  },
+  "hint": {
+    "fr": "« Arrivé » veut dire tout ramassé ET sur l'arrivée.",
+    "en": "“Arrived” means everything collected AND on the goal."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 9,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        "...1...",
+        ".......",
+        ">..G.*~",
+        ".......",
+        ".....1.",
+        "......."
+      ]
+    },
+    {
+      "grid": [
+        ".......",
+        "1>G..~.",
+        "....*..",
+        "......1",
+        "....#.."
+      ]
+    },
+    {
+      "grid": [
+        "..1..",
+        "..v..",
+        "..G..",
+        ".*...",
+        "..#..",
+        "1...."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F) > @done|!free(F) <)"
+  }
+}

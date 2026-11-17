@@ -1,0 +1,55 @@
+{
+  "id": "non-12",
+  "title": {
+    "fr": "À la queue leu leu",
+    "en": "Single file"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ".....#.",
+        ".....G.",
+        "..~....",
+        "...***.",
+        ".......",
+        ">**...."
+      ]
+    },
+    {
+      "grid": [
+        ".....~..",
+        ".#...G..",
+        "..****..",
+        "........",
+        ">*......"
+      ]
+    },
+    {
+      "grid": [
+        "...G.",
+        ".....",
+        ".....",
+        ">***."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!item(F E) < @!free(F) >)"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fonctions-18",
+  "title": {
+    "fr": "Les deux potagers",
+    "en": "The two vegetable patches"
+  },
+  "hint": {
+    "fr": "Un potager couché, un potager debout : la même Fonction marche pour les deux ! Les légumes n'y voient que du feu.",
+    "en": "One patch lying down, one standing up: the same Function works for both! The veggies won't notice a thing."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "call",
+    "until"
+  ],
+  "maxBlocks": 18,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        ">*********",
+        "**********",
+        "**********",
+        "**********",
+        "1#########",
+        "###G*****1",
+        "####******",
+        "####******",
+        "####******",
+        "####******"
+      ]
+    },
+    {
+      "grid": [
+        ">*****####",
+        "******####",
+        "******####",
+        "******####",
+        "1#########",
+        "###G*****1",
+        "####******",
+        "####******",
+        "##########",
+        "##########"
+      ]
+    },
+    {
+      "grid": [
+        ">*******##",
+        "********##",
+        "********##",
+        "********##",
+        "1#########",
+        "###G*****1",
+        "####******",
+        "####******",
+        "####******",
+        "##########"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(P) > 3(P)",
+    "fn": "@obstacle(F) > F > @obstacle(F) < F <"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "selon",
+  "title": {
+    "fr": "Aiguillages",
+    "en": "Switches"
+  },
+  "description": {
+    "fr": "Un chemin différent selon ce qui est devant, comme un aiguilleur",
+    "en": "A different path depending on what's ahead, like a railway switch"
+  },
+  "color": "#be4bdb"
+}

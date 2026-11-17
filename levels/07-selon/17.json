@@ -1,0 +1,66 @@
+{
+  "id": "selon-17",
+  "title": {
+    "fr": "Le boomerang",
+    "en": "Boomerang"
+  },
+  "hint": {
+    "fr": "Au fond de chaque impasse, un poisson. Mange-le, puis fais demi-tour : aller, miam, retour !",
+    "en": "At the end of each dead end, a fish. Eat it, then turn back: out, munch, and home again!"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "if",
+    "until",
+    "switch",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 10,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        "....G..",
+        "...#...",
+        "~.....*",
+        "......~",
+        ".......",
+        "~*.....",
+        ".#.^..."
+      ]
+    },
+    {
+      "grid": [
+        "G......*",
+        ".......~",
+        ">..#....",
+        "........",
+        "..1..1..",
+        "........",
+        "....~*.."
+      ]
+    },
+    {
+      "grid": [
+        "..#...",
+        "G....*",
+        ".....~",
+        ".~...<",
+        "......",
+        ".~*..."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(%[item(F E > >) danger(<) obstacle(>) free(F)])"
+  }
+}

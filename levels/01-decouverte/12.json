@@ -1,0 +1,31 @@
+{
+  "id": "decouverte-12",
+  "title": {
+    "fr": "Le toboggan",
+    "en": "Down the chute"
+  },
+  "hint": {
+    "fr": "Sur la glace, on glisse ! On ne s'arrête qu'en arrivant sur le sol. Pas de freins, c'est tout le principe.",
+    "en": "On ice you slide! You only stop on solid ground. No brakes: that's the whole point."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        "v.....",
+        "=.....",
+        "=.~~~.",
+        "=.....",
+        ".....*"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D R R R R R"
+  }
+}

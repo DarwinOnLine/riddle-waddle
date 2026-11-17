@@ -1,0 +1,31 @@
+{
+  "id": "decouverte-14",
+  "title": {
+    "fr": "Le pique-nique",
+    "en": "The picnic"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "eat"
+  ],
+  "maxBlocks": 24,
+  "difficulty": 2,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">..#....",
+        ".*.#.*~.",
+        "...#....",
+        "~.....#.",
+        "..*.~..G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "D R E D D D R E U R R U U R E D D D R R"
+  }
+}

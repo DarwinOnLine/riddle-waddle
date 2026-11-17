@@ -1,0 +1,43 @@
+{
+  "id": "final-02",
+  "title": {
+    "fr": "Spirale express",
+    "en": "Spiral express"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not"
+  ],
+  "maxBlocks": 6,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">..*...",
+        "#~~##~.",
+        ".*...~.",
+        ".##~.#*",
+        ".~G..~.",
+        "*~~#~#.",
+        "......*"
+      ]
+    },
+    {
+      "grid": [
+        ">..1#~~~~",
+        "~~~#~~~~~",
+        "~1.*..*#~",
+        "~~#~~~.~~",
+        "~G..*..~~"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F) >)"
+  }
+}

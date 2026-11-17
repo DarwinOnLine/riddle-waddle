@@ -1,0 +1,39 @@
+{
+  "id": "conditions-02",
+  "title": {
+    "fr": "Pas un orteil dans l'eau",
+    "en": "Not a toe in the water"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "until"
+  ],
+  "maxBlocks": 5,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..~",
+        "..*."
+      ]
+    },
+    {
+      "grid": [
+        ">....~",
+        "....*."
+      ]
+    },
+    {
+      "grid": [
+        ">~",
+        "*."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@danger(F) > F"
+  }
+}

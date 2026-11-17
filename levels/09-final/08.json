@@ -1,0 +1,46 @@
+{
+  "id": "final-08",
+  "title": {
+    "fr": "Arrêt au stand",
+    "en": "Pit stop"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "until",
+    "not",
+    "and",
+    "or"
+  ],
+  "maxBlocks": 8,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".....*.",
+        "#......",
+        "..*..~.",
+        "....#..",
+        "......G",
+        ".......",
+        "^......"
+      ]
+    },
+    {
+      "grid": [
+        ">.*.~...",
+        "........",
+        "...*....",
+        "........",
+        "..~..*..",
+        "...#.G.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@done|!free(F) > @free(<))"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "et-ou-03",
+  "title": {
+    "fr": "Libre et pas fini",
+    "en": "Clear and not done"
+  },
+  "hint": {
+    "fr": "Choisis « + ET » : « ET » est exigeant, il veut les deux. Avance si c'est libre ET que tu n'es pas arrivé.",
+    "en": "Pick “+ AND”: AND is fussy, it wants both. Move if it's clear AND you haven't arrived."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "if",
+    "not",
+    "and"
+  ],
+  "maxBlocks": 4,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ">..G...."
+      ]
+    },
+    {
+      "grid": [
+        ">.~.",
+        "#.#.",
+        "#G..",
+        "#~.."
+      ]
+    },
+    {
+      "grid": [
+        ">...#",
+        "~~~.~",
+        "~~~G~",
+        "~~~.~",
+        "~~~.."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "9(?free&!done(F)(>))"
+  }
+}

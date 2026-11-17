@@ -1,0 +1,37 @@
+{
+  "id": "boucles-13",
+  "title": {
+    "fr": "La descente glacée",
+    "en": "Icy descent"
+  },
+  "hint": {
+    "fr": "Les marches n'ont pas la même taille, mais la glace fait le reste !",
+    "en": "The steps are not the same size, but the ice does the rest!"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 4,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ">==*~~~~~~",
+        "~~~=~~~~~~",
+        "~~~**~~~~~",
+        "~~~~=~~~~~",
+        "~~~~=~~~~~",
+        "~~~~*==*~~",
+        "~~~~~~~*=*",
+        "~~~~~~~~~=",
+        "~~~~~~~~~=",
+        "~~~~~~~~~G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "4(R D)"
+  }
+}

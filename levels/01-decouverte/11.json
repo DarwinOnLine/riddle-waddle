@@ -1,0 +1,27 @@
+{
+  "id": "decouverte-11",
+  "title": {
+    "fr": "Un seul passage",
+    "en": "Only one way across"
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move"
+  ],
+  "maxBlocks": 22,
+  "difficulty": 1,
+  "variants": [
+    {
+      "grid": [
+        ".*..>..",
+        "......#",
+        "~~~.~~~",
+        "..#....",
+        ".*...#G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "L L L D R R D D D L L R R U R R R D"
+  }
+}

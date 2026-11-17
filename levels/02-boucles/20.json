@@ -1,0 +1,36 @@
+{
+  "id": "boucles-20",
+  "title": {
+    "fr": "Le bouquet final",
+    "en": "Fireworks!"
+  },
+  "hint": {
+    "fr": "Trois Répéter, l'un dans l'autre ! Oui, trois. C'est le bouquet final, après tout.",
+    "en": "Three Repeats, one inside the other! Yes, three. It's the grand finale, after all."
+  },
+  "mode": "absolute",
+  "blocks": [
+    "move",
+    "repeat"
+  ],
+  "maxBlocks": 11,
+  "difficulty": 3,
+  "variants": [
+    {
+      "grid": [
+        "******~~",
+        "******~~",
+        "******~~",
+        ">******1",
+        "~~~~~~~~",
+        "******~~",
+        "******~~",
+        "******~~",
+        "1******G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "2(3(3(U) R 3(D) R) R)"
+  }
+}

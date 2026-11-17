@@ -18,10 +18,10 @@ import {
 } from '../engine/levelEdit'
 import { parseProgram, stringifyBlocks } from '../engine/notation'
 import { compressRuns, solve } from '../engine/solver'
-import type { BlockType, Dir, Level, Program } from '../engine/types'
+import { LOGIC_OPS, type BlockType, type Dir, type Level, type LogicOp, type Program } from '../engine/types'
 import { ABSOLUTE_BLOCKS, RELATIVE_BLOCKS, validateLevel } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
-import { ALL_LEVELS } from '../levels'
+import { ALL_LEVELS, WORLDS } from '../levels'
 import { useCustomLevels } from '../state/customLevels'
 import { useTheme } from '../themes/ThemeContext'
 import { BackIcon, ThemedBlockIcon } from './icons'
@@ -105,10 +105,15 @@ export function DesignerList({ onBack, onEdit, onPlay }: { onBack: () => void; o
             }}
           >
             <option value="">{t('designer.copyFrom')}</option>
-            {ALL_LEVELS.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.id} — {loc(l.title)}
-              </option>
+            {/* Worlds as option groups: their labels cannot be picked, only the levels. */}
+            {WORLDS.map((w) => (
+              <optgroup key={w.id} label={loc(w.title)}>
+                {w.levels.map((l, i) => (
+                  <option key={l.id} value={l.id}>
+                    {String(i + 1).padStart(2, '0')} - {loc(l.title)}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <button type="button" onClick={() => fileRef.current?.click()}>
@@ -503,7 +508,7 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
                     aria-pressed={level.blocks.includes(b)}
                     className={`chip-toggle ${level.blocks.includes(b) ? 'on' : ''}`}
                     onClick={() => toggleBlock(b)}
-                    title={t(`block.${b === 'move' ? 'up' : b}` as MessageKey)}
+                    title={t((LOGIC_OPS.includes(b as LogicOp) ? `logic.${b}` : `block.${b === 'move' ? 'up' : b}`) as MessageKey)}
                   >
                     <ThemedBlockIcon type={b} dir="up" />
                   </button>
@@ -521,6 +526,16 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
                   +
                 </button>
               </span>
+            </div>
+            <div className="setting">
+              <span>{t('designer.difficulty')}</span>
+              <div className="seg">
+                {([1, 2, 3] as const).map((d) => (
+                  <button key={d} type="button" className={level.difficulty === d ? 'on' : ''} onClick={() => update({ difficulty: d })}>
+                    {t(`difficulty.${d}`)}
+                  </button>
+                ))}
+              </div>
             </div>
             <label className="setting check">
               <input
@@ -544,6 +559,7 @@ export function DesignerEditor({ levelId, onBack, onPlay }: { levelId: string; o
               program={program}
               cursor={cursor}
               showFn={level.blocks.includes('call')}
+              features={level.blocks}
               activeId={null}
               disabled={false}
               onCursor={setCursor}

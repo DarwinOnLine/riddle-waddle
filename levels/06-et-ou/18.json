@@ -1,0 +1,61 @@
+{
+  "id": "et-ou-18",
+  "title": {
+    "fr": "Le circuit des glaçons",
+    "en": "Ice cube circuit"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not",
+    "or"
+  ],
+  "maxBlocks": 12,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.==*.#",
+        ".......",
+        "..1....",
+        ".....~.",
+        ".*...1.",
+        ".......",
+        "...G..."
+      ]
+    },
+    {
+      "grid": [
+        ">..*.~.",
+        "....=..",
+        "....=..",
+        ".*.....",
+        "....#..",
+        "..G...."
+      ]
+    },
+    {
+      "grid": [
+        ">.==*#",
+        ".1....",
+        "......",
+        ".G....",
+        "*...~.",
+        "1....."
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(2(@done|!free(F E) >) 2(@done|!free(F E) <))"
+  }
+}

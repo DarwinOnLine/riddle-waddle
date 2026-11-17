@@ -1,0 +1,53 @@
+{
+  "id": "non-18",
+  "title": {
+    "fr": "Ni trop ni trop peu",
+    "en": "Not too much, not too little"
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "eat",
+    "repeat",
+    "until",
+    "if",
+    "not"
+  ],
+  "maxBlocks": 20,
+  "difficulty": 3,
+  "rules": {
+    "eat": true
+  },
+  "variants": [
+    {
+      "grid": [
+        ">.*.~",
+        "#.**.",
+        "..*.G"
+      ]
+    },
+    {
+      "grid": [
+        ">..*.#",
+        "...**.",
+        "..*..~",
+        "G....."
+      ]
+    },
+    {
+      "grid": [
+        ">.*..",
+        "~..**",
+        ".*...",
+        ".~*..",
+        "#...G"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@!free(F E) ?!done(> F E > @!free(F E) ?!done(< F E <)))"
+  }
+}

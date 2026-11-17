@@ -1,4 +1,15 @@
-import { SENSORS, type Block, type Dir, type Program, type Sensor } from './types'
+import {
+  childSlots,
+  SENSORS,
+  SWITCH_CASES,
+  type Block,
+  type BlockType,
+  type Condition,
+  type Dir,
+  type Program,
+  type Sensor,
+  type SwitchCase,
+} from './types'
 
 /*
  * Compact program notation, used for level reference solutions and exports.
@@ -11,6 +22,8 @@ import { SENSORS, type Block, type Dir, type Program, type Sensor } from './type
  *   3(...)       repeat 3 times
  *   ?item(...)(...)  if <sensor> then (...) else (...) — else part optional
  *   @done(...)   repeat until <sensor>
+ *   Conditions:  !free (not), free&item (and), free|item (or), !free&!item
+ *   %[item(...)danger(...)obstacle(...)free(...)]  switch on the tile in front — cases optional
  *
  * Whitespace is ignored. Example: "@done(?free(F)(>))"
  */
@@ -51,6 +64,35 @@ export function parseBlocks(src: string): Block[] {
     return name
   }
 
+  const condition = (): Condition => {
+    const negated = () => (s[i] === '!' ? (i++, true) : false)
+    const not = negated()
+    const c: Condition = { cond: sensor() }
+    if (not) c.not = true
+    if (s[i] === '&' || s[i] === '|') {
+      c.op = s[i] === '&' ? 'and' : 'or'
+      i++
+      if (negated()) c.not2 = true
+      c.cond2 = sensor()
+    }
+    return c
+  }
+
+  const cases = (): Record<SwitchCase, Block[]> => {
+    expect('[')
+    const out = Object.fromEntries(SWITCH_CASES.map((k) => [k, [] as Block[]])) as Record<SwitchCase, Block[]>
+    const seen = new Set<SwitchCase>()
+    while (s[i] !== ']') {
+      const name = sensor() as SwitchCase
+      if (!SWITCH_CASES.includes(name)) throw new NotationError(`"${name}" is not a switch case in "${src}"`)
+      if (seen.has(name)) throw new NotationError(`Switch case "${name}" given twice in "${src}"`)
+      seen.add(name)
+      out[name] = group()
+    }
+    expect(']')
+    return out
+  }
+
   const group = (): Block[] => {
     expect('(')
     const body = list()
@@ -74,14 +116,17 @@ export function parseBlocks(src: string): Block[] {
         out.push({ id: newId(), type: 'repeat', times: Number(m[0]), body: group() })
       } else if (ch === '?') {
         i++
-        const cond = sensor()
+        const cond = condition()
         const then = group()
         const otherwise = s[i] === '(' ? group() : []
-        out.push({ id: newId(), type: 'if', cond, then, else: otherwise })
+        out.push({ id: newId(), type: 'if', ...cond, then, else: otherwise })
       } else if (ch === '@') {
         i++
-        const cond = sensor()
-        out.push({ id: newId(), type: 'until', cond, body: group() })
+        const cond = condition()
+        out.push({ id: newId(), type: 'until', ...cond, body: group() })
+      } else if (ch === '%') {
+        i++
+        out.push({ id: newId(), type: 'switch', ...cases() })
       } else {
         throw new NotationError(`Unexpected "${ch}" at ${i} in "${src}"`)
       }
@@ -98,6 +143,12 @@ export function parseProgram(main: string, fn = ''): Program {
   return { main: parseBlocks(main), fn: parseBlocks(fn) }
 }
 
+export function stringifyCondition(c: Condition): string {
+  const one = (not: boolean | undefined, sensor: Sensor) => `${not ? '!' : ''}${sensor}`
+  const first = one(c.not, c.cond)
+  return c.op && c.cond2 ? `${first}${c.op === 'and' ? '&' : '|'}${one(c.not2, c.cond2)}` : first
+}
+
 export function stringifyBlocks(blocks: Block[]): string {
   return blocks
     .map((b) => {
@@ -107,9 +158,13 @@ export function stringifyBlocks(blocks: Block[]): string {
         case 'repeat':
           return `${b.times}(${stringifyBlocks(b.body)})`
         case 'if':
-          return `?${b.cond}(${stringifyBlocks(b.then)})` + (b.else.length ? `(${stringifyBlocks(b.else)})` : '')
+          return `?${stringifyCondition(b)}(${stringifyBlocks(b.then)})` + (b.else.length ? `(${stringifyBlocks(b.else)})` : '')
         case 'until':
-          return `@${b.cond}(${stringifyBlocks(b.body)})`
+          return `@${stringifyCondition(b)}(${stringifyBlocks(b.body)})`
+        case 'switch':
+          return `%[${SWITCH_CASES.filter((k) => b[k].length)
+            .map((k) => `${k}(${stringifyBlocks(b[k])})`)
+            .join(' ')}]`
         default:
           return SIMPLE_REV[b.type]
       }
@@ -122,23 +177,22 @@ export function countBlocks(blocks: Block[]): number {
   let n = 0
   for (const b of blocks) {
     n++
-    if (b.type === 'repeat' || b.type === 'until') n += countBlocks(b.body)
-    else if (b.type === 'if') n += countBlocks(b.then) + countBlocks(b.else)
+    for (const [, list] of childSlots(b)) n += countBlocks(list)
   }
   return n
 }
 
 export const countProgram = (p: Program): number => countBlocks(p.main) + countBlocks(p.fn)
 
-/** Every block type used in a program (to check it against the level palette). */
-export function usedTypes(blocks: Block[], acc = new Set<Block['type']>()): Set<Block['type']> {
+/** Every block type and logic operator used in a program (to check it against the level palette). */
+export function usedTypes(blocks: Block[], acc = new Set<BlockType>()): Set<BlockType> {
   for (const b of blocks) {
     acc.add(b.type)
-    if (b.type === 'repeat' || b.type === 'until') usedTypes(b.body, acc)
-    else if (b.type === 'if') {
-      usedTypes(b.then, acc)
-      usedTypes(b.else, acc)
+    if (b.type === 'if' || b.type === 'until') {
+      if (b.not || (b.op && b.not2)) acc.add('not')
+      if (b.op && b.cond2) acc.add(b.op)
     }
+    for (const [, list] of childSlots(b)) usedTypes(list, acc)
   }
   return acc
 }

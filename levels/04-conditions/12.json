@@ -1,0 +1,54 @@
+{
+  "id": "conditions-12",
+  "title": {
+    "fr": "Suis la piste",
+    "en": "Follow the trail"
+  },
+  "hint": {
+    "fr": "Tourne jusqu'à voir un objet, puis avance.",
+    "en": "Turn until you see an item, then move."
+  },
+  "mode": "relative",
+  "blocks": [
+    "forward",
+    "backward",
+    "turnLeft",
+    "turnRight",
+    "repeat",
+    "until",
+    "if"
+  ],
+  "maxBlocks": 7,
+  "difficulty": 2,
+  "variants": [
+    {
+      "grid": [
+        ".....",
+        ".>**.",
+        "...*.",
+        ".***.",
+        "....."
+      ]
+    },
+    {
+      "grid": [
+        "......",
+        ".***..",
+        ".*.**.",
+        ".*>~*.",
+        "....*.",
+        "......"
+      ]
+    },
+    {
+      "grid": [
+        ">*~*",
+        "~*.*",
+        "~***"
+      ]
+    }
+  ],
+  "solution": {
+    "main": "@done(@item(>) F)"
+  }
+}
