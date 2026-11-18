@@ -98,7 +98,7 @@ de monde ne bloque pas les joueurs dans les mondes suivants. Les identifiants de
 
 ## Thèmes et mods
 
-Thèmes intégrés : Banquise, Espace, Jungle, Pirates, Ferme. **Le héros est le même manchot dans tous les thèmes**,
+Thèmes intégrés : Banquise, Espace, Jungle, Pirates, Ferme, Licorne. **Le héros est le même manchot dans tous les thèmes**,
 costumé selon l'univers. Un **mod** est un fichier `.json` unique (SVG en texte ou data URI) qui fournit couleurs,
 fond, noms, sprites et éventuellement de **nouveaux types de cases** basés sur les comportements existants
 (sauf `teleport`). Importé depuis les réglages, validé (`checkSvg`), stocké dans IndexedDB.
@@ -109,15 +109,15 @@ Détails, règles et pièges : [`MODDING.md`](MODDING.md).
 Format : **SVG**, `viewBox="0 0 100 100"`, sans texte ni `id`, < 4 Ko, lisible à 40 px, contours sombres épais.
 Fichiers `src/themes/<id>/<rôle>.svg` — vérifiés par `src/themes/themes.test.ts`.
 
-| Rôle | Contrainte | Banquise | Espace | Jungle | Pirates | Ferme |
-|---|---|---|---|---|---|---|
-| `hero` | manchot costumé, tourné vers la droite, ~80 % | écharpe rouge | cosmonaute | costume de dino | pirate | fermier |
-| `collect` | ~60 %, centré, transparent | poisson | étoile | œuf | pièce d'or | carotte |
-| `block` | ~90 %, posé au sol | rocher enneigé | astéroïde | rocher moussu | récif | botte de foin |
-| `hazard` | pleine case, opaque, **avec cadre de case** | eau | trou noir | lave | tourbillon | mare |
-| `goal` | ~85 %, transparent | igloo | base lunaire | nid | coffre | cabane |
-| `slide` | pleine case, opaque, **avec cadre de case**, motif sans direction | glace | tapis de gravité | boue | courant | flaque de boue |
-| `teleport` | ~80 %, transparent | trou magique | vortex | souche magique | bouteille | chapeau magique |
+| Rôle | Contrainte | Banquise | Espace | Jungle | Pirates | Ferme | Licorne |
+|---|---|---|---|---|---|---|---|
+| `hero` | manchot costumé, tourné vers la droite, ~80 % | écharpe rouge | cosmonaute | costume de dino | pirate | fermier | crinière arc-en-ciel et corne |
+| `collect` | ~60 %, centré, transparent | poisson | étoile | œuf | pièce d'or | carotte | cœur en diamant |
+| `block` | ~90 %, posé au sol | rocher enneigé | astéroïde | rocher moussu | récif | botte de foin | cristaux |
+| `hazard` | pleine case, opaque, **avec cadre de case** | eau | trou noir | lave | tourbillon | mare | slime rose |
+| `goal` | ~85 %, transparent | igloo | base lunaire | nid | coffre | cabane | arc-en-ciel |
+| `slide` | pleine case, opaque, **avec cadre de case**, motif sans direction | glace | tapis de gravité | boue | courant | flaque de boue | givre irisé |
+| `teleport` | ~80 %, transparent | trou magique | vortex | souche magique | bouteille | chapeau magique | portail magique |
 
 Les cases doivent pouvoir **se compter** : damier `floorA`/`floorB` contrasté, grille (`grid`) dessinée au-dessus
 des sprites, cadre sur les cases pleines. Global : `src/assets/logo.svg`, `public/favicon.svg`.

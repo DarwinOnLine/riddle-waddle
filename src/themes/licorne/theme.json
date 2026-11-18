@@ -1,0 +1,40 @@
+{
+  "id": "licorne",
+  "name": {
+    "fr": "Licorne",
+    "en": "Unicorn"
+  },
+  "colors": {
+    "bg": "#fdf0fa",
+    "bg2": "#f5d3ef",
+    "floorA": "#fff7fd",
+    "floorB": "#f0d6f4",
+    "grid": "#b98ad0",
+    "accent": "#c2338f",
+    "ink": "#4a1d4f"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "cœur",
+      "items": "cœurs",
+      "hazard": "le slime",
+      "obstacle": "un cristal",
+      "goal": "l'arc-en-ciel",
+      "itemGender": "m",
+      "action": "Ramasser",
+      "fall": "Splotch ! {hero} est tombé dans le slime. Ça colle partout !"
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "heart",
+      "items": "hearts",
+      "hazard": "the slime",
+      "obstacle": "a crystal",
+      "goal": "the rainbow",
+      "action": "Gather",
+      "fall": "Splat! {hero} fell into the slime. Sticky everywhere!"
+    }
+  },
+  "background": "radial-gradient(2px 2px at 25px 35px, #ff8fd8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 95px 85px, #ffd23f 50%, transparent 51%), radial-gradient(2px 2px at 155px 145px, #7fe3f0 50%, transparent 51%), radial-gradient(1.5px 1.5px at 65px 175px, #c99bff 50%, transparent 51%), radial-gradient(2px 2px at 185px 55px, #ff8fd8 50%, transparent 51%), linear-gradient(160deg, #fdf0fa 0%, #f3e4ff 55%, #e3f6fb 100%)"
+}
