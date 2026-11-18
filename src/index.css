@@ -198,6 +198,11 @@ input:focus-visible {
   display: block;
 }
 
+/* Optical centering: the 3px drop shadow under round buttons lowers their visual center. */
+.icon-btn .icon {
+  translate: 0 1px;
+}
+
 .icon-btn {
   width: var(--tap);
   height: var(--tap);
@@ -1045,6 +1050,11 @@ legend {
   line-height: 1;
 }
 
+.slot .plus-icon {
+  width: 0.7em;
+  height: 0.7em;
+}
+
 .slot.on {
   opacity: 1;
   border-style: solid;
@@ -1422,26 +1432,7 @@ legend {
   }
 }
 
-/* ---------- small screens: stack board above the code ---------- */
-
-@media (max-width: 860px) {
-  .game-main {
-    grid-template-columns: 1fr;
-  }
-
-  .stage {
-    position: static;
-  }
-
-  .board {
-    width: min(100%, calc(48dvh * var(--ratio, 1)));
-    max-height: 48dvh;
-  }
-
-  .bubble {
-    font-size: 1rem;
-  }
-}
+/* Small screens: the game screen has its own one-screen layout, see "game: phones" at the end. */
 
 @media (max-width: 480px) {
   .screen {
@@ -1764,6 +1755,13 @@ details.panel summary {
   font-variant-numeric: tabular-nums;
 }
 
+/* Fredoka ignores tabular-nums: 1ch is the width of "0", its widest digit. */
+.clock-digit {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+}
+
 .clock.frozen {
   background: var(--ok, #2f9e44);
   color: #fff;
@@ -1909,5 +1907,507 @@ details.panel summary {
 @keyframes help-pulse {
   50% {
     transform: scale(1.08);
+  }
+}
+
+/* ---------- game: phones (one screen, no page scroll) ---------- */
+
+/* Phone-only controls: the bubble's unfold button, the board zoom and the short labels. */
+.bubble-more,
+.board-zoom-btn,
+.lbl-short {
+  display: none;
+}
+
+/* Zoomed board: a size container, so the board's phone sizing rule fits it to the whole screen. */
+.board-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(10, 30, 50, 0.8);
+  cursor: zoom-out;
+  animation: fade 0.2s;
+}
+
+.board-zoom-close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+}
+
+/*
+ * Board, program, palette and Run all stay in sight: the screen is exactly one viewport tall,
+ * the board takes whatever height is left (container query units), the program scrolls inside
+ * a fixed box so adding blocks never resizes the board.
+ */
+@media (max-width: 860px), (max-height: 500px) {
+  .app:has(.screen.game) .credits {
+    display: none;
+  }
+
+  /* flex: none makes 100dvh a hard height, so a growing program shrinks the board instead of the page growing. */
+  .screen.game {
+    flex: none;
+    height: 100dvh;
+    /* Last resort on very short screens: scroll rather than crush the board. */
+    overflow-y: auto;
+    gap: 8px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .game .topbar {
+    gap: 8px;
+  }
+
+  .game .topbar .icon-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 0;
+  }
+
+  .game .titles small {
+    display: block;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .game .titles h1 {
+    font-size: 1.15rem;
+  }
+
+  /* stretch: the desktop grid's align-items: start would shrink-wrap the stage, and a size container has no intrinsic width. */
+  .game-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .stage {
+    position: static;
+    flex: 1 1 0;
+    gap: 8px;
+  }
+
+  /* Several boards: round "1 2 3" tabs in the left margin, an empty column on the right keeps the board centered. */
+  .stage:has(.variants) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 4px;
+  }
+
+  .stage:has(.variants) .board-wrap {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stage:has(.variants) .bubble-slot {
+    grid-column: 1 / -1;
+  }
+
+  .variants {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .variants button {
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1rem;
+  }
+
+  .variants .lbl {
+    display: none;
+  }
+
+  .variants .lbl-short {
+    display: inline;
+  }
+
+  /* The board keeps 38% of the screen: the program only grows into what is left above that. */
+  .board-wrap {
+    position: relative;
+    flex: 1 1 0;
+    min-height: max(150px, 38dvh);
+    container-type: size;
+    align-items: center;
+  }
+
+  /* The whole board area is one invisible button: a tap shows the board full width. */
+  .board-zoom-btn {
+    display: block;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: zoom-in;
+  }
+
+  .board-zoom-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  /* Fits the box both ways; the margins leave room for the ring and drop shadow. */
+  .board {
+    width: min(100cqw - 8px, (100cqh - 12px) * var(--ratio, 1));
+    max-height: none;
+  }
+
+  /* Fixed two-line slot; the bubble unfolds upward, over the board. */
+  .bubble-slot {
+    position: relative;
+    flex: none;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    height: calc(2.6em + 18px);
+  }
+
+  .bubble {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 9px 36px 9px 12px;
+    font-size: inherit;
+    line-height: inherit;
+    border-left-width: 6px;
+  }
+
+  .bubble-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .bubble.open {
+    height: auto;
+    z-index: 5;
+  }
+
+  .bubble.open .bubble-text {
+    display: block;
+  }
+
+  .bubble-more {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    padding: 4px 12px;
+    align-items: flex-end;
+    justify-content: flex-end;
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+    font-size: 1.1rem;
+  }
+
+  .bubble-more:active:not(:disabled) {
+    transform: none;
+  }
+
+  /*
+   * Only the program row may give way (minmax(0, auto)): the palette and the run bar keep their height.
+   * The code bar dissolves (display: contents): clock, count and 💡 sit on the program's title row,
+   * the practice toggle becomes an icon button next to Run, under ⌫ and 🗑.
+   */
+  .code {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, auto) auto auto;
+    grid-template-areas:
+      'prog edit'
+      'pal pal'
+      'run tog';
+    gap: 8px;
+  }
+
+  .code-bar {
+    display: contents;
+  }
+
+  .code-bar-right {
+    grid-area: prog;
+    align-self: start;
+    justify-self: end;
+    z-index: 2;
+    margin: 4px 10px 0 0;
+    gap: 4px;
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+
+  .code-bar-right > * {
+    pointer-events: auto;
+  }
+
+  .code-bar .count {
+    padding: 2px 8px;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+
+  .help-btn {
+    min-height: 0;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 0.85rem;
+  }
+
+  /* The full count stays for screen readers; "3/12" is what fits next to the title. */
+  .code-bar .count .lbl,
+  .code .toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .code-bar .count .lbl-short {
+    display: inline;
+  }
+
+  .code .toggle {
+    grid-area: tog;
+    position: relative;
+    width: 52px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    border-radius: var(--radius);
+  }
+
+  /* Footsteps: practice mode plays one block = one step. The "/ ''" alt text keeps it silent. */
+  .code .toggle::before {
+    content: '👣';
+    content: '👣' / '';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .code .toggle input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+
+  /* The title row stays put while the blocks scroll, so the pills above never cover a block. */
+  .program .lane-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* --panel is 93% opaque: drop its alpha, or scrolled blocks show through. */
+    background: rgb(from var(--panel) r g b / 1);
+    margin: -6px -8px 2px;
+    padding: 6px 8px 2px;
+    min-height: 26px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    /* Opaque background: the base 0.8 opacity would let scrolled blocks show through. */
+    opacity: 1;
+    color: color-mix(in srgb, var(--panel-ink) 80%, transparent);
+  }
+
+  /* Grows with the program (the board gives way, down to its 150px floor), then scrolls. */
+  .program {
+    grid-area: prog;
+    min-height: clamp(92px, 20dvh, 150px);
+    max-height: 35dvh;
+    overflow-y: auto;
+    /* Height of the sticky lane title: auto-scroll keeps blocks below it. */
+    scroll-padding-top: 26px;
+    overscroll-behavior: contain;
+    gap: 8px;
+    border-radius: var(--radius);
+  }
+
+  .program .lane {
+    padding: 6px 8px 8px;
+  }
+
+
+  /*
+   * The program box scrolls: a vertical swipe on a block must scroll it, not move the block.
+   * The browser picks pan vs. pointer events on the first move, so a drag now starts sideways.
+   */
+  .program .chip,
+  .program .head-btn {
+    touch-action: pan-y;
+  }
+
+  /* Backspace and Clear stack on the right of the program, next to what they edit. */
+  .edit-bar {
+    grid-area: edit;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .edit-bar button,
+  .edit-bar button:first-child {
+    width: 52px;
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    font-size: 1.3rem;
+  }
+
+  .edit-bar .clear-btn.armed {
+    font-size: 0.8rem;
+  }
+
+  .help-btn .lbl,
+  .btn-reset .lbl,
+  .clear-btn .lbl {
+    display: none;
+  }
+
+  .clear-btn .lbl-short {
+    display: inline;
+  }
+
+  /* One row that scrolls sideways; the block cut at the right edge hints at more. */
+  .palette {
+    grid-area: pal;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 6px;
+    /* A scroll container's automatic minimum height is 0: without this, the grid squeezes the row and clips the blocks. */
+    min-height: max-content;
+  }
+
+  .palette::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Auto margins center the row when it fits, without clipping its start when it overflows. */
+  .pal-btn:first-child {
+    margin-left: auto;
+  }
+
+  .pal-btn:last-child {
+    margin-right: auto;
+  }
+
+  .pal-btn {
+    flex: none;
+    width: 62px;
+    min-height: 60px;
+    scroll-snap-align: start;
+  }
+
+  .pal-btn .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .run-bar {
+    grid-area: run;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .run-bar button {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .run-bar .btn-reset {
+    flex: none;
+    width: 52px;
+    padding: 0;
+    font-size: 1.2rem;
+  }
+}
+
+/* Short screens: icon-only palette (labels stay for screen readers), smaller program box. */
+@media (max-width: 860px) and (max-height: 700px), (max-height: 500px) {
+  /* relative: anchors the visually hidden label, or it would widen the page. */
+  .pal-btn {
+    position: relative;
+    min-height: 50px;
+    width: 54px;
+  }
+
+  .pal-btn small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .program {
+    min-height: clamp(88px, 16dvh, 150px);
+  }
+
+  .bubble-slot {
+    height: calc(1.3em + 18px);
+  }
+
+  .bubble-text {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+/* Phone held sideways: board on the left, code on the right, both full height. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .game-main {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .stage,
+  .code {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* The program takes whatever the column has left, so it fills it before scrolling. */
+  .code {
+    overflow-y: auto;
+    grid-template-rows: minmax(88px, 1fr) auto auto;
+  }
+
+  .program {
+    min-height: 0;
+    max-height: none;
   }
 }

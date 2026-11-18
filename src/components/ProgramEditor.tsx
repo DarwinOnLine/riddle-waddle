@@ -15,7 +15,7 @@ import { childSlots, SENSORS, type Block, type BlockType, type Condition, type P
 import { MAX_TIMES, MIN_TIMES } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { useTheme } from '../themes/ThemeContext'
-import { blockCategory, blockIconFor } from './icons'
+import { blockCategory, blockIconFor, PlusIcon } from './icons'
 
 interface Props {
   program: Program
@@ -122,6 +122,25 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
     return () => clearTimeout(id)
   }, [armed])
 
+  // Phones give the program a fixed-height scroll box: keep the running block, or else the cursor, in sight.
+  // Scrolls that box only (scrollIntoView would also move the page on desktop).
+  const boxRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box || box.scrollHeight <= box.clientHeight) return
+    const el = box.querySelector<HTMLElement>(
+      activeId ? '.chip.active, .container.active > .container-head' : '.slot.on, .caret',
+    )
+    if (!el) return
+    const b = box.getBoundingClientRect()
+    const r = el.getBoundingClientRect()
+    const margin = 8
+    // A sticky lane title covers the top of the box: the CSS declares its height as scroll-padding-top.
+    const top = b.top + (parseFloat(getComputedStyle(box).scrollPaddingTop) || 0)
+    if (r.top < top) box.scrollTop += r.top - top - margin
+    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + margin
+  }, [activeId, cursor, program])
+
   // ---- drag to reorder (Pointer Events: mouse and touch alike, unlike HTML5 drag & drop) ----
   const [drag, setDrag] = useState<Drag | null>(null)
   const press = useRef<{ id: string; ref: ListRef; from: number; x0: number; y0: number; list: HTMLElement } | null>(null)
@@ -189,7 +208,7 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
           aria-current={atEnd || undefined}
           onClick={() => onCursor({ ...ref, index: blocks.length })}
         >
-          +
+          <PlusIcon />
         </button>,
       )
     } else if (atEnd) items.push(<Caret key="caret-end" />)
@@ -445,7 +464,7 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
 
   return (
     <>
-      <div className="program">
+      <div className="program" ref={boxRef}>
         {lane('main')}
         {showFn && lane('fn')}
         {drag && dragged && (

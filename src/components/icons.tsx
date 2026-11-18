@@ -168,7 +168,9 @@ export function blockCategory(type: BlockType): string {
 
 export const GearIcon = () => (
   <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+    {/* The hand-drawn path sits 0.4 high and 0.35 right of the viewBox center. */}
     <path
+      transform="translate(-0.35 0.4)"
       d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 5.1-1.9-.3a6.8 6.8 0 0 1-.6 1.5l1.1 1.6-1.9 1.9-1.6-1.1c-.5.3-1 .5-1.5.6l-.3 1.9h-2.7l-.3-1.9a6.8 6.8 0 0 1-1.5-.6l-1.6 1.1-1.9-1.9 1.1-1.6a6.8 6.8 0 0 1-.6-1.5l-1.9-.3v-2.7l1.9-.3c.1-.5.3-1 .6-1.5L5.6 6.8l1.9-1.9 1.6 1.1c.5-.3 1-.5 1.5-.6l.3-1.9h2.7l.3 1.9c.5.1 1 .3 1.5.6l1.6-1.1 1.9 1.9-1.1 1.6c.3.5.5 1 .6 1.5l1.9.3z"
       fill="currentColor"
     />
@@ -183,6 +185,13 @@ export const SoundIcon = ({ muted }: { muted: boolean }) => (
     ) : (
       <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     )}
+  </svg>
+)
+
+/** Drawn rather than typed: the font's "+" glyph sits low in its box. */
+export const PlusIcon = () => (
+  <svg viewBox="0 0 24 24" className="plus-icon" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
   </svg>
 )
 

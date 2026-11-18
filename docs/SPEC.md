@@ -156,6 +156,15 @@ qui place le curseur à sa fin : c'est elle qui permet de poser un bloc après u
 qui recevra le prochain bloc est entourée. Bouton ✕ sur chaque boucle / « si » / « selon » (deux appuis si elle n'est pas vide).
 Le bloc juste avant le curseur (celui que « ⌫ » effacerait, donc le dernier posé) porte un badge ✕ qui le
 supprime d'un appui, sans confirmation.
+Sur téléphone (≤ 860 px de large ou ≤ 500 px de haut), l'écran de jeu tient sur un seul écran, sans défilement de page :
+le plateau garde au moins 38 % de la hauteur (à partir de 6 colonnes, un appui l'affiche en grand par-dessus
+l'écran, un 2e appui ou Échap le referme), les terrains deviennent des pastilles « 1 2 3 » à sa gauche, la bulle
+est limitée à 2 lignes (1 sous 700 px de haut, ▾ la déplie par-dessus le plateau), le chrono et le compteur passent sur
+la ligne du titre « Programme » (qui reste visible au défilement), la case Entraînement devient un bouton 👣 à côté de
+Lancer, la boîte du programme grandit avec lui (au plus 35 % de l'écran) puis défile en suivant le bloc en cours, la
+palette tient sur une rangée qui défile, et le
+paysage met plateau et code côte à côte. Dans la boîte du programme, un glissement vertical fait défiler : pour déplacer
+un bloc, on commence le geste **de côté** (`touch-action: pan-y`).
 Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Sons Web Audio + bouton muet.
 FR / EN. Le libellé et l'icône du bloc d'action viennent du thème (« Manger », « Attraper »… + sprite `collect`).
 Les phrases qui dépendent du thème utilisent `nouns` (genre de l'objet pour les accords, phrase de chute).

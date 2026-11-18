@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { play, type Sfx } from '../audio/sfx'
 import { addBlock, backspace, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
@@ -61,6 +61,8 @@ const emptyProgram = (): Program => ({ main: [], fn: [] })
 
 const HELP_AFTER_FAILS = 2
 const HELP_AFTER_MS = 90_000
+/** Narrower boards are readable as they are: no zoom offered. */
+const ZOOM_MIN_COLS = 6
 
 export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast }: GameScreenProps) {
   const { t, loc } = useI18n()
@@ -104,6 +106,8 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   const [wonMs, setWonMs] = useState<number | null>(null)
   const [celebrate, setCelebrate] = useState(false)
   const [clearArmed, setClearArmed] = useState(false)
+  /** Phones: the board shown full width over the screen (the button that opens it only exists there, see CSS). */
+  const [zoom, setZoom] = useState(false)
 
   // Analytics: custom levels are user content, only campaign ids are sent.
   const levelKey = findLevel(level.id) ? level.id : 'custom'
@@ -144,7 +148,26 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   // The parent remounts this screen per level (key={level.id}), so initial state is enough.
   const [message, setMessage] = useState<{ text: string; kind: MsgKind }>(() => ({ text: goalText(), kind: 'info' }))
 
-  const say = (text: string, kind: MsgKind = 'info') => setMessage({ text, kind })
+  // Phones clamp the bubble to two lines (CSS): offer to unfold it only when text is actually cut.
+  const bubbleTextRef = useRef<HTMLSpanElement>(null)
+  const [bubbleOpen, setBubbleOpen] = useState(false)
+  const [bubbleClamped, setBubbleClamped] = useState(false)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = bubbleTextRef.current
+      if (el && !bubbleOpen) setBubbleClamped(el.scrollHeight > el.clientHeight + 1)
+    }
+    measure()
+    // The web font changes line breaks once loaded (direct link to a level: first paint uses the fallback).
+    void document.fonts?.ready.then(measure)
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [message.text, bubbleOpen])
+
+  const say = (text: string, kind: MsgKind = 'info') => {
+    setMessage({ text, kind })
+    setBubbleOpen(false)
+  }
 
   const outcomeText = (o: Outcome) => {
     if (o === 'fall' && nouns.fall) {
@@ -374,6 +397,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   // Re-subscribed on every render so the handler always sees fresh state.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+    if (zoom && e.key === 'Escape') return setZoom(false)
     const tag = (e.target as HTMLElement)?.tagName
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || win) return
     const arrows: Record<string, PaletteItem> =
@@ -409,6 +433,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   const shownBoard = boards[variant] ?? boards[0]
   const hero = frame ?? (training && trainFrame ? trainFrame : initialState(shownBoard))
   const running = !!pb && !finished && pb.auto
+  const zoomable = shownBoard.cols >= ZOOM_MIN_COLS
 
   return (
     <div className="screen game">
@@ -450,6 +475,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                   type="button"
                   role="tab"
                   aria-selected={variant === i}
+                  aria-label={t('game.variant', { n: i + 1 })}
                   className={variant === i ? 'on' : ''}
                   disabled={busy}
                   onClick={() => {
@@ -459,16 +485,37 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                     if (training) resetTraining(i)
                   }}
                 >
-                  {t('game.variant', { n: i + 1 })}
+                  <span className="lbl">{t('game.variant', { n: i + 1 })}</span>
+                  <span className="lbl-short" aria-hidden="true">
+                    {i + 1}
+                  </span>
                 </button>
               ))}
             </div>
           )}
           <div className="board-wrap">
             <Board board={shownBoard} hero={hero} mode={level.mode} missed={missed} moveMs={moveMs * 0.7} celebrate={celebrate} />
+            {zoomable && (
+              <button type="button" className="board-zoom-btn" aria-label={t('game.zoomIn')} onClick={() => setZoom(true)} />
+            )}
           </div>
-          <div className={`bubble ${message.kind}`} role="status" aria-live="polite">
-            {message.text}
+          <div className="bubble-slot">
+            <div className={`bubble ${message.kind} ${bubbleOpen ? 'open' : ''}`}>
+              <span ref={bubbleTextRef} className="bubble-text" role="status" aria-live="polite">
+                {message.text}
+              </span>
+              {(bubbleClamped || bubbleOpen) && (
+                <button
+                  type="button"
+                  className="bubble-more"
+                  aria-expanded={bubbleOpen}
+                  aria-label={t(bubbleOpen ? 'game.readLess' : 'game.readMore')}
+                  onClick={() => setBubbleOpen(!bubbleOpen)}
+                >
+                  <span aria-hidden="true">{bubbleOpen ? '▴' : '▾'}</span>
+                </button>
+              )}
+            </div>
           </div>
         </section>
 
@@ -480,14 +527,22 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
             </label>
             <span className="code-bar-right">
               {helpReady && help.length > 0 && !wonMs && (
-                <button type="button" className={`help-btn ${helpShown === 0 ? 'fresh' : ''}`} onClick={onHelp}>
-                  💡 {t('help.button')}
+                <button
+                  type="button"
+                  className={`help-btn ${helpShown === 0 ? 'fresh' : ''}`}
+                  onClick={onHelp}
+                  aria-label={t('help.button')}
+                >
+                  💡 <span className="lbl">{t('help.button')}</span>
                 </button>
               )}
               <Clock watch={watch} frozen={wonMs ?? launchMs} label={t('game.timer')} />
               {!training && (
                 <span className={`count ${full ? 'full' : ''}`}>
-                  {t('game.count', { n: count, max: level.maxBlocks })}
+                  <span className="lbl">{t('game.count', { n: count, max: level.maxBlocks })}</span>
+                  <span className="lbl-short" aria-hidden="true">
+                    {count}/{level.maxBlocks}
+                  </span>
                 </span>
               )}
             </span>
@@ -508,8 +563,17 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                 }}
                 onChange={edit}
                 actions={
-                  <button type="button" className={`danger ${clearArmed ? 'armed' : ''}`} onClick={onClear} disabled={busy || count === 0}>
-                    {t(clearArmed ? 'game.clearConfirm' : 'game.clear')}
+                  <button
+                    type="button"
+                    className={`danger clear-btn ${clearArmed ? 'armed' : ''}`}
+                    onClick={onClear}
+                    disabled={busy || count === 0}
+                    aria-label={t(clearArmed ? 'game.clearConfirm' : 'game.clear')}
+                  >
+                    <span className="lbl">{t(clearArmed ? 'game.clearConfirm' : 'game.clear')}</span>
+                    <span className="lbl-short" aria-hidden="true">
+                      {clearArmed ? t('game.clearConfirmShort') : '🗑️'}
+                    </span>
                   </button>
                 }
               />
@@ -529,13 +593,22 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
               <button type="button" className="btn-step" onClick={onStep} disabled={running}>
                 ⏭ {t('game.step')}
               </button>
-              <button type="button" className="btn-reset" onClick={onReset} disabled={!pb}>
-                ⟲ {t('game.reset')}
+              <button type="button" className="btn-reset" onClick={onReset} disabled={!pb} aria-label={t('game.reset')}>
+                ⟲ <span className="lbl">{t('game.reset')}</span>
               </button>
             </div>
           )}
         </section>
       </div>
+
+      {zoom && zoomable && (
+        <div className="board-zoom" role="dialog" aria-modal="true" aria-label={t('game.zoomIn')} onClick={() => setZoom(false)}>
+          <Board board={shownBoard} hero={hero} mode={level.mode} missed={missed} moveMs={moveMs * 0.7} celebrate={celebrate} />
+          <button type="button" className="icon-btn board-zoom-close" autoFocus aria-label={t('game.zoomOut')}>
+            ✕
+          </button>
+        </div>
+      )}
 
       {win && (
         <div className="modal-backdrop">

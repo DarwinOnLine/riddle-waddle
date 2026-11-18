@@ -55,7 +55,13 @@ export function Clock({ watch, frozen, label }: { watch: Stopwatch; frozen: numb
   const ms = frozen ?? now
   return (
     <span className={`count clock ${frozen !== null ? 'frozen' : ''}`} role="timer" aria-label={`${label} ${formatTime(ms)}`}>
-      ⏱ {formatTime(ms)}
+      ⏱{' '}
+      {/* The UI font has no tabular figures: one fixed-width cell per digit keeps the pill from jittering. */}
+      {[...formatTime(ms)].map((c, i) => (
+        <span key={i} className={c === ':' ? undefined : 'clock-digit'}>
+          {c}
+        </span>
+      ))}
     </span>
   )
 }
