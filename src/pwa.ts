@@ -93,3 +93,46 @@ export async function promptInstall(): Promise<'accepted' | 'dismissed' | null> 
   await e.prompt()
   return (await e.userChoice).outcome
 }
+
+/** Home screens (profiles, map): reloading there loses nothing, no game in progress, no level being edited. */
+const onHome = () => ['', 'profiles', 'map'].includes(window.location.hash.replace(/^#\/?/, '').split('/')[0])
+const typing = () => document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement
+const CHECK_EVERY_MS = 60 * 60 * 1000
+
+/**
+ * Silent updates. The service worker (autoUpdate) takes over as soon as a new version is downloaded, but the open
+ * page keeps running the old code: it reloads once the player is on a home screen (right away if already there
+ * and not typing, else on arriving there), never during a game. An app kept in memory never navigates again,
+ * so coming back to the foreground also asks for an update check.
+ */
+export function initUpdates() {
+  if (__PORTABLE__ || !('serviceWorker' in navigator)) return
+  const sw = navigator.serviceWorker
+  // First visit: the first worker also takes control, but that is not an update.
+  let hadController = !!sw.controller
+  let updated = false
+  let lastCheck = Date.now()
+  // Short delay: the store writes the save in an effect, after the click that changed the screen (e.g. new profile).
+  const reloadIfSafe = () =>
+    setTimeout(() => {
+      if (updated && onHome() && !typing()) window.location.reload()
+    }, 500)
+  sw.addEventListener('controllerchange', () => {
+    if (!hadController) {
+      hadController = true
+      return
+    }
+    updated = true
+    reloadIfSafe()
+  })
+  window.addEventListener('hashchange', reloadIfSafe)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return
+    reloadIfSafe()
+    if (Date.now() - lastCheck < CHECK_EVERY_MS) return
+    lastCheck = Date.now()
+    sw.getRegistration()
+      .then((r) => r?.update())
+      .catch(() => {}) // offline: next time
+  })
+}

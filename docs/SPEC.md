@@ -15,7 +15,10 @@ construit avec des blocs.
 
 **App installable (PWA)** : `manifest.webmanifest` et service worker générés par vite-plugin-pwa (`vite.config.ts`),
 qui précharge tout le jeu sauf `download/`, `og-image.png` et `404.html`. Mise à jour `autoUpdate` : la nouvelle
-version s'installe en arrière-plan et s'applique au lancement suivant, jamais en pleine partie. Icônes
+version s'installe en arrière-plan, puis `initUpdates` (`src/pwa.ts`) recharge la page **sur l'accueil ou la carte
+seulement** (tout de suite si le joueur y est et ne tape rien, sinon en y revenant), jamais en pleine partie ni dans
+le concepteur. Une app restée en mémoire ne navigue plus : au retour au premier plan, une vérification de mise à jour
+est demandée (au plus une fois par heure). Icônes
 `public/icons/` (192, 512, maskable 512, `apple-touch-icon` 180) rendues depuis `src/assets/app-icon.svg` par
 `scripts/app-icons.sh` (manchot derrière un bloc de code) ; le favicon (`public/favicon.svg`, portrait du manchot)
 est un dessin à part, plus simple, lisible en 16 px.
