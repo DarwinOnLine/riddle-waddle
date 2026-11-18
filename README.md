@@ -41,6 +41,9 @@ The link preview image (`public/og-image.png`, referenced by the Open Graph tags
 the logo by `scripts/og-image.sh` (ImageMagick + librsvg): re-run it when the logo changes. The tags use the absolute
 production URL `https://riddle-waddle.vercel.app/`: update them if the domain changes.
 
+The installed-app icons (`public/icons/`) are rendered from `src/assets/app-icon.svg` by `scripts/app-icons.sh`
+(same tools): re-run it when that drawing changes. The favicon (`public/favicon.svg`) is a separate, simpler drawing.
+
 Analytics (PostHog, optional): set `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` in the Vercel project's environment
 variables (build-time, a redeploy is needed). Without them, nothing is loaded. The PostHog project is shared with other
 apps: filter on the `app = riddle-waddle` property. Uncaught errors and unhandled rejections are sent to PostHog Error

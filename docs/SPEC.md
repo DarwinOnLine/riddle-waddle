@@ -16,7 +16,9 @@ construit avec des blocs.
 **App installable (PWA)** : `manifest.webmanifest` et service worker générés par vite-plugin-pwa (`vite.config.ts`),
 qui précharge tout le jeu sauf `download/`, `og-image.png` et `404.html`. Mise à jour `autoUpdate` : la nouvelle
 version s'installe en arrière-plan et s'applique au lancement suivant, jamais en pleine partie. Icônes
-`public/icons/` (192, 512, maskable 512, `apple-touch-icon` 180) dessinées d'après `public/favicon.svg`.
+`public/icons/` (192, 512, maskable 512, `apple-touch-icon` 180) rendues depuis `src/assets/app-icon.svg` par
+`scripts/app-icons.sh` (manchot derrière un bloc de code) ; le favicon (`public/favicon.svg`, portrait du manchot)
+est un dessin à part, plus simple, lisible en 16 px.
 Bouton « Installer l'app » (`src/pwa.ts`, `InstallButton`) sur l'accueil et dans Réglages > Sauvegarde, affiché
 seulement s'il sert : Chromium (Android, Chrome/Edge ordinateur) ouvre sa fenêtre d'installation
 (`beforeinstallprompt`) ; iOS/iPadOS n'a pas d'API, le bouton ouvre une aide (Partager → Sur l'écran d'accueil)
