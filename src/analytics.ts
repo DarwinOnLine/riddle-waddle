@@ -17,6 +17,7 @@ interface Events {
   designer_opened: undefined
   level_exported: undefined
   portable_downloaded: undefined
+  install_clicked: { mode: 'prompt' | 'ios'; outcome?: 'accepted' | 'dismissed' }
   language_changed: { language: string }
   theme_changed: { theme: string }
 }

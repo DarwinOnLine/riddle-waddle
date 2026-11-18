@@ -1,11 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { track } from '../analytics'
 import { parseMod } from '../mods/mods'
+import { useInstallMode } from '../pwa'
 import { LANGS, useI18n } from '../i18n/I18n'
 import { normalizeSave, type Appearance, type Speed } from '../state/storage'
 import { useStore } from '../state/store'
 import { BUILTIN_THEMES } from '../themes'
 import { useTheme } from '../themes/ThemeContext'
+import { InstallButton } from './InstallButton'
 
 const TABS = ['general', 'themes', 'save'] as const
 type Tab = (typeof TABS)[number]
@@ -17,6 +19,17 @@ function download(filename: string, content: string) {
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function InstallInfo() {
+  const { t } = useI18n()
+  if (!useInstallMode()) return null
+  return (
+    <div className="setting column">
+      <InstallButton className="primary" />
+      <small className="muted">{t('install.info')}</small>
+    </div>
+  )
 }
 
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
@@ -276,6 +289,8 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
           </p>
         )}
       </div>
+
+      <InstallInfo />
 
       {!__PORTABLE__ && (
         <div className="setting column">

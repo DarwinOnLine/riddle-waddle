@@ -10,10 +10,11 @@ pick up items and reach the goal. Inspired by TuxBot.
 - Automatic hints generated from each level's reference solution when the player is stuck
 - Absolute moves (arrows) or relative moves (forward / turn), loops, a function, if/else, repeat until,
   NOT / AND / OR conditions, "depending on what's ahead" (switch)
-- 5 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save
+- 6 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save
 - Built-in level designer (with solver and JSON export)
 - Light, dark or system appearance
 - French / English, touch (tablet, phone) and keyboard
+- Installable app (PWA): home screen icon, full screen, works offline
 - Offline version as **a single HTML file** (double-click, nothing to install)
 
 Full specification: [`docs/SPEC.md`](docs/SPEC.md) · Making a theme or a mod: [`docs/MODDING.md`](docs/MODDING.md).
@@ -25,7 +26,7 @@ npm install
 npm run dev        # Vite dev server
 npm test           # tests (engine + validation of every level)
 npm run lint
-npm run build      # dist/ (website) + dist/download/riddle-waddle.html (offline)
+npm run build      # dist/ (website + PWA) + dist/download/riddle-waddle.html (offline)
 npm run serve      # serves dist/ with npx http-server
 ```
 

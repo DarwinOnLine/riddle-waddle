@@ -195,6 +195,13 @@ export const PlusIcon = () => (
   </svg>
 )
 
+/** The iOS Share button (box with an arrow going up), as the player will see it in Safari. */
+export const ShareIcon = () => (
+  <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+    <path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16M12 15V3M8 6.5 12 3l4 3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 export const BackIcon = () => (
   <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
     <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

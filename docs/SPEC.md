@@ -11,6 +11,18 @@ construit avec des blocs.
 | Site web | Vercel, preset Vite zero-config | `npm run build` → `dist/` |
 | Local (dev) | `npm run serve` (`npx http-server dist`) | build relatif (`base: './'`) |
 | Hors ligne | `dist/download/riddle-waddle.html` | fichier unique (vite-plugin-singlefile), double-clic, aucune installation |
+| App installée | site web + manifeste + service worker (vite-plugin-pwa, build web seulement) | écran d'accueil, plein écran, hors ligne après la 1re visite |
+
+**App installable (PWA)** : `manifest.webmanifest` et service worker générés par vite-plugin-pwa (`vite.config.ts`),
+qui précharge tout le jeu sauf `download/`, `og-image.png` et `404.html`. Mise à jour `autoUpdate` : la nouvelle
+version s'installe en arrière-plan et s'applique au lancement suivant, jamais en pleine partie. Icônes
+`public/icons/` (192, 512, maskable 512, `apple-touch-icon` 180) dessinées d'après `public/favicon.svg`.
+Bouton « Installer l'app » (`src/pwa.ts`, `InstallButton`) sur l'accueil et dans Réglages > Sauvegarde, affiché
+seulement s'il sert : Chromium (Android, Chrome/Edge ordinateur) ouvre sa fenêtre d'installation
+(`beforeinstallprompt`) ; iOS/iPadOS n'a pas d'API, le bouton ouvre une aide (Partager → Sur l'écran d'accueil)
+qui prévient que l'app installée ne voit pas la progression de Safari (stockage séparé : passer par
+l'export/import). Masqué une fois installé (`display-mode: standalone`), dans la version hors ligne et sur
+Firefox (installation depuis son propre menu).
 
 Routage par hash (`#/play/<id>`) : aucune réécriture serveur, fonctionne en `file://`.
 Navigateurs : Safari 14+ (anciens iPad scolaires), Chrome/Edge/Firefox récents.
@@ -130,7 +142,7 @@ mods dans IndexedDB.
 
 Mesure d'audience anonyme (PostHog, `src/analytics.ts`), bornée parce que le public est mineur : événements
 explicites seulement (pages vues, niveau commencé / réussi / quitté, échecs, designer, export, téléchargement,
-langue, thème), sans autocapture, replay ni identifiant stocké (persistance mémoire, aucun profil). Jamais de
+installation, langue, thème), sans autocapture, replay ni identifiant stocké (persistance mémoire, aucun profil). Jamais de
 prénom ni de contenu créé (niveaux perso → `custom`, mods → `mod`). Suivi d'erreurs : erreurs non interceptées
 et promesses rejetées seulement (jamais la console), y compris celles levées avant le chargement du SDK.
 Absente de la version hors ligne et sans les variables `VITE_POSTHOG_*`.
@@ -173,4 +185,4 @@ En sombre, les surfaces de l'interface passent en sombre ; le fond de page d'un 
 propre teinte (calculé, `src/themes/scheme.ts`) ; un thème déjà sombre (Espace) et le **plateau** (sols, grille,
 sprites) ne changent jamais.
 Réglages en onglets : **Général** (langue, apparence, son, vitesse, tout débloquer), **Thèmes** (thème du joueur,
-mods), **Sauvegarde** (export/import, effacer la progression, version hors ligne).
+mods), **Sauvegarde** (export/import, effacer la progression, installer l'app, version hors ligne).

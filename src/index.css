@@ -422,6 +422,27 @@ legend {
   outline-offset: 2px;
 }
 
+/* Install the app: under the profiles, only when the browser can install it (see src/pwa.ts). */
+.home-install {
+  display: flex;
+  margin: 16px auto 0;
+}
+
+.install-help ol {
+  margin: 0 0 12px;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.install-help li .icon {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+  color: var(--t-accent);
+}
+
 /* ---------- map ---------- */
 
 .profile-chip {

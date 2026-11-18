@@ -6,6 +6,7 @@ import { useStore } from '../state/store'
 import { DEFAULT_THEME_ID } from '../themes'
 import { useTheme } from '../themes/ThemeContext'
 import { GearIcon } from './icons'
+import { InstallButton } from './InstallButton'
 
 export function Avatar({ profile, size = 64 }: { profile: Pick<Profile, 'avatar' | 'color'>; size?: number }) {
   const { themes } = useTheme()
@@ -152,6 +153,7 @@ export function ProfilesScreen({ onPlay, onSettings }: { onPlay: () => void; onS
           </form>
         </section>
       )}
+      <InstallButton className="home-install" />
     </div>
   )
 }
