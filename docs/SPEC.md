@@ -19,12 +19,17 @@ version s'installe en arrière-plan et s'applique au lancement suivant, jamais e
 `public/icons/` (192, 512, maskable 512, `apple-touch-icon` 180) rendues depuis `src/assets/app-icon.svg` par
 `scripts/app-icons.sh` (manchot derrière un bloc de code) ; le favicon (`public/favicon.svg`, portrait du manchot)
 est un dessin à part, plus simple, lisible en 16 px.
-Bouton « Installer l'app » (`src/pwa.ts`, `InstallButton`) sur l'accueil et dans Réglages > Sauvegarde, affiché
-seulement s'il sert : Chromium (Android, Chrome/Edge ordinateur) ouvre sa fenêtre d'installation
+Sur téléphone et tablette (`pointer: coarse`), un **bandeau** en bas de l'accueil et de la carte invite à installer
+(« Installer » / « Plus tard » : masqué 7 jours, clé `riddle-waddle:install-banner-dismissed` ; aussi après lecture
+de l'aide manuelle, l'installation à la main n'étant pas détectable) ; jamais pendant une partie.
+Bouton « Installer l'app » (`src/pwa.ts`, `InstallButton`) sur l'accueil (masqué tant que le bandeau est là) et
+dans Réglages > Sauvegarde, affiché seulement s'il sert : Chromium (Android, Chrome/Edge ordinateur) ouvre sa fenêtre d'installation
 (`beforeinstallprompt`) ; iOS/iPadOS n'a pas d'API, le bouton ouvre une aide (Partager → Sur l'écran d'accueil)
 qui prévient que l'app installée ne voit pas la progression de Safari (stockage séparé : passer par
-l'export/import). Masqué une fois installé (`display-mode: standalone`), dans la version hors ligne et sur
-Firefox (installation depuis son propre menu).
+l'export/import) ; Firefox Android n'a pas d'API non plus, le bouton ouvre une aide (menu ⋮ → Ajouter à l'écran
+d'accueil), sans avertissement (Android partage le stockage). Masqué une fois installé
+(`display-mode: standalone`), dans la version hors ligne et là où rien n'est proposé (Firefox et Safari sur
+ordinateur).
 
 Routage par hash (`#/play/<id>`) : aucune réécriture serveur, fonctionne en `file://`.
 Navigateurs : Safari 14+ (anciens iPad scolaires), Chrome/Edge/Firefox récents.

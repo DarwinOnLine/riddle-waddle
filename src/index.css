@@ -443,6 +443,56 @@ legend {
   color: var(--t-accent);
 }
 
+/* Install invitation pinned to the bottom (phones, tablets); the page reserves room for it so nothing hides behind. */
+.app:has(.install-banner) {
+  padding-bottom: 140px;
+}
+
+.install-banner {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(560px, calc(100% - 24px));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--panel-ink);
+  box-shadow: 0 8px 24px rgba(10, 30, 50, 0.25), inset 0 0 0 3px var(--t-accent);
+  animation: rise 0.35s;
+}
+
+.install-banner img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.install-banner p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.install-banner span {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.install-banner-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
 /* ---------- map ---------- */
 
 .profile-chip {

@@ -7,6 +7,7 @@ import { DEFAULT_THEME_ID } from '../themes'
 import { useTheme } from '../themes/ThemeContext'
 import { GearIcon } from './icons'
 import { InstallButton } from './InstallButton'
+import { useBannerVisible } from '../pwa'
 
 export function Avatar({ profile, size = 64 }: { profile: Pick<Profile, 'avatar' | 'color'>; size?: number }) {
   const { themes } = useTheme()
@@ -29,6 +30,7 @@ export function ProfilesScreen({ onPlay, onSettings }: { onPlay: () => void; onS
   const [avatar, setAvatar] = useState(DEFAULT_THEME_ID)
   const [color, setColor] = useState(AVATAR_COLORS[4])
   const [armedDelete, setArmedDelete] = useState<string | null>(null)
+  const bannerVisible = useBannerVisible()
 
   const create = () => {
     const n = name.trim()
@@ -153,7 +155,7 @@ export function ProfilesScreen({ onPlay, onSettings }: { onPlay: () => void; onS
           </form>
         </section>
       )}
-      <InstallButton className="home-install" />
+      {!bannerVisible && <InstallButton className="home-install" />}
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { setMuted } from './audio/sfx'
 import { Credits } from './components/Credits'
 import { DesignerEditor, DesignerList } from './components/DesignerScreen'
 import { GameScreen } from './components/GameScreen'
+import { InstallBanner } from './components/InstallButton'
 import { MapScreen } from './components/MapScreen'
 import { ProfilesScreen } from './components/ProfilesScreen'
 import { SettingsDialog } from './components/SettingsDialog'
@@ -31,6 +32,7 @@ function Routes() {
     return (
       <>
         <ProfilesScreen onPlay={() => go('map')} onSettings={() => setSettingsOpen(true)} />
+        <InstallBanner />
         {settings}
       </>
     )
@@ -89,6 +91,7 @@ function Routes() {
           go('profiles')
         }}
       />
+      <InstallBanner />
       {settings}
     </>
   )
