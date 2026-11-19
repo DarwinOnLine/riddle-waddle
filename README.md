@@ -10,7 +10,7 @@ pick up items and reach the goal. Inspired by TuxBot.
 - Automatic hints generated from each level's reference solution when the player is stuck
 - Absolute moves (arrows) or relative moves (forward / turn), loops, a function, if/else, repeat until,
   NOT / AND / OR conditions, "depending on what's ahead" (switch)
-- 6 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save
+- 7 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save
 - Built-in level designer (with solver and JSON export)
 - Light, dark or system appearance
 - French / English, touch (tablet, phone) and keyboard

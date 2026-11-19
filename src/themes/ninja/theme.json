@@ -1,0 +1,38 @@
+{
+  "id": "ninja",
+  "name": {
+    "fr": "Ninja",
+    "en": "Ninja"
+  },
+  "colors": {
+    "bg": "#ebe6da",
+    "bg2": "#d6cfbd",
+    "floorA": "#f7f4ec",
+    "floorB": "#e4ddcc",
+    "grid": "#8c8371",
+    "accent": "#c23b22",
+    "ink": "#22201c"
+  },
+  "nouns": {
+    "fr": {
+      "hero": "le manchot",
+      "item": "sceau",
+      "items": "sceaux",
+      "hazard": "le bassin d'encre",
+      "obstacle": "un rocher",
+      "goal": "la pagode",
+      "action": "Prendre",
+      "fall": "Splotch ! {hero} est tombé dans l'encre. Le voilà encore plus noir qu'avant."
+    },
+    "en": {
+      "hero": "the penguin",
+      "item": "seal",
+      "items": "seals",
+      "hazard": "the ink pool",
+      "obstacle": "a rock",
+      "goal": "the pagoda",
+      "action": "Take",
+      "fall": "Splotch! {hero} fell into the ink. Even blacker than before."
+    }
+  }
+}

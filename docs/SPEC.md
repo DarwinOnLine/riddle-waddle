@@ -7,7 +7,7 @@ construit avec des blocs.
 ## Cibles de livraison
 
 | Cible | Comment | Notes |
-|---|---|---|
+|---|---|---|---|
 | Site web | Vercel, preset Vite zero-config | `npm run build` → `dist/` |
 | Local (dev) | `npm run serve` (`npx http-server dist`) | build relatif (`base: './'`) |
 | Hors ligne | `dist/download/riddle-waddle.html` | fichier unique (vite-plugin-singlefile), double-clic, aucune installation |
@@ -123,7 +123,7 @@ de monde ne bloque pas les joueurs dans les mondes suivants. Les identifiants de
 
 ## Thèmes et mods
 
-Thèmes intégrés : Banquise, Espace, Jungle, Pirates, Ferme, Licorne. **Le héros est le même manchot dans tous les thèmes**,
+Thèmes intégrés : Banquise, Espace, Jungle, Pirates, Ferme, Licorne, Ninja. **Le héros est le même manchot dans tous les thèmes**,
 costumé selon l'univers. Un **mod** est un fichier `.json` unique (SVG en texte ou data URI) qui fournit couleurs,
 fond, noms, sprites et éventuellement de **nouveaux types de cases** basés sur les comportements existants
 (sauf `teleport`). Importé depuis les réglages, validé (`checkSvg`), stocké dans IndexedDB.
@@ -134,15 +134,15 @@ Détails, règles et pièges : [`MODDING.md`](MODDING.md).
 Format : **SVG**, `viewBox="0 0 100 100"`, sans texte ni `id`, < 4 Ko, lisible à 40 px, contours sombres épais.
 Fichiers `src/themes/<id>/<rôle>.svg` — vérifiés par `src/themes/themes.test.ts`.
 
-| Rôle | Contrainte | Banquise | Espace | Jungle | Pirates | Ferme | Licorne |
-|---|---|---|---|---|---|---|---|
-| `hero` | manchot costumé, tourné vers la droite, ~80 % | écharpe rouge | cosmonaute | costume de dino | pirate | fermier | crinière arc-en-ciel et corne |
-| `collect` | ~60 %, centré, transparent | poisson | étoile | œuf | pièce d'or | carotte | cœur en diamant |
-| `block` | ~90 %, posé au sol | rocher enneigé | astéroïde | rocher moussu | récif | botte de foin | cristaux |
-| `hazard` | pleine case, opaque, **avec cadre de case** | eau | trou noir | lave | tourbillon | mare | slime rose |
-| `goal` | ~85 %, transparent | igloo | base lunaire | nid | coffre | cabane | arc-en-ciel |
-| `slide` | pleine case, opaque, **avec cadre de case**, motif sans direction | glace | tapis de gravité | boue | courant | flaque de boue | givre irisé |
-| `teleport` | ~80 %, transparent | trou magique | vortex | souche magique | bouteille | chapeau magique | portail magique |
+| Rôle | Contrainte | Banquise | Espace | Jungle | Pirates | Ferme | Licorne | Ninja |
+|---|---|---|---|---|---|---|---|---|
+| `hero` | manchot costumé, tourné vers la droite, ~80 % | écharpe rouge | cosmonaute | costume de dino | pirate | fermier | crinière arc-en-ciel et corne | bandeau et écharpe |
+| `collect` | ~60 %, centré, transparent | poisson | étoile | œuf | pièce d'or | carotte | cœur en diamant | sceau (hanko) |
+| `block` | ~90 %, posé au sol | rocher enneigé | astéroïde | rocher moussu | récif | botte de foin | cristaux | rocher de jardin zen |
+| `hazard` | pleine case, opaque, **avec cadre de case** | eau | trou noir | lave | tourbillon | mare | slime rose | bassin d'encre |
+| `goal` | ~85 %, transparent | igloo | base lunaire | nid | coffre | cabane | arc-en-ciel | pagode |
+| `slide` | pleine case, opaque, **avec cadre de case**, motif sans direction | glace | tapis de gravité | boue | courant | flaque de boue | givre irisé | parquet ciré |
+| `teleport` | ~80 %, transparent | trou magique | vortex | souche magique | bouteille | chapeau magique | portail magique | nuage de fumée |
 
 Les cases doivent pouvoir **se compter** : damier `floorA`/`floorB` contrasté, grille (`grid`) dessinée au-dessus
 des sprites, cadre sur les cases pleines. Global : `src/assets/logo.svg`, `public/favicon.svg`.
