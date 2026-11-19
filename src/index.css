@@ -2325,6 +2325,48 @@ details.panel summary {
     padding: 6px 8px 8px;
   }
 
+  /* Every nesting level eats width: tighter indents and heads keep a loop's ✕ on its row a few levels deep. */
+  .blist.nested {
+    margin-left: 4px;
+    padding: 3px;
+  }
+
+  .container.chip {
+    padding: 3px 4px 4px;
+  }
+
+  .container-head {
+    gap: 4px;
+  }
+
+  .program .head-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .container-head .times {
+    gap: 2px;
+    font-size: 1.05rem;
+  }
+
+  .container-head .mini,
+  .container-head .remove-btn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    font-size: 1.05rem;
+  }
+
+  .container-head .remove-btn {
+    padding: 0;
+  }
+
+  .container-head .remove-btn.armed {
+    width: auto;
+    padding: 0 8px;
+    font-size: 0.85rem;
+  }
+
 
   /*
    * The program box scrolls: a vertical swipe on a block must scroll it, not move the block.
