@@ -1,5 +1,3 @@
-import { useI18n } from '../i18n/I18n'
-
 const GitHubIcon = () => (
   <svg viewBox="0 0 16 16" className="icon" aria-hidden="true">
     <path
@@ -10,10 +8,8 @@ const GitHubIcon = () => (
 )
 
 export function Credits() {
-  const { t } = useI18n()
   return (
     <p className="credits">
-      {t('app.madeBy')}{' '}
       <a href="https://github.com/DarwinOnLine" target="_blank" rel="noopener">
         <GitHubIcon />
         DarwinOnLine
