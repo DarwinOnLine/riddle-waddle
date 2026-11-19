@@ -124,6 +124,7 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
 
   // Phones give the program a fixed-height scroll box: keep the running block, or else the cursor, in sight.
   // Scrolls that box only (scrollIntoView would also move the page on desktop).
+  // Not on every program change: tuning a block in place (−/+, sensor) keeps the cursor and must not jump to it.
   const boxRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const box = boxRef.current
@@ -139,7 +140,7 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
     const top = b.top + (parseFloat(getComputedStyle(box).scrollPaddingTop) || 0)
     if (r.top < top) box.scrollTop += r.top - top - margin
     else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + margin
-  }, [activeId, cursor, program])
+  }, [activeId, cursor])
 
   // ---- drag to reorder (Pointer Events: mouse and touch alike, unlike HTML5 drag & drop) ----
   const [drag, setDrag] = useState<Drag | null>(null)
