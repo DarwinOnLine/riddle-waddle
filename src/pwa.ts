@@ -108,6 +108,11 @@ const CHECK_EVERY_MS = 60 * 60 * 1000
 export function initUpdates() {
   if (__PORTABLE__ || !('serviceWorker' in navigator)) return
   const sw = navigator.serviceWorker
+  // A refusal is not a bug (private browsing, service workers disabled by policy, sw.js blocked by a proxy):
+  // the game just runs without offline mode or install.
+  const register = () => sw.register('./sw.js', { scope: './' }).catch(() => {})
+  if (document.readyState === 'complete') register()
+  else window.addEventListener('load', register)
   // First visit: the first worker also takes control, but that is not an update.
   let hadController = !!sw.controller
   let updated = false

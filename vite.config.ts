@@ -24,6 +24,8 @@ const inlineFavicon = (): Plugin => ({
 const pwa = () =>
   VitePWA({
     registerType: 'autoUpdate',
+    // Registered by src/pwa.ts: the generated registerSW.js leaves a refused registration unhandled.
+    injectRegister: false,
     manifest: {
       name: 'Riddle Waddle',
       short_name: 'Riddle Waddle',
