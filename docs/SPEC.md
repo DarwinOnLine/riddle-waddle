@@ -184,7 +184,7 @@ l'écran, un 2e appui ou Échap le referme), les terrains deviennent des pastill
 est limitée à 2 lignes (1 sous 700 px de haut, ▾ la déplie par-dessus le plateau), le chrono et le compteur passent sur
 la ligne du titre « Programme » (qui reste visible au défilement), la case Entraînement devient un bouton 👣 à côté de
 Lancer, la boîte du programme grandit avec lui (au plus 35 % de l'écran) puis défile en suivant le bloc en cours, la
-palette tient sur une rangée qui défile, et le
+palette tient sur une rangée qui défile (un bord estompé avec un chevron ‹ › signale les blocs cachés de ce côté), et le
 paysage met plateau et code côte à côte. Dans la boîte du programme, un glissement vertical fait défiler : pour déplacer
 un bloc, on commence le geste **de côté** (`touch-action: pan-y`).
 Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Une glissade sur la glace se joue toujours d'un

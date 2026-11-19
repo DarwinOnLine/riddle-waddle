@@ -2417,6 +2417,8 @@ details.panel summary {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
+    /* Snapping keeps the padding: the row rests at scrollLeft 0, so the left hint is off at the start. */
+    scroll-padding-inline: 6px;
     scrollbar-width: none;
     gap: 6px;
     padding: 6px;
@@ -2426,6 +2428,53 @@ details.panel summary {
 
   .palette::-webkit-scrollbar {
     display: none;
+  }
+
+  /*
+   * Blocks hidden off a side: that edge fades into the panel with a small chevron (classes set by Palette.tsx).
+   * Sticky flex items pinned to the scrollport; the negative margin lays them over the blocks instead of beside.
+   * Not a mask-image: it would also clip the panel's shadow.
+   */
+  .palette::before,
+  .palette::after {
+    flex: none;
+    position: sticky;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 30px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: color-mix(in srgb, var(--panel-ink) 55%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .palette::before {
+    content: '‹' / '';
+    left: 0;
+    margin: -6px -30px -6px -6px;
+    justify-content: flex-start;
+    padding-left: 2px;
+    background: linear-gradient(to right, rgb(from var(--panel) r g b / 1) 30%, transparent);
+  }
+
+  .palette::after {
+    content: '›' / '';
+    right: 0;
+    margin: -6px -6px -6px -30px;
+    justify-content: flex-end;
+    padding-right: 2px;
+    background: linear-gradient(to left, rgb(from var(--panel) r g b / 1) 30%, transparent);
+  }
+
+  .palette.more-left::before,
+  .palette.more-right::after {
+    opacity: 1;
   }
 
   /* Auto margins center the row when it fits, without clipping its start when it overflows. */
