@@ -57,6 +57,7 @@
   "win.title": "Awesome!",
   "win.blocks": "Solved with {n} blocks.",
   "win.better": "A solution with {n} blocks exists. It's hiding and teasing you. Up for the challenge?",
+  "win.concept": "Clever! But for the 3rd star, this level wants to see you use: {blocks}.",
   "win.next": "Next level",
   "win.replay": "Play again",
   "win.map": "Map",

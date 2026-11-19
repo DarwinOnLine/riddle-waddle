@@ -89,6 +89,9 @@ Une condition `cond` s'écrit `capteur`, `!capteur` (NON), `a&b` (ET), `a|b` (OU
 `?!free(>)`, `@done|danger(F)`, `?free&!item(F)(>)`.
 
 **Étoiles** : 3 si nb de blocs ≤ solution de référence, 2 si ≤ référence + 2, sinon 1 (surchargeable via `stars`).
+La 3e étoile demande aussi d'utiliser les notions de la référence, par famille : SI / SELON, NON / ET / OU, Fonction
+(n'importe quel bloc de la famille compte ; les boucles ne comptent pas). Un raccourci qui s'en passe, comme une
+boucle qui longe le mur dans un niveau de fonctions, plafonne à 2 étoiles, et l'écran de victoire dit quoi utiliser.
 
 **Chrono** : mesure le temps de résolution, de l'ouverture du niveau au lancement du programme gagnant (la vitesse
 d'animation ne compte pas), en pause quand la page est cachée. Il ne repart pas à zéro pendant la visite (« Rejouer »

@@ -57,6 +57,7 @@
   "win.title": "Génial !",
   "win.blocks": "Réussi avec {n} blocs.",
   "win.better": "Une solution en {n} blocs existe. Elle se cache et elle te nargue. Tu relèves le défi ?",
+  "win.concept": "Malin ! Mais pour la 3e étoile, ce niveau veut te voir utiliser : {blocks}.",
   "win.next": "Niveau suivant",
   "win.replay": "Rejouer",
   "win.map": "Carte",

@@ -6,8 +6,8 @@ import { parseVariant, type Board as BoardData, type TileRegistry } from '../eng
 import { initialState, nextShownFrame, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
 import { helpSteps, type HelpStep } from '../engine/help'
 import { countProgram } from '../engine/notation'
-import { LOGIC_OPS, type Block, type Level, type Program } from '../engine/types'
-import { starsFor, starThresholds } from '../engine/validate'
+import { LOGIC_OPS, type Block, type BlockType, type Level, type Program } from '../engine/types'
+import { missingConcepts, starsFor, starThresholds } from '../engine/validate'
 import { useI18n, type MessageKey } from '../i18n/I18n'
 import { findLevel } from '../levels'
 import { useStore } from '../state/store'
@@ -85,7 +85,14 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   const runnerRef = useRef<Runner | null>(null)
   const [pb, setPb] = useState<Playback | null>(null)
   const [missed, setMissed] = useState<string[]>([])
-  const [win, setWin] = useState<{ stars: number; blocks: number; time: number; record: boolean } | null>(null)
+  const [win, setWin] = useState<{
+    stars: number
+    blocks: number
+    time: number
+    record: boolean
+    /** Concepts the level is about that the winning program skipped (capped at 2 stars). */
+    missing: BlockType[]
+  } | null>(null)
   // Clock: stops when a winning run is launched (playback speed must not count), and for good once won.
   const watch = useStopwatch()
   const [launchMs, setLaunchMs] = useState<number | null>(null)
@@ -177,14 +184,15 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
     return t(`outcome.${o}` as MessageKey, vars)
   }
 
+  const typesText = (types: BlockType[]) =>
+    types
+      .map((b) => (b === 'not' || b === 'and' || b === 'or' ? t(`logic.${b}`).toUpperCase() : b === 'eat' ? (nouns.action ?? t('block.eat')) : t(`block.${b}` as MessageKey)))
+      .join(', ')
+
   const helpText = (h: HelpStep) => {
     switch (h.kind) {
       case 'blocks':
-        return t('help.blocks', {
-          blocks: h.types
-            .map((b) => (b === 'not' || b === 'and' || b === 'or' ? t(`logic.${b}`).toUpperCase() : b === 'eat' ? (nouns.action ?? t('block.eat')) : t(`block.${b}` as MessageKey)))
-            .join(', '),
-        })
+        return t('help.blocks', { blocks: typesText(h.types) })
       case 'count':
         return t('help.count', { n: h.n })
       case 'first':
@@ -307,7 +315,8 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
     const { result, variant: v } = p.seq[p.s]
     setPb({ ...p, auto: false, done: true })
     if (result.outcome === 'win') {
-      const stars = starsFor(level, count)
+      const stars = starsFor(level, program)
+      const missing = missingConcepts(level, program)
       // Later wins in the same visit keep the first time: the clock never restarts, so it could only be worse.
       const time = wonMs ?? launchMs ?? watch.elapsed()
       const record = !!onWin && !!bestTime && time < bestTime
@@ -324,7 +333,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
         attempts: attemptsRef.current,
         seconds: Math.round(time / 1000),
       })
-      setTimeout(() => setWin({ stars, blocks: count, time, record }), 900)
+      setTimeout(() => setWin({ stars, blocks: count, time, record, missing }), 900)
     } else {
       sfx('fail')
       if (result.outcome === 'incomplete') setMissed(result.remaining)
@@ -627,7 +636,8 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
             {bestTime !== undefined && bestTime < win.time && (
               <p className="muted">{t('win.bestTime', { time: formatTime(bestTime) })}</p>
             )}
-            {win.stars < 3 && <p className="muted">{t('win.better', { n: threeStars })}</p>}
+            {win.blocks > threeStars && <p className="muted">{t('win.better', { n: threeStars })}</p>}
+            {win.missing.length > 0 && <p className="muted">{t('win.concept', { blocks: typesText(win.missing) })}</p>}
             {isLast && <p>{t('win.last')}</p>}
             <div className="modal-actions">
               <button type="button" onClick={() => { setWin(null); onReset() }}>

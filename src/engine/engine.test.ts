@@ -133,9 +133,9 @@ describe('validateLevel', () => {
   })
 
   it('computes stars from the reference solution', () => {
-    expect(starsFor(level, 2)).toBe(3)
-    expect(starsFor(level, 4)).toBe(2)
-    expect(starsFor(level, 5)).toBe(1)
+    expect(starsFor(level, parseProgram('F F'))).toBe(3)
+    expect(starsFor(level, parseProgram('F F F F'))).toBe(2)
+    expect(starsFor(level, parseProgram('F F F F F'))).toBe(1)
   })
 
   it('rejects repeat counts the editor cannot build', () => {

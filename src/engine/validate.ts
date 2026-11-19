@@ -96,7 +96,39 @@ export function starThresholds(level: Level): [number, number] {
   }
 }
 
-export function starsFor(level: Level, blockCount: number): 1 | 2 | 3 {
+/**
+ * Block families a level can be about. Any member stands for its family: a switch is as good as an if,
+ * an AND as good as an OR (one rewrites into the other).
+ */
+export const CONCEPTS: BlockType[][] = [['if', 'switch'], ['not', 'and', 'or'], ['call']]
+
+const programTypes = (p: Program) => new Set([...usedTypes(p.main), ...usedTypes(p.fn)])
+
+/**
+ * Concepts the reference solution uses and `program` skips, as the reference's own blocks (for the win message).
+ * Loops are left out: repeat and until stand in for each other, and eat is forced by the rules anyway.
+ */
+export function missingConcepts(level: Level, program: Program): BlockType[] {
+  let ref: Program
+  try {
+    ref = parseProgram(level.solution.main, level.solution.fn)
+  } catch {
+    return []
+  }
+  const want = programTypes(ref)
+  const have = programTypes(program)
+  return CONCEPTS.filter((f) => f.some((t) => want.has(t)) && !f.some((t) => have.has(t))).flatMap((f) =>
+    f.filter((t) => want.has(t)),
+  )
+}
+
+/**
+ * 3 stars: as short as the reference AND using the concepts it uses. A shortcut that skips the level's concept
+ * (say, a wall-following loop where the level teaches functions) is clever, but stops at 2.
+ */
+export function starsFor(level: Level, program: Program): 1 | 2 | 3 {
   const [three, two] = starThresholds(level)
-  return blockCount <= three ? 3 : blockCount <= two ? 2 : 1
+  const n = countProgram(program)
+  const stars = n <= three ? 3 : n <= two ? 2 : 1
+  return stars === 3 && missingConcepts(level, program).length ? 2 : stars
 }
