@@ -38,6 +38,6 @@
     }
   ],
   "solution": {
-    "main": "@obstacle(F) > @obstacle(F)"
+    "main": "@danger(@obstacle(F) >)"
   }
 }

@@ -5,8 +5,8 @@
     "en": "Surprise boulder"
   },
   "hint": {
-    "fr": "Un obstacle te barre la route ? Fais le détour par en haut, puis reprends ton chemin, l'air de rien.",
-    "en": "Something in your way? Go round it over the top, then carry on as if nothing happened."
+    "fr": "Un obstacle te barre la route ? Tu pourrais faire le détour par en haut… mais entre nous, ce n'est pas la solution la plus courte. Et si tu laissais le Si décider à chaque pas ?",
+    "en": "Something in your way? You could go round it over the top… but between us, that's not the shortest solution. What if you let the If decide at every step?"
   },
   "mode": "relative",
   "blocks": [
@@ -41,6 +41,6 @@
     }
   ],
   "solution": {
-    "main": "@done(?obstacle(< F > F F > F <)(F))"
+    "main": "@done(?free(F)(>))"
   }
 }
