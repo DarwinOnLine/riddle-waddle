@@ -285,3 +285,13 @@ export class Runner {
 
 export const runProgram = (board: Board, program: Program, eatRule = false): RunResult =>
   new Runner(board, program, eatRule).runAll()
+
+/**
+ * Index of the frame playback shows after `f`: a slide is shown as one glide (move onto the ice + every slide frame),
+ * as in training mode, instead of one stop per cell.
+ */
+export function nextShownFrame(frames: Frame[], f: number): number {
+  let next = f + 1
+  while (frames[next + 1]?.event === 'slide') next++
+  return next
+}

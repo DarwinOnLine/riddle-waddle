@@ -187,7 +187,8 @@ Lancer, la boîte du programme grandit avec lui (au plus 35 % de l'écran) puis 
 palette tient sur une rangée qui défile, et le
 paysage met plateau et code côte à côte. Dans la boîte du programme, un glissement vertical fait défiler : pour déplacer
 un bloc, on commence le geste **de côté** (`touch-action: pan-y`).
-Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Sons Web Audio + bouton muet.
+Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Une glissade sur la glace se joue toujours d'un
+seul trait (jamais case par case), dans les trois modes. Sons Web Audio + bouton muet.
 FR / EN. Le libellé et l'icône du bloc d'action viennent du thème (« Manger », « Attraper »… + sprite `collect`).
 Les phrases qui dépendent du thème utilisent `nouns` (genre de l'objet pour les accords, phrase de chute).
 Apparence **Système / Clair / Sombre** (réglage global, défaut Système qui suit `prefers-color-scheme` en direct).

@@ -3,7 +3,7 @@ import { track } from '../analytics'
 import { play, type Sfx } from '../audio/sfx'
 import { addBlock, backspace, ensureCursor, laneRef, makeBlock, type Cursor, type Edit } from '../engine/edit'
 import { parseVariant, type Board as BoardData, type TileRegistry } from '../engine/grid'
-import { initialState, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
+import { initialState, nextShownFrame, Runner, runProgram, type Frame, type Outcome, type RunResult } from '../engine/interpreter'
 import { helpSteps, type HelpStep } from '../engine/help'
 import { countProgram } from '../engine/notation'
 import { LOGIC_OPS, type Block, type Level, type Program } from '../engine/types'
@@ -337,7 +337,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   /** Moves playback one frame forward (side effects live here, never in a state updater). */
   const stepForward = (p: Playback, auto: boolean) => {
     const cur = p.seq[p.s]
-    if (p.f < cur.result.frames.length - 1) return setPb({ ...p, f: p.f + 1, auto })
+    if (p.f < cur.result.frames.length - 1) return setPb({ ...p, f: nextShownFrame(cur.result.frames, p.f), auto })
     if (cur.result.outcome === 'win' && p.s < p.seq.length - 1) {
       setVariant(p.seq[p.s + 1].variant)
       return setPb({ ...p, s: p.s + 1, f: 0, auto })
