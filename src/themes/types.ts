@@ -20,7 +20,7 @@ export interface ThemeNouns {
   hazard: string
   /** With indefinite article ("un rocher"). */
   obstacle: string
-  /** With definite article, must read well after "jusqu'à" ("la cabane", not "le terrier"). */
+  /** With definite article ("la cabane", "le nid"). */
   goal: string
   /** Label of the action block ("Manger", "Attraper"). Default: generic "pick up". */
   action?: string

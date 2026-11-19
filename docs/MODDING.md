@@ -60,7 +60,7 @@ src/themes/volcan/
 | `item` / `items` | sans article, singulier / pluriel |
 | `itemGender` | `"m"` ou `"f"` (accords : « tous/toutes les… », « entourés/entourées ») |
 | `heroGender` | `"m"` (défaut) ou `"f"` (« tombé/tombée ») |
-| `hazard`, `goal` | avec article défini ; `goal` doit passer après « jusqu'à » (« la cabane », pas « le terrier ») |
+| `hazard`, `goal` | avec article défini (« la lave », « le nid ») |
 | `obstacle` | avec article indéfini (« un rocher ») |
 | `action` | libellé du bloc d'action (défaut : « Ramasser » / « Pick up ») |
 | `fall` | phrase de chute, peut contenir `{hero}` et `{hazard}` (défaut : phrase générique) |
@@ -154,8 +154,6 @@ Pour un thème intégré : `npm test` valide les SVG et le `theme.json`.
 - **`stroke-width` et `transform`** : un `scale(.85)` réduit aussi l'épaisseur affichée du trait. Un trait épais
   utilisé comme forme (bras, liane) dépasse la limite : on dessine une forme pleine.
 - **Accessoires qui débordent** (chapeau, antenne, casque) : on réduit le groupe ou on déplace l'accessoire.
-- **Articles et contractions** : « jusqu'à {goal} » avec « le terrier » donne « jusqu'à le terrier ». On choisit un
-  nom qui passe (« la cabane »).
 - **Genre des objets** : « tous les carottes ». On renseigne `itemGender`.
 - **Tout fichier image du dossier d'un thème devient un sprite** (glob de `src/themes/index.ts`).
 - **Thème sombre** : `ink` clair pour les titres posés sur le fond ; les panneaux blancs gardent leur texte foncé.
