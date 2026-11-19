@@ -24,6 +24,7 @@
   "game.count": "{n} / {max} blocs",
   "game.run": "Lancer",
   "game.stop": "Stop",
+  "game.resume": "Reprendre",
   "game.step": "Pas à pas",
   "game.reset": "Recommencer",
   "game.backspace": "Effacer le dernier bloc",

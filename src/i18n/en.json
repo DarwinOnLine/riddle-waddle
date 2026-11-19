@@ -24,6 +24,7 @@
   "game.count": "{n} / {max} blocks",
   "game.run": "Run",
   "game.stop": "Stop",
+  "game.resume": "Resume",
   "game.step": "Step",
   "game.reset": "Reset",
   "game.backspace": "Delete last block",

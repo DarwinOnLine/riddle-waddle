@@ -153,36 +153,41 @@ export function ProgramEditor({ program, cursor, showFn, features, activeId, dis
     return was
   }
 
-  const dragHandlers = (b: Block, ref: ListRef, index: number) =>
-    disabled
-      ? {}
-      : {
-          onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
-            if (e.button !== 0) return
-            const list = e.currentTarget.closest('.blist') as HTMLElement | null
-            if (!list) return
-            dropped.current = false
-            press.current = { id: b.id, ref, from: index, x0: e.clientX, y0: e.clientY, list }
-            e.currentTarget.setPointerCapture(e.pointerId)
-          },
-          onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
-            const p = press.current
-            if (!p) return
-            if (!drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < DRAG_THRESHOLD) return
-            setDrag({ id: p.id, ref: p.ref, from: p.from, to: dropIndex(p.list, e.clientX, e.clientY), x: e.clientX, y: e.clientY })
-          },
-          onPointerUp: () => {
-            press.current = null
-            if (!drag) return
-            dropped.current = true
-            setDrag(null)
-            if (drag.to !== drag.from && drag.to !== drag.from + 1) onChange(moveBlock(program, drag.ref, drag.from, drag.to))
-          },
-          onPointerCancel: () => {
-            press.current = null
-            setDrag(null)
-          },
-        }
+  const endDrag = () => {
+    press.current = null
+    setDrag(null)
+  }
+
+  // Only the press is gated on `disabled`: a drag already under way must still end when the editor locks
+  // (a run started with another finger), otherwise its state would stay stuck.
+  const dragHandlers = (b: Block, ref: ListRef, index: number) => ({
+    onPointerDown: disabled
+      ? undefined
+      : (e: React.PointerEvent<HTMLElement>) => {
+          if (e.button !== 0) return
+          const list = e.currentTarget.closest('.blist') as HTMLElement | null
+          if (!list) return
+          dropped.current = false
+          press.current = { id: b.id, ref, from: index, x0: e.clientX, y0: e.clientY, list }
+          e.currentTarget.setPointerCapture(e.pointerId)
+        },
+    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+      const p = press.current
+      if (!p || disabled) return
+      if (!drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < DRAG_THRESHOLD) return
+      setDrag({ id: p.id, ref: p.ref, from: p.from, to: dropIndex(p.list, e.clientX, e.clientY), x: e.clientX, y: e.clientY })
+    },
+    onPointerUp: () => {
+      press.current = null
+      if (!drag) return
+      dropped.current = true
+      setDrag(null)
+      if (!disabled && drag.to !== drag.from && drag.to !== drag.from + 1) onChange(moveBlock(program, drag.ref, drag.from, drag.to))
+    },
+    onPointerCancel: endDrag,
+    // The browser can take the pointer back without a cancel; after a normal release this is a no-op.
+    onLostPointerCapture: endDrag,
+  })
 
   const dragged = drag && findBlock(program[drag.ref.lane], drag.id)
 

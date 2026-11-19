@@ -129,9 +129,10 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
 
   const count = countProgram(program)
   const full = count >= level.maxBlocks
-  /** A run is playing or paused mid-way (a finished run doesn't lock editing). */
-  const busy = !!pb && !pb.done
   const finished = !!pb?.done
+  /** Only a playing run locks editing: touching the program while paused or finished drops the run. */
+  const running = !!pb && !finished && pb.auto
+  const paused = !!pb && !finished && !pb.auto
   const [threeStars] = starThresholds(level)
 
   const sfx = useCallback((s: Sfx) => !muted && play(s), [muted])
@@ -270,7 +271,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
 
   // ---- program editing -----------------------------------------------------
   const pick = (it: PaletteItem) => {
-    if (busy) return
+    if (running) return
     sfx('tap')
     const block = makeBlock(it.type, it.dir)
     if (training) return trainAction(block)
@@ -279,12 +280,12 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   }
 
   const onBackspace = () => {
-    if (busy) return
+    if (running) return
     edit(backspace(program, cursor))
   }
 
   const onClear = () => {
-    if (busy) return
+    if (running) return
     if (!clearArmed) {
       setClearArmed(true)
       setTimeout(() => setClearArmed(false), 3000)
@@ -441,7 +442,6 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
 
   const shownBoard = boards[variant] ?? boards[0]
   const hero = frame ?? (training && trainFrame ? trainFrame : initialState(shownBoard))
-  const running = !!pb && !finished && pb.auto
   const zoomable = shownBoard.cols >= ZOOM_MIN_COLS
 
   return (
@@ -486,11 +486,11 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                   aria-selected={variant === i}
                   aria-label={t('game.variant', { n: i + 1 })}
                   className={variant === i ? 'on' : ''}
-                  disabled={busy}
+                  disabled={running}
                   onClick={() => {
                     setVariant(i)
                     setMissed([])
-                    if (finished) setPb(null)
+                    if (pb) stopPlayback()
                     if (training) resetTraining(i)
                   }}
                 >
@@ -565,9 +565,9 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                 showFn={level.blocks.includes('call')}
                 features={level.blocks}
                 activeId={frame?.blockId ?? null}
-                disabled={busy}
+                disabled={running}
                 onCursor={(c) => {
-                  if (finished) setPb(null)
+                  if (pb) stopPlayback()
                   setCursor(c)
                 }}
                 onChange={edit}
@@ -576,7 +576,7 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
                     type="button"
                     className={`danger clear-btn ${clearArmed ? 'armed' : ''}`}
                     onClick={onClear}
-                    disabled={busy || count === 0}
+                    disabled={running || count === 0}
                     aria-label={t(clearArmed ? 'game.clearConfirm' : 'game.clear')}
                   >
                     <span className="lbl">{t(clearArmed ? 'game.clearConfirm' : 'game.clear')}</span>
@@ -589,15 +589,15 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
             </>
           )}
 
-          <Palette blocks={level.blocks} actionsOnly={training} disabled={busy} onPick={(it) => {
-            if (finished) setPb(null)
+          <Palette blocks={level.blocks} actionsOnly={training} disabled={running} onPick={(it) => {
+            if (pb) stopPlayback()
             pick(it)
           }} />
 
           {!training && (
             <div className="run-bar">
               <button type="button" className="btn-run" onClick={onRun}>
-                {running ? `■ ${t('game.stop')}` : `▶ ${t('game.run')}`}
+                {running ? `■ ${t('game.stop')}` : `▶ ${t(paused ? 'game.resume' : 'game.run')}`}
               </button>
               <button type="button" className="btn-step" onClick={onStep} disabled={running}>
                 ⏭ {t('game.step')}
