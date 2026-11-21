@@ -7,35 +7,49 @@ export function formatTime(ms: number): string {
 }
 
 export interface Stopwatch {
-  /** Play time since mount, in ms, not counting time spent with the page hidden. */
+  /** Play time since mount, in ms, not counting time spent with the page hidden or the watch inactive. */
   elapsed: () => number
 }
 
-/** Refs only: reading the time never re-renders the caller (the `Clock` display ticks on its own). */
-export function useStopwatch(): Stopwatch {
-  const clock = useRef<{ start: number; hiddenAt: number | null } | null>(null)
+type ClockState = { start: number; pausedAt: number | null }
+
+/** Pauses or resumes the clock to match `stopped`, shifting its start by the paused span. */
+function sync(c: ClockState, stopped: boolean) {
+  const now = performance.now()
+  if (stopped && c.pausedAt === null) c.pausedAt = now
+  else if (!stopped && c.pausedAt !== null) {
+    c.start += now - c.pausedAt
+    c.pausedAt = null
+  }
+}
+
+/**
+ * Refs only: reading the time never re-renders the caller (the `Clock` display ticks on its own).
+ * `active: false` holds the clock (e.g. while an explanation covers the level).
+ */
+export function useStopwatch(active = true): Stopwatch {
+  const clock = useRef<ClockState | null>(null)
+  const activeRef = useRef(active)
 
   useEffect(() => {
     const now = performance.now()
     // A level opened in a background tab starts paused.
-    clock.current = { start: now, hiddenAt: document.hidden ? now : null }
-    const onVisibility = () => {
-      const c = clock.current!
-      if (document.hidden) c.hiddenAt = performance.now()
-      else if (c.hiddenAt !== null) {
-        c.start += performance.now() - c.hiddenAt
-        c.hiddenAt = null
-      }
-    }
+    clock.current = { start: now, pausedAt: document.hidden || !activeRef.current ? now : null }
+    const onVisibility = () => sync(clock.current!, document.hidden || !activeRef.current)
     document.addEventListener('visibilitychange', onVisibility)
     return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [])
+
+  useEffect(() => {
+    activeRef.current = active
+    if (clock.current) sync(clock.current, document.hidden || !active)
+  }, [active])
 
   return useMemo(
     () => ({
       elapsed: () => {
         const c = clock.current
-        return c ? (c.hiddenAt ?? performance.now()) - c.start : 0
+        return c ? (c.pausedAt ?? performance.now()) - c.start : 0
       },
     }),
     [],

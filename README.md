@@ -8,6 +8,7 @@ pick up items and reach the goal. Inspired by TuxBot.
 - 180 levels in 9 worlds of 20, grouped by notion: Discovery, Loops, Compass, Conditions, Opposites (NOT), And / Or,
   Switches, Functions, and a final world mixing everything; a difficulty (easy / medium / hard) per level
 - Automatic hints generated from each level's reference solution when the player is stuck
+- A "New block!" card explains what each block does and how to use it, on the level that introduces it
 - Absolute moves (arrows) or relative moves (forward / turn), loops, a function, if/else, repeat until,
   NOT / AND / OR conditions, "depending on what's ahead" (switch)
 - 7 interchangeable visual themes + custom themes (mods), player profiles, stars and best time per level, local save

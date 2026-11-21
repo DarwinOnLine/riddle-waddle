@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { parseVariant } from '../engine/grid'
 import type { BlockType } from '../engine/types'
 import { validateLevel } from '../engine/validate'
+import en from '../i18n/en.json'
+import fr from '../i18n/fr.json'
 import type { Profile } from '../state/storage'
-import { ALL_LEVELS, isUnlocked, WORLDS } from './index'
+import { ALL_LEVELS, isUnlocked, newBlocks, WORLDS } from './index'
 
 const MIN_LEVELS_PER_WORLD = 20
 
@@ -77,6 +79,24 @@ describe('bundled levels', () => {
     expect([1, 2, 3]).toContain(level.difficulty)
     const early = level.blocks.filter((b) => worldIndex(INTRODUCED_IN[b]) > wi)
     expect(early, 'blocks offered before their world').toEqual([])
+  })
+})
+
+describe('newBlocks', () => {
+  const introduced = WORLDS.flatMap((w) => w.levels.flatMap((l) => newBlocks(l.id).map((b) => [b, w.id] as const)))
+
+  it.each(Object.entries(INTRODUCED_IN))('introduces %s once, in world %s', (block, world) => {
+    expect(introduced.filter(([b]) => b === block).map(([, w]) => w)).toEqual([world])
+  })
+
+  it.each(['fr', 'en'] as const)('has %s intro texts for every introduced block', (lang) => {
+    const dict: Record<string, string> = lang === 'fr' ? fr : en
+    const missing = introduced.flatMap(([b]) => [`intro.${b}.what`, `intro.${b}.how`]).filter((k) => !dict[k])
+    expect(missing).toEqual([])
+  })
+
+  it('introduces nothing in custom levels', () => {
+    expect(newBlocks('custom-123')).toEqual([])
   })
 })
 

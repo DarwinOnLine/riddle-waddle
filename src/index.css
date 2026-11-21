@@ -1249,6 +1249,40 @@ legend {
   text-align: center;
 }
 
+.intro-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.intro-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.intro-list p {
+  margin: 4px 0 0;
+}
+
+/* Same look as the palette button, so the child recognizes it there. */
+.intro-block {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.intro-block .icon {
+  width: 36px;
+  height: 36px;
+}
+
 .stars-big {
   display: flex;
   justify-content: center;

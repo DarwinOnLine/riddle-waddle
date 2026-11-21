@@ -117,6 +117,11 @@ chaque niveau sans rédaction. Un bouton « 💡 Coup de pouce » apparaît apr�
 réussite ; chaque appui donne une aide plus précise : les blocs spéciaux utilisés, puis le nombre de blocs de la
 solution, puis son premier bloc.
 
+**Nouveaux blocs** (`newBlocks` dans `src/levels/index.ts`) : le premier niveau de la campagne qui propose un bloc
+(calculé, aucun champ à remplir) s'ouvre sur une carte « Nouveau bloc ! » : icône du bloc, à quoi il sert, comment
+s'en servir (clés `intro.<bloc>.what` / `.how`, aussi pour NON / ET / OU). Affichée tant que le niveau n'est pas
+réussi ; le chrono et le délai du coup de pouce attendent qu'elle soit fermée. Rien pour les niveaux perso.
+
 Déblocage linéaire dans l'ordre de la carte ; un niveau déjà réussi reste ouvert, pour que l'ajout de niveaux en fin
 de monde ne bloque pas les joueurs dans les mondes suivants. Les identifiants de niveaux ne changent jamais
 (la progression y est attachée).
@@ -190,7 +195,9 @@ Lancer, la boîte du programme grandit avec lui (au plus 35 % de l'écran) puis 
 palette tient sur une rangée qui défile (un bord estompé avec un chevron ‹ › signale les blocs cachés de ce côté), et le
 paysage met plateau et code côte à côte. Dans la boîte du programme, un glissement vertical fait défiler : pour déplacer
 un bloc, on commence le geste **de côté** (`touch-action: pan-y`).
-Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Une glissade sur la glace se joue toujours d'un
+Modes : entraînement (un bloc = un pas), lancement complet, pas à pas. Sur un niveau à plusieurs terrains, « Lancer »
+les enchaîne tous (et seul lui peut gagner le niveau) ; « Pas à pas » ne joue que le terrain affiché (onglet choisi, ou
+celui qui vient d'échouer) : le réussir l'annonce, sans valider le niveau. Une glissade sur la glace se joue toujours d'un
 seul trait (jamais case par case), dans les trois modes. Sons Web Audio + bouton muet.
 FR / EN. Le libellé et l'icône du bloc d'action viennent du thème (« Manger », « Attraper »… + sprite `collect`).
 Les phrases qui dépendent du thème utilisent `nouns` (genre de l'objet pour les accords, phrase de chute).

@@ -14,7 +14,7 @@ import { useStore } from '../state/store'
 import { useTheme } from '../themes/ThemeContext'
 import { Board } from './Board'
 import { Clock, formatTime, useStopwatch } from './Clock'
-import { BackIcon, DifficultyPips, SoundIcon, Star } from './icons'
+import { BackIcon, blockCategory, DifficultyPips, SoundIcon, Star, ThemedBlockIcon } from './icons'
 import { Palette, type PaletteItem } from './Palette'
 import { blockLabel, ProgramEditor } from './ProgramEditor'
 
@@ -30,6 +30,8 @@ export interface GameScreenProps {
   bestTime?: number
   onNext?: () => void
   isLast?: boolean
+  /** Blocks this level offers for the first time: explained in a card before playing. */
+  introBlocks?: BlockType[]
 }
 
 type MsgKind = 'info' | 'ok' | 'ko'
@@ -42,6 +44,8 @@ interface Playback {
   auto: boolean
   /** Playback over: the last frame stays on screen. */
   done: boolean
+  /** Step-by-step run on the selected terrain only: a win there is not a level win. */
+  partial: boolean
 }
 
 const SPEED_MS = { slow: 650, normal: 380, fast: 170 }
@@ -64,7 +68,7 @@ const HELP_AFTER_MS = 90_000
 /** Narrower boards are readable as they are: no zoom offered. */
 const ZOOM_MIN_COLS = 6
 
-export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast }: GameScreenProps) {
+export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast, introBlocks }: GameScreenProps) {
   const { t, loc } = useI18n()
   const { nouns, vars, registry: themeRegistry } = useTheme()
   const { state, dispatch } = useStore()
@@ -93,8 +97,10 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
     /** Concepts the level is about that the winning program skipped (capped at 2 stars). */
     missing: BlockType[]
   } | null>(null)
+  /** New blocks still to explain: the card covers the level, and the clock waits, until dismissed. */
+  const [intro, setIntro] = useState<BlockType[]>(() => introBlocks ?? [])
   // Clock: stops when a winning run is launched (playback speed must not count), and for good once won.
-  const watch = useStopwatch()
+  const watch = useStopwatch(intro.length === 0)
   const [launchMs, setLaunchMs] = useState<number | null>(null)
   // Automatic help: offered after a few failed runs or a while without success, one step more precise per tap.
   const help = useMemo(() => helpSteps(level), [level])
@@ -297,25 +303,29 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   // ---- running -------------------------------------------------------------
   const startPlayback = (auto: boolean) => {
     if (!program.main.length) return say(t('game.empty'), 'ko')
-    const results = boards.map((b) => runProgram(b, program, eatRule))
-    const firstFail = results.findIndex((r) => r.outcome !== 'win')
+    // Step by step debugs the terrain on screen; only a full run checks them all (and can win the level).
+    const partial = !auto && boards.length > 1
+    const shown = partial ? [variant] : boards.map((_, i) => i)
+    const results = shown.map((v) => ({ variant: v, result: runProgram(boards[v], program, eatRule) }))
+    const firstFail = results.findIndex((r) => r.result.outcome !== 'win')
     attemptsRef.current += 1
     // Counted at launch: a child who stops a failing run early has still failed.
     if (firstFail !== -1 && ++failsRef.current >= HELP_AFTER_FAILS) setHelpReady(true)
-    const upto = firstFail === -1 ? results.length : firstFail + 1
-    const seq = results.slice(0, upto).map((result, variant) => ({ variant, result }))
+    const seq = firstFail === -1 ? results : results.slice(0, firstFail + 1)
     setMissed([])
     setWin(null)
-    setLaunchMs(firstFail === -1 ? watch.elapsed() : null)
+    setLaunchMs(firstFail === -1 && !partial ? watch.elapsed() : null)
     setVariant(seq[0].variant)
-    setPb({ seq, s: 0, f: 0, auto, done: false })
-    say(t('game.running', vars))
+    setPb({ seq, s: 0, f: 0, auto, done: false, partial })
+    say(partial ? t('game.stepVariant', { ...vars, n: variant + 1 }) : t('game.running', vars))
   }
 
   const finish = (p: Playback) => {
     const { result, variant: v } = p.seq[p.s]
     setPb({ ...p, auto: false, done: true })
-    if (result.outcome === 'win') {
+    if (result.outcome === 'win' && p.partial) {
+      say(t('game.variantWin', { n: v + 1 }), 'ok')
+    } else if (result.outcome === 'win') {
       const stars = starsFor(level, program)
       const missing = missingConcepts(level, program)
       // Later wins in the same visit keep the first time: the clock never restarts, so it could only be worse.
@@ -408,6 +418,10 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
     if (zoom && e.key === 'Escape') return setZoom(false)
+    if (intro.length) {
+      if (e.key === 'Escape') setIntro([])
+      return
+    }
     const tag = (e.target as HTMLElement)?.tagName
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || win) return
     const arrows: Record<string, PaletteItem> =
@@ -616,6 +630,36 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
           <button type="button" className="icon-btn board-zoom-close" autoFocus aria-label={t('game.zoomOut')}>
             ✕
           </button>
+        </div>
+      )}
+
+      {intro.length > 0 && (
+        <div className="modal-backdrop">
+          <div className="modal intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+            <h2 id="intro-title">{t(intro.length > 1 ? 'intro.titleMany' : 'intro.title')}</h2>
+            <ul className="intro-list">
+              {intro.map((b) => {
+                const v = { ...vars, action: nouns.action ?? t('block.eat') }
+                return (
+                  <li key={b}>
+                    <span className={`intro-block cat-${blockCategory(b)}`} aria-hidden="true">
+                      <ThemedBlockIcon type={b} dir={b === 'move' ? 'right' : undefined} />
+                    </span>
+                    <div>
+                      <strong>{typesText([b])}</strong>
+                      <p>{t(`intro.${b}.what` as MessageKey, v)}</p>
+                      <p className="muted">{t(`intro.${b}.how` as MessageKey, v)}</p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="modal-actions">
+              <button type="button" className="primary" autoFocus onClick={() => setIntro([])}>
+                {t('intro.ok')}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

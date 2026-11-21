@@ -1,4 +1,4 @@
-import type { Level, World } from '../engine/types'
+import type { BlockType, Level, World } from '../engine/types'
 import type { Profile } from '../state/storage'
 
 type WorldMeta = Omit<World, 'levels'>
@@ -37,6 +37,14 @@ export function locateLevel(id: string): { world: World; worldIndex: number; ind
     if (i >= 0) return { world: WORLDS[wi], worldIndex: wi, index: i }
   }
   return null
+}
+
+/** Blocks a campaign level offers that no earlier level did: the ones to introduce. None for custom levels. */
+export function newBlocks(id: string): BlockType[] {
+  const i = ALL_LEVELS.findIndex((l) => l.id === id)
+  if (i < 0) return []
+  const seen = new Set(ALL_LEVELS.slice(0, i).flatMap((l) => l.blocks))
+  return ALL_LEVELS[i].blocks.filter((b) => !seen.has(b))
 }
 
 export function nextLevel(id: string): Level | null {

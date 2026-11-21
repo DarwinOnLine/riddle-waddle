@@ -9,7 +9,7 @@ import { MapScreen } from './components/MapScreen'
 import { ProfilesScreen } from './components/ProfilesScreen'
 import { SettingsDialog } from './components/SettingsDialog'
 import { I18nProvider, useI18n } from './i18n/I18n'
-import { findLevel, isUnlocked, locateLevel, nextLevel } from './levels'
+import { findLevel, isUnlocked, locateLevel, newBlocks, nextLevel } from './levels'
 import { useMods } from './mods/useMods'
 import { useCustomLevels } from './state/customLevels'
 import { useStore } from './state/store'
@@ -53,6 +53,7 @@ function Routes() {
           bestTime={profile.progress[level.id]?.time}
           onNext={next ? () => go(`play/${next.id}`) : undefined}
           isLast={!next}
+          introBlocks={profile.progress[level.id] ? [] : newBlocks(level.id)}
         />
       )
     }
