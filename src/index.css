@@ -1382,12 +1382,17 @@ legend {
   flex-shrink: 0;
 }
 
+/* Labels are single words that cannot wrap: on phones the text shrinks with the screen instead of overflowing. */
 .tabs button {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: var(--tap);
+  padding-left: 0.5em;
+  padding-right: 0.5em;
   background: transparent;
   box-shadow: none;
-  font-size: 1.05rem;
+  font-size: min(1.05rem, 4.2vw);
+  white-space: nowrap;
 }
 
 .tabs button.on {
