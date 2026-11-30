@@ -1324,6 +1324,8 @@ legend {
 
 .setting.check {
   justify-content: flex-start;
+  /* A long label wraps beside its box, not under it. */
+  flex-wrap: nowrap;
   cursor: pointer;
 }
 
@@ -1802,6 +1804,11 @@ details.panel summary {
     grid-template-columns: 1fr;
   }
 
+  /* One column: a sticky stage would slide over the settings below it. */
+  .designer .stage {
+    position: static;
+  }
+
   .form-grid {
     grid-template-columns: 1fr;
   }
@@ -2101,30 +2108,30 @@ details.panel summary {
     min-height: 0;
   }
 
-  .stage {
+  .game .stage {
     position: static;
     flex: 1 1 0;
     gap: 8px;
   }
 
   /* Several boards: round "1 2 3" tabs in the left margin, an empty column on the right keeps the board centered. */
-  .stage:has(.variants) {
+  .game .stage:has(.variants) {
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr) 40px;
     grid-template-rows: minmax(0, 1fr) auto;
     column-gap: 4px;
   }
 
-  .stage:has(.variants) .board-wrap {
+  .game .stage:has(.variants) .board-wrap {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .stage:has(.variants) .bubble-slot {
+  .game .stage:has(.variants) .bubble-slot {
     grid-column: 1 / -1;
   }
 
-  .variants {
+  .game .variants {
     grid-column: 1;
     grid-row: 1;
     flex-direction: column;
@@ -2133,7 +2140,7 @@ details.panel summary {
     gap: 8px;
   }
 
-  .variants button {
+  .game .variants button {
     width: 40px;
     height: 40px;
     min-height: 0;
@@ -2151,7 +2158,7 @@ details.panel summary {
   }
 
   /* The board keeps 38% of the screen: the program only grows into what is left above that. */
-  .board-wrap {
+  .game .board-wrap {
     position: relative;
     flex: 1 1 0;
     min-height: max(150px, 38dvh);
@@ -2177,7 +2184,7 @@ details.panel summary {
   }
 
   /* Fits the box both ways; the margins leave room for the ring and drop shadow. */
-  .board {
+  .game .board {
     width: min(100cqw - 8px, (100cqh - 12px) * var(--ratio, 1));
     max-height: none;
   }
@@ -2191,7 +2198,7 @@ details.panel summary {
     height: calc(2.6em + 18px);
   }
 
-  .bubble {
+  .bubble-slot .bubble {
     position: absolute;
     left: 0;
     right: 0;
@@ -2212,7 +2219,7 @@ details.panel summary {
     overflow: hidden;
   }
 
-  .bubble.open {
+  .bubble-slot .bubble.open {
     height: auto;
     z-index: 5;
   }
@@ -2244,7 +2251,7 @@ details.panel summary {
    * The code bar dissolves (display: contents): clock, count and 💡 sit on the program's title row,
    * the practice toggle becomes an icon button next to Run, under ⌫ and 🗑.
    */
-  .code {
+  .game .code {
     flex: 0 1 auto;
     min-height: 0;
     display: grid;
@@ -2417,7 +2424,7 @@ details.panel summary {
   }
 
   /* Backspace and Clear stack on the right of the program, next to what they edit. */
-  .edit-bar {
+  .game .edit-bar {
     grid-area: edit;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -2425,8 +2432,8 @@ details.panel summary {
     gap: 8px;
   }
 
-  .edit-bar button,
-  .edit-bar button:first-child {
+  .game .edit-bar button,
+  .game .edit-bar button:first-child {
     width: 52px;
     min-width: 0;
     flex: 1;
@@ -2434,7 +2441,7 @@ details.panel summary {
     font-size: 1.3rem;
   }
 
-  .edit-bar .clear-btn.armed {
+  .game .edit-bar .clear-btn.armed {
     font-size: 0.8rem;
   }
 
@@ -2595,14 +2602,14 @@ details.panel summary {
     align-items: stretch;
   }
 
-  .stage,
-  .code {
+  .game .stage,
+  .game .code {
     flex: 1 1 0;
     min-width: 0;
   }
 
   /* The program takes whatever the column has left, so it fills it before scrolling. */
-  .code {
+  .game .code {
     overflow-y: auto;
     grid-template-rows: minmax(88px, 1fr) auto auto;
   }
