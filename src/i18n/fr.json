@@ -214,6 +214,8 @@
   "win.time": "Temps : {time}",
   "win.record": "Nouveau record ! Tu viens de battre… toi-même.",
   "win.bestTime": "Ton record : {time}",
+  "win.newWorld": "🗺️ Nouveau monde ouvert : « {world} » ! Tu peux y filer dès maintenant, ou finir celui-ci d'abord.",
+  "win.goWorld": "Monde suivant",
   "map.bestTime": "meilleur temps {time}",
   "difficulty.1": "facile",
   "difficulty.2": "moyen",

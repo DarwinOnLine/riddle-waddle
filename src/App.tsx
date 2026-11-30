@@ -9,7 +9,7 @@ import { MapScreen } from './components/MapScreen'
 import { ProfilesScreen } from './components/ProfilesScreen'
 import { SettingsDialog } from './components/SettingsDialog'
 import { I18nProvider, useI18n } from './i18n/I18n'
-import { findLevel, isUnlocked, locateLevel, newBlocks, nextLevel } from './levels'
+import { findLevel, isUnlocked, locateLevel, newBlocks, nextLevel, worldOpenedBy } from './levels'
 import { useMods } from './mods/useMods'
 import { useCustomLevels } from './state/customLevels'
 import { useStore } from './state/store'
@@ -43,6 +43,9 @@ function Routes() {
     const where = locateLevel(arg)
     if (level && where && isUnlocked(level.id, profile)) {
       const next = nextLevel(level.id)
+      // Announced until the player sets foot in it; pointless in teacher mode, where every world is open.
+      const opened = worldOpenedBy(level.id)
+      const newWorld = opened && !profile.unlockAll && !profile.progress[opened.levels[0].id] ? opened : null
       return (
         <GameScreen
           key={level.id}
@@ -53,6 +56,9 @@ function Routes() {
           bestTime={profile.progress[level.id]?.time}
           onNext={next ? () => go(`play/${next.id}`) : undefined}
           isLast={!next}
+          newWorld={
+            newWorld ? { title: loc(newWorld.title), color: newWorld.color, onGo: () => go(`play/${newWorld.levels[0].id}`) } : undefined
+          }
           introBlocks={profile.progress[level.id] ? [] : newBlocks(level.id)}
         />
       )

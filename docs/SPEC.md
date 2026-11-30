@@ -123,7 +123,10 @@ s'en servir (clés `intro.<bloc>.what` / `.how`, aussi pour NON / ET / OU). Affi
 réussi ; le chrono et le délai du coup de pouce attendent qu'elle soit fermée. Rien pour les niveaux perso.
 
 Déblocage linéaire dans l'ordre de la carte ; un niveau déjà réussi reste ouvert, pour que l'ajout de niveaux en fin
-de monde ne bloque pas les joueurs dans les mondes suivants. Les identifiants de niveaux ne changent jamais
+de monde ne bloque pas les joueurs dans les mondes suivants. Les niveaux difficiles ne murent pas un joueur : le monde
+suivant s'ouvre aussi dès que sont réussis tous les niveaux faciles du monde, tous ceux qui introduisent un bloc (pour
+ne pas sauter sa carte « Nouveau bloc ! ») et au moins 3 niveaux (`worldGate` dans `src/levels/index.ts`, calculé). L'écran de victoire du niveau qui l'ouvre
+l'annonce (cadre à la couleur du monde, bouton « Monde suivant »), tant que le joueur n'y a réussi aucun niveau. Les identifiants de niveaux ne changent jamais
 (la progression y est attachée).
 
 ## Thèmes et mods
@@ -154,7 +157,7 @@ des sprites, cadre sur les cases pleines. Global : `src/assets/logo.svg`, `publi
 
 ## Joueurs et sauvegarde
 
-Profils multiples par appareil (prénom, avatar, couleur), déblocage linéaire (option « tout débloquer »
+Profils multiples par appareil (prénom, avatar, couleur), déblocage linéaire avec ouverture anticipée du monde suivant (option « tout débloquer »
 pour les enseignants), étoiles, export/import JSON. Stockage : `localStorage` (clé `riddle-waddle:v1`),
 mods dans IndexedDB.
 

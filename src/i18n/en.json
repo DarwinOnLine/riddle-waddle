@@ -214,6 +214,8 @@
   "win.time": "Time: {time}",
   "win.record": "New record! You just beat… yourself.",
   "win.bestTime": "Your record: {time}",
+  "win.newWorld": "🗺️ New world unlocked: “{world}”! Jump in right now, or finish this one first.",
+  "win.goWorld": "Next world",
   "map.bestTime": "best time {time}",
   "difficulty.1": "easy",
   "difficulty.2": "medium",

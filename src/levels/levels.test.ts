@@ -5,7 +5,7 @@ import { validateLevel } from '../engine/validate'
 import en from '../i18n/en.json'
 import fr from '../i18n/fr.json'
 import type { Profile } from '../state/storage'
-import { ALL_LEVELS, isUnlocked, newBlocks, WORLDS } from './index'
+import { ALL_LEVELS, isUnlocked, newBlocks, worldOpenedBy, WORLDS } from './index'
 
 const MIN_LEVELS_PER_WORLD = 20
 
@@ -123,6 +123,35 @@ describe('isUnlocked', () => {
     expect(isUnlocked(id(5), p)).toBe(true)
     expect(isUnlocked(id(6), p)).toBe(true)
     expect(isUnlocked(id(4), p)).toBe(false)
+  })
+
+  it('opens "Le contraire"\'s next world after 3 of its levels, though it has no easy one', () => {
+    const non = WORLDS.findIndex((w) => w.id === 'non')
+    const levels = WORLDS[non].levels.map((l) => l.id)
+    const next = WORLDS[non + 1].levels[0].id
+    expect(isUnlocked(next, profile(levels.slice(0, 2)))).toBe(false)
+    expect(isUnlocked(next, profile(levels.slice(0, 3)))).toBe(true)
+  })
+
+  it('never makes a world wait for its last level, nor skip a level that introduces a block', () => {
+    for (let wi = 0; wi < WORLDS.length - 1; wi++) {
+      const levels = WORLDS[wi].levels.map((l) => l.id)
+      const next = WORLDS[wi + 1].levels[0].id
+      const gate = levels.findIndex((_, i) => isUnlocked(next, profile(levels.slice(0, i + 1))))
+      expect(gate, WORLDS[wi].id).toBeGreaterThanOrEqual(0)
+      expect(gate, WORLDS[wi].id).toBeLessThan(levels.length - 1)
+      levels.forEach((l, i) => {
+        if (newBlocks(l).length > 0) expect(i, `${l} introduces a block`).toBeLessThanOrEqual(gate)
+      })
+    }
+  })
+
+  it('names the world a win opens early, and only for the level that opens it', () => {
+    const non = WORLDS.findIndex((w) => w.id === 'non')
+    const levels = WORLDS[non].levels
+    expect(worldOpenedBy(levels[2].id)?.id).toBe(WORLDS[non + 1].id)
+    expect(worldOpenedBy(levels[1].id)).toBeNull()
+    expect(worldOpenedBy(levels[3].id)).toBeNull()
   })
 
   it('opens everything in teacher mode, nothing without a profile', () => {

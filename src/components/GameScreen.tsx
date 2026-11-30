@@ -30,6 +30,8 @@ export interface GameScreenProps {
   bestTime?: number
   onNext?: () => void
   isLast?: boolean
+  /** A world this win opens before the current one is finished: announced, with a shortcut to it. */
+  newWorld?: { title: string; color?: string; onGo: () => void }
   /** Blocks this level offers for the first time: explained in a card before playing. */
   introBlocks?: BlockType[]
 }
@@ -68,7 +70,7 @@ const HELP_AFTER_MS = 90_000
 /** Narrower boards are readable as they are: no zoom offered. */
 const ZOOM_MIN_COLS = 6
 
-export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast, introBlocks }: GameScreenProps) {
+export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime, onNext, isLast, newWorld, introBlocks }: GameScreenProps) {
   const { t, loc } = useI18n()
   const { nouns, vars, registry: themeRegistry } = useTheme()
   const { state, dispatch } = useStore()
@@ -683,6 +685,11 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
             {win.blocks > threeStars && <p className="muted">{t('win.better', { n: threeStars })}</p>}
             {win.missing.length > 0 && <p className="muted">{t('win.concept', { blocks: typesText(win.missing) })}</p>}
             {isLast && <p>{t('win.last')}</p>}
+            {newWorld && (
+              <p className="new-world" style={{ '--world': newWorld.color ?? 'var(--t-accent)' } as React.CSSProperties}>
+                {t('win.newWorld', { world: newWorld.title })}
+              </p>
+            )}
             <div className="modal-actions">
               <button type="button" onClick={() => { setWin(null); onReset() }}>
                 {t('win.replay')}
@@ -690,6 +697,11 @@ export function GameScreen({ level, subtitle, registry, onExit, onWin, bestTime,
               <button type="button" onClick={onExit}>
                 {t('win.map')}
               </button>
+              {newWorld && (
+                <button type="button" onClick={newWorld.onGo}>
+                  {t('win.goWorld')} ⏭
+                </button>
+              )}
               {onNext && (
                 <button type="button" className="primary" autoFocus onClick={onNext}>
                   {t('win.next')} ▶

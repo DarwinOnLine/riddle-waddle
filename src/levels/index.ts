@@ -52,8 +52,40 @@ export function nextLevel(id: string): Level | null {
   return i >= 0 ? (ALL_LEVELS[i + 1] ?? null) : null
 }
 
+/** Wins a world asks for before opening the next one, even when it has no easy level. */
+const MIN_WINS_FOR_NEXT_WORLD = 3
+
 /**
- * Levels unlock one after the other, unless the profile has "unlock all".
+ * The level whose win opens the next world early, so hard levels never wall a player in:
+ * the last easy level, the last one introducing a block (its "New block!" card must not be skipped),
+ * and never before the MIN_WINS_FOR_NEXT_WORLD-th level.
+ */
+function worldGate(world: World): Level {
+  let gate = Math.min(MIN_WINS_FOR_NEXT_WORLD, world.levels.length) - 1
+  world.levels.forEach((l, i) => {
+    if (l.difficulty === 1 || newBlocks(l.id).length > 0) gate = Math.max(gate, i)
+  })
+  return world.levels[gate]
+}
+
+/** First level of a world → the level of the previous world whose win opens it. */
+const WORLD_GATES = new Map<string, string>()
+{
+  const filled = WORLDS.filter((w) => w.levels.length > 0)
+  for (let i = 1; i < filled.length; i++) WORLD_GATES.set(filled[i].levels[0].id, worldGate(filled[i - 1]).id)
+}
+
+/** The world a win opens early, or null: no world, or the usual "next level" already leads to it. */
+export function worldOpenedBy(id: string): World | null {
+  for (const [first, gate] of WORLD_GATES) {
+    if (gate === id && nextLevel(id)?.id !== first) return locateLevel(first)?.world ?? null
+  }
+  return null
+}
+
+/**
+ * Levels unlock one after the other, unless the profile has "unlock all";
+ * a world's first level also opens once the previous world's gate is won (see worldGate).
  * A level already won stays open: levels added later in a world must not lock players out of the next worlds.
  */
 export function isUnlocked(id: string, profile: Profile | null): boolean {
@@ -61,5 +93,6 @@ export function isUnlocked(id: string, profile: Profile | null): boolean {
   if (profile.unlockAll || profile.progress[id]) return true
   const i = ALL_LEVELS.findIndex((l) => l.id === id)
   if (i <= 0) return i === 0
-  return !!profile.progress[ALL_LEVELS[i - 1].id]
+  const gate = WORLD_GATES.get(id)
+  return !!profile.progress[ALL_LEVELS[i - 1].id] || (!!gate && !!profile.progress[gate])
 }
