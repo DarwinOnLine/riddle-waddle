@@ -74,3 +74,7 @@ src/i18n/          fr.json / en.json
 
 Made by [DarwinOnLine](https://github.com/DarwinOnLine) · Inspired by TuxBot (Primàbord / RUN Mayenne) ·
 Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License)
+
+## License
+
+[MIT](LICENSE)
